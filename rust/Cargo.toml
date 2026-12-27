@@ -1,0 +1,19 @@
+[package]
+name = "hopmask"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Streaming 16 kHz neural speech enhancement in 128-sample hops"
+repository = "https://github.com/EeeEricxiao/hopmask"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = "thin"
+panic = "abort"
+strip = "symbols"
