@@ -17,10 +17,12 @@ DRAWS = 10000
 RESAMPLE_SEED = 2731
 
 
-def read_scores(directory: Path):
+def read_scores(directory: Path, names=None):
     metadata = None
     scores = {}
-    for name, *_ in plans():
+    if names is None:
+        names = [row[0] for row in plans()]
+    for name in names:
         with (directory / f"{name}.csv").open(encoding="utf8", newline="") as f:
             reader = csv.DictReader(f)
             if reader.fieldnames != [*FIELDS, *METRICS]:

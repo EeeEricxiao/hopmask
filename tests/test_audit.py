@@ -4,6 +4,7 @@ import json
 import pytest
 
 from experiments.evaluate import FIELDS, METRICS, write_csv
+from experiments.reference_report import SYSTEMS, external
 from experiments.report import make_report, read_scores
 from tools.audit import timings
 from tools.benchmark import timing_summary
@@ -74,6 +75,14 @@ def test_paired_report_and_alignment_guard(tmp_path):
     report = make_report(meta, scores, draws=60)
     result = report["paired"]["complex-173_minus_magnitude-173"]["si_sdr"]
     assert (result["low"], result["mean"], result["high"]) == (2, 2, 2)
+    reference_dir = tmp_path / "reference"
+    reference_dir.mkdir()
+    for name in SYSTEMS:
+        write_csv(reference_dir / f"{name}.csv", baseline)
+    independent = external(tmp_path, meta, scores, draws=60)
+    assert all(v["si_sdr"] == result for v in independent["paired"].values())
+    with pytest.raises(ValueError, match="not paired"):
+        external(tmp_path, meta[::-1], scores, draws=60)
     assert result["wins"] == 824 and result["losses"] == 0
     assert report["by"]["speaker"]["p257"]["count"] == 431
     assert sum(x["count"] for x in report["by"]["noise"].values()) == 824

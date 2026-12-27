@@ -22,6 +22,7 @@ from experiments.collect import PRIMARY, SEEDS, VARIANTS, validate_log
 from experiments.data import Corpus
 from experiments.evaluate import FIELDS, verify_weights
 from experiments.prepare import NUMBERS, VALIDATION
+from experiments.reference_report import external
 from experiments.report import make_report, read_scores, rounded
 from hopmask import HOP, load_model
 
@@ -181,6 +182,10 @@ def audit(cache=None, weights=None):
         rounded(make_report(metadata, scores)) == report, "Summary differs from paired scores"
     )
     print(f"{len(scores)} conditions, {len(metadata)} records, paired comparisons reproduced.")
+    require(
+        external(STUDY, metadata, scores) == read_json(STUDY / "reference/summary.json"),
+        "External reference differs from paired recordings",
+    )
     html = ROOT / "docs/index.html"
     data = embedded(html)
     wasm = base64.b64decode(data["wasm"], validate=True)
