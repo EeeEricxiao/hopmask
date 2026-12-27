@@ -39,6 +39,7 @@ from .onset import select as onset_clips
 from .onset import verify as verify_onset
 from .parity import fixtures
 from .plugin_timings import summarize as plugin_summary
+from .state_probe import verify as verify_states
 from .tables import render_tables
 
 STUDY = ROOT / "study"
@@ -244,6 +245,9 @@ def check_independent(root, metadata, scores):
     require(
         verify_onset(root / "onset.csv") == read_json(root / "onset.json"), "Stale tone summary"
     )
+    require(
+        verify_states(root) == read_json(root / "state.json"), "Stale GRU intervention summary"
+    )
 
 
 def audit(cache=None, weights=None):
@@ -286,7 +290,7 @@ def audit(cache=None, weights=None):
     )
     render(STUDY, check=True)
     render_tables(STUDY, check=True)
-    print("Training, paired effects and recognition charts match the study.")
+    print("Training, paired effects, recognition and onset charts match the study.")
     html = ROOT / "docs/index.html"
     data = embedded(html)
     wasm = base64.b64decode(data["wasm"], validate=True)

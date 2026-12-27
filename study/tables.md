@@ -234,6 +234,22 @@ Early and late are the first and second 1.024 seconds. Each value is the mean SN
 | 4000 / Phase | 0.11 | -0.37 | 0.10 | +0.46 | -0.98 | 0.04 |
 | 4000 / Gain | 0.27 | -0.31 | -0.09 | +0.23 | -0.90 | -0.63 |
 
+### Reset at the end of the silent prefix
+
+Mean SNR in dB from [all 7,488 state interventions](runtime/state.csv). The first four columns show the first 1.024 seconds and the next four columns show the second 1.024 seconds. G resets both global layers. L resets the local tile state. Both resets restore the cold state. Over 3,456 paired trials the largest absolute SNR difference against Rust was 0.000679 dB.
+
+| Hz / filter | Early none | Early G | Early L | Early both | Late none | Late G | Late L | Late both |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Clean / HopMask | 46.99 | 36.13 | 48.19 | 40.41 | 47.62 | 48.07 | 48.03 | 48.41 |
+| Clean / Phase | 46.69 | 40.32 | 46.58 | 39.78 | 45.82 | 46.34 | 45.98 | 46.29 |
+| Clean / Gain | 49.30 | 37.29 | 49.44 | 39.28 | 48.43 | 49.42 | 49.21 | 49.51 |
+| 40–120 / HopMask | -0.39 | 4.16 | -0.33 | 2.40 | -0.88 | 3.70 | 0.72 | 3.23 |
+| 40–120 / Phase | -0.26 | 4.15 | -0.13 | 3.29 | 1.35 | 6.16 | 2.78 | 6.15 |
+| 40–120 / Gain | 0.32 | 7.51 | 0.81 | 3.49 | 6.22 | 8.17 | 7.37 | 8.37 |
+| 160–4k / HopMask | -0.37 | -0.09 | -0.32 | -0.02 | -0.86 | -0.16 | -0.69 | 0.12 |
+| 160–4k / Phase | -0.34 | 0.08 | -0.20 | 1.21 | -0.48 | 1.41 | 0.99 | 4.23 |
+| 160–4k / Gain | -0.34 | 1.23 | -0.30 | 1.77 | -0.88 | 0.48 | -0.71 | 1.78 |
+
 ## Timing samples
 
 Durations are in microseconds, on one Windows x64 laptop. The first measurement set below ran without concurrent model fitting. The other ran while a GPU fit was in progress. These are separate runs under ordinary OS scheduling. They do not isolate a causal effect of load.

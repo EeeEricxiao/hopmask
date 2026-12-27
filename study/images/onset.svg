@@ -1,0 +1,290 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 698" width="1080" height="698" role="img" aria-labelledby="title desc" font-family="Inter,Segoe UI,Arial,sans-serif">
+<title id="title">What did the filter hear first?</title>
+<desc id="desc">Each group measures the same scored speech plus a tone. Before speech, the filter starts fresh, hears silence or hears the tone alone. The 40 Hz point dominates the three-tap filter&#x27;s average response below 125 Hz.</desc>
+<rect width="100%" height="100%" rx="16" fill="#fafbf8"/>
+<text x="35.0" y="46.0" fill="#161c29" font-size="26" font-weight="700" text-anchor="start">What did the filter hear first?</text>
+<text x="35.0" y="77.0" fill="#555e6c" font-size="17" font-weight="400" text-anchor="start">Output SNR over the first 1.024 s    /    dB</text>
+<polyline points="570.00,36.00 570.00,47.00" stroke="#6451b9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="587.0" y="47.0" fill="#161c29" font-size="16" font-weight="600" text-anchor="start">Cold start</text>
+<polyline points="729.00,36.00 729.00,47.00" stroke="#ad4918" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="746.0" y="47.0" fill="#161c29" font-size="16" font-weight="600" text-anchor="start">Silence</text>
+<polyline points="888.00,36.00 888.00,47.00" stroke="#007451" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="905.0" y="47.0" fill="#161c29" font-size="16" font-weight="600" text-anchor="start">Tone alone</text>
+<text x="570.0" y="77.0" fill="#555e6c" font-size="16" font-weight="400" text-anchor="start">Prefix length    /    0 or 128 hops</text>
+<polyline points="35.00,95.00 1045.00,95.00" stroke="#dce0df" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="35.0" y="125.0" fill="#161c29" font-size="17" font-weight="650" text-anchor="start">Three taps</text>
+<text x="61.0" y="249.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="end">0</text>
+<polyline points="73.00,244.00 1044.00,244.00" stroke="#555e6c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="61.0" y="209.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="end">5</text>
+<polyline points="73.00,204.00 1044.00,204.00" stroke="#dce0df" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="61.0" y="169.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="end">10</text>
+<polyline points="73.00,164.00 1044.00,164.00" stroke="#dce0df" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M99 244 V182.754" stroke="#6451b9" stroke-width="10"/>
+<polyline points="95.00,182.75 103.00,182.75" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M114 244 V247.023" stroke="#ad4918" stroke-width="10"/>
+<polyline points="110.00,247.02 118.00,247.02" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M129 244 V133.979" stroke="#007451" stroke-width="10"/>
+<polyline points="125.00,133.98 133.00,133.98" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="114.0" y="272.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">40</text>
+<path d="M180 244 V233.900" stroke="#6451b9" stroke-width="10"/>
+<polyline points="176.00,233.90 184.00,233.90" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M195 244 V247.177" stroke="#ad4918" stroke-width="10"/>
+<polyline points="191.00,247.18 199.00,247.18" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M210 244 V242.999" stroke="#007451" stroke-width="10"/>
+<polyline points="206.00,243.00 214.00,243.00" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="195.0" y="272.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">50</text>
+<path d="M261 244 V225.245" stroke="#6451b9" stroke-width="10"/>
+<polyline points="257.00,225.24 265.00,225.24" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M276 244 V247.539" stroke="#ad4918" stroke-width="10"/>
+<polyline points="272.00,247.54 280.00,247.54" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M291 244 V242.267" stroke="#007451" stroke-width="10"/>
+<polyline points="287.00,242.27 295.00,242.27" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="276.0" y="272.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">60</text>
+<path d="M342 244 V225.811" stroke="#6451b9" stroke-width="10"/>
+<polyline points="338.00,225.81 346.00,225.81" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M357 244 V247.106" stroke="#ad4918" stroke-width="10"/>
+<polyline points="353.00,247.11 361.00,247.11" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M372 244 V245.379" stroke="#007451" stroke-width="10"/>
+<polyline points="368.00,245.38 376.00,245.38" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="357.0" y="272.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">80</text>
+<path d="M423 244 V234.906" stroke="#6451b9" stroke-width="10"/>
+<polyline points="419.00,234.91 427.00,234.91" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M438 244 V246.873" stroke="#ad4918" stroke-width="10"/>
+<polyline points="434.00,246.87 442.00,246.87" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M453 244 V246.684" stroke="#007451" stroke-width="10"/>
+<polyline points="449.00,246.68 457.00,246.68" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="438.0" y="272.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">100</text>
+<path d="M504 244 V246.394" stroke="#6451b9" stroke-width="10"/>
+<polyline points="500.00,246.39 508.00,246.39" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M519 244 V247.050" stroke="#ad4918" stroke-width="10"/>
+<polyline points="515.00,247.05 523.00,247.05" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M534 244 V246.762" stroke="#007451" stroke-width="10"/>
+<polyline points="530.00,246.76 538.00,246.76" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="519.0" y="272.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">120</text>
+<path d="M585 244 V246.990" stroke="#6451b9" stroke-width="10"/>
+<polyline points="581.00,246.99 589.00,246.99" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M600 244 V247.130" stroke="#ad4918" stroke-width="10"/>
+<polyline points="596.00,247.13 604.00,247.13" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M615 244 V247.087" stroke="#007451" stroke-width="10"/>
+<polyline points="611.00,247.09 619.00,247.09" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="600.0" y="272.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">160</text>
+<path d="M666 244 V243.522" stroke="#6451b9" stroke-width="10"/>
+<polyline points="662.00,243.52 670.00,243.52" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M681 244 V247.170" stroke="#ad4918" stroke-width="10"/>
+<polyline points="677.00,247.17 685.00,247.17" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M696 244 V243.555" stroke="#007451" stroke-width="10"/>
+<polyline points="692.00,243.56 700.00,243.56" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="681.0" y="272.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">250</text>
+<path d="M747 244 V237.155" stroke="#6451b9" stroke-width="10"/>
+<polyline points="743.00,237.16 751.00,237.16" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M762 244 V246.773" stroke="#ad4918" stroke-width="10"/>
+<polyline points="758.00,246.77 766.00,246.77" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M777 244 V244.673" stroke="#007451" stroke-width="10"/>
+<polyline points="773.00,244.67 781.00,244.67" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="762.0" y="272.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">500</text>
+<path d="M828 244 V243.969" stroke="#6451b9" stroke-width="10"/>
+<polyline points="824.00,243.97 832.00,243.97" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M843 244 V246.327" stroke="#ad4918" stroke-width="10"/>
+<polyline points="839.00,246.33 847.00,246.33" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M858 244 V245.694" stroke="#007451" stroke-width="10"/>
+<polyline points="854.00,245.69 862.00,245.69" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="843.0" y="272.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">1,000</text>
+<path d="M909 244 V246.702" stroke="#6451b9" stroke-width="10"/>
+<polyline points="905.00,246.70 913.00,246.70" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M924 244 V246.836" stroke="#ad4918" stroke-width="10"/>
+<polyline points="920.00,246.84 928.00,246.84" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M939 244 V246.591" stroke="#007451" stroke-width="10"/>
+<polyline points="935.00,246.59 943.00,246.59" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="924.0" y="272.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">2,000</text>
+<path d="M990 244 V246.813" stroke="#6451b9" stroke-width="10"/>
+<polyline points="986.00,246.81 994.00,246.81" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1005 244 V247.285" stroke="#ad4918" stroke-width="10"/>
+<polyline points="1001.00,247.28 1009.00,247.28" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1020 244 V247.236" stroke="#007451" stroke-width="10"/>
+<polyline points="1016.00,247.24 1024.00,247.24" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="1005.0" y="272.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">4,000</text>
+<text x="35.0" y="298.0" fill="#161c29" font-size="17" font-weight="650" text-anchor="start">Phase mask</text>
+<text x="61.0" y="422.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="end">0</text>
+<polyline points="73.00,417.00 1044.00,417.00" stroke="#555e6c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="61.0" y="382.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="end">5</text>
+<polyline points="73.00,377.00 1044.00,377.00" stroke="#dce0df" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="61.0" y="342.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="end">10</text>
+<polyline points="73.00,337.00 1044.00,337.00" stroke="#dce0df" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M99 417 V345.799" stroke="#6451b9" stroke-width="10"/>
+<polyline points="95.00,345.80 103.00,345.80" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M114 417 V419.980" stroke="#ad4918" stroke-width="10"/>
+<polyline points="110.00,419.98 118.00,419.98" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M129 417 V393.422" stroke="#007451" stroke-width="10"/>
+<polyline points="125.00,393.42 133.00,393.42" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="114.0" y="445.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">40</text>
+<path d="M180 417 V403.862" stroke="#6451b9" stroke-width="10"/>
+<polyline points="176.00,403.86 184.00,403.86" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M195 417 V419.887" stroke="#ad4918" stroke-width="10"/>
+<polyline points="191.00,419.89 199.00,419.89" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M210 417 V404.460" stroke="#007451" stroke-width="10"/>
+<polyline points="206.00,404.46 214.00,404.46" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="195.0" y="445.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">50</text>
+<path d="M261 417 V396.116" stroke="#6451b9" stroke-width="10"/>
+<polyline points="257.00,396.12 265.00,396.12" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M276 417 V415.879" stroke="#ad4918" stroke-width="10"/>
+<polyline points="272.00,415.88 280.00,415.88" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M291 417 V398.440" stroke="#007451" stroke-width="10"/>
+<polyline points="287.00,398.44 295.00,398.44" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="276.0" y="445.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">60</text>
+<path d="M342 417 V405.953" stroke="#6451b9" stroke-width="10"/>
+<polyline points="338.00,405.95 346.00,405.95" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M357 417 V419.120" stroke="#ad4918" stroke-width="10"/>
+<polyline points="353.00,419.12 361.00,419.12" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M372 417 V402.561" stroke="#007451" stroke-width="10"/>
+<polyline points="368.00,402.56 376.00,402.56" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="357.0" y="445.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">80</text>
+<path d="M423 417 V379.376" stroke="#6451b9" stroke-width="10"/>
+<polyline points="419.00,379.38 427.00,379.38" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M438 417 V419.683" stroke="#ad4918" stroke-width="10"/>
+<polyline points="434.00,419.68 442.00,419.68" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M453 417 V364.558" stroke="#007451" stroke-width="10"/>
+<polyline points="449.00,364.56 457.00,364.56" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="438.0" y="445.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">100</text>
+<path d="M504 417 V412.782" stroke="#6451b9" stroke-width="10"/>
+<polyline points="500.00,412.78 508.00,412.78" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M519 417 V420.025" stroke="#ad4918" stroke-width="10"/>
+<polyline points="515.00,420.02 523.00,420.02" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M534 417 V409.102" stroke="#007451" stroke-width="10"/>
+<polyline points="530.00,409.10 538.00,409.10" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="519.0" y="445.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">120</text>
+<path d="M585 417 V417.917" stroke="#6451b9" stroke-width="10"/>
+<polyline points="581.00,417.92 589.00,417.92" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M600 417 V419.945" stroke="#ad4918" stroke-width="10"/>
+<polyline points="596.00,419.94 604.00,419.94" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M615 417 V412.768" stroke="#007451" stroke-width="10"/>
+<polyline points="611.00,412.77 619.00,412.77" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="600.0" y="445.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">160</text>
+<path d="M666 417 V417.775" stroke="#6451b9" stroke-width="10"/>
+<polyline points="662.00,417.77 670.00,417.77" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M681 417 V420.098" stroke="#ad4918" stroke-width="10"/>
+<polyline points="677.00,420.10 685.00,420.10" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M696 417 V408.893" stroke="#007451" stroke-width="10"/>
+<polyline points="692.00,408.89 700.00,408.89" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="681.0" y="445.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">250</text>
+<path d="M747 417 V398.305" stroke="#6451b9" stroke-width="10"/>
+<polyline points="743.00,398.30 751.00,398.30" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M762 417 V419.298" stroke="#ad4918" stroke-width="10"/>
+<polyline points="758.00,419.30 766.00,419.30" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M777 417 V399.202" stroke="#007451" stroke-width="10"/>
+<polyline points="773.00,399.20 781.00,399.20" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="762.0" y="445.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">500</text>
+<path d="M828 417 V390.854" stroke="#6451b9" stroke-width="10"/>
+<polyline points="824.00,390.85 832.00,390.85" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M843 417 V419.843" stroke="#ad4918" stroke-width="10"/>
+<polyline points="839.00,419.84 847.00,419.84" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M858 417 V379.400" stroke="#007451" stroke-width="10"/>
+<polyline points="854.00,379.40 862.00,379.40" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="843.0" y="445.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">1,000</text>
+<path d="M909 417 V402.970" stroke="#6451b9" stroke-width="10"/>
+<polyline points="905.00,402.97 913.00,402.97" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M924 417 V419.119" stroke="#ad4918" stroke-width="10"/>
+<polyline points="920.00,419.12 928.00,419.12" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M939 417 V358.677" stroke="#007451" stroke-width="10"/>
+<polyline points="935.00,358.68 943.00,358.68" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="924.0" y="445.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">2,000</text>
+<path d="M990 417 V416.142" stroke="#6451b9" stroke-width="10"/>
+<polyline points="986.00,416.14 994.00,416.14" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1005 417 V419.929" stroke="#ad4918" stroke-width="10"/>
+<polyline points="1001.00,419.93 1009.00,419.93" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1020 417 V416.238" stroke="#007451" stroke-width="10"/>
+<polyline points="1016.00,416.24 1024.00,416.24" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="1005.0" y="445.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">4,000</text>
+<text x="35.0" y="471.0" fill="#161c29" font-size="17" font-weight="650" text-anchor="start">Gain only</text>
+<text x="61.0" y="595.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="end">0</text>
+<polyline points="73.00,590.00 1044.00,590.00" stroke="#555e6c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="61.0" y="555.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="end">5</text>
+<polyline points="73.00,550.00 1044.00,550.00" stroke="#dce0df" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="61.0" y="515.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="end">10</text>
+<polyline points="73.00,510.00 1044.00,510.00" stroke="#dce0df" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M99 590 V538.061" stroke="#6451b9" stroke-width="10"/>
+<polyline points="95.00,538.06 103.00,538.06" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M114 590 V582.818" stroke="#ad4918" stroke-width="10"/>
+<polyline points="110.00,582.82 118.00,582.82" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M129 590 V559.184" stroke="#007451" stroke-width="10"/>
+<polyline points="125.00,559.18 133.00,559.18" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="114.0" y="618.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">40</text>
+<path d="M180 590 V566.080" stroke="#6451b9" stroke-width="10"/>
+<polyline points="176.00,566.08 184.00,566.08" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M195 590 V584.496" stroke="#ad4918" stroke-width="10"/>
+<polyline points="191.00,584.50 199.00,584.50" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M210 590 V568.796" stroke="#007451" stroke-width="10"/>
+<polyline points="206.00,568.80 214.00,568.80" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="195.0" y="618.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">50</text>
+<path d="M261 590 V554.248" stroke="#6451b9" stroke-width="10"/>
+<polyline points="257.00,554.25 265.00,554.25" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M276 590 V581.304" stroke="#ad4918" stroke-width="10"/>
+<polyline points="272.00,581.30 280.00,581.30" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M291 590 V559.887" stroke="#007451" stroke-width="10"/>
+<polyline points="287.00,559.89 295.00,559.89" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="276.0" y="618.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">60</text>
+<path d="M342 590 V534.519" stroke="#6451b9" stroke-width="10"/>
+<polyline points="338.00,534.52 346.00,534.52" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M357 590 V589.755" stroke="#ad4918" stroke-width="10"/>
+<polyline points="353.00,589.76 361.00,589.76" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M372 590 V524.359" stroke="#007451" stroke-width="10"/>
+<polyline points="368.00,524.36 376.00,524.36" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="357.0" y="618.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">80</text>
+<path d="M423 590 V587.527" stroke="#6451b9" stroke-width="10"/>
+<polyline points="419.00,587.53 427.00,587.53" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M438 590 V593.350" stroke="#ad4918" stroke-width="10"/>
+<polyline points="434.00,593.35 442.00,593.35" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M453 590 V588.600" stroke="#007451" stroke-width="10"/>
+<polyline points="449.00,588.60 457.00,588.60" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="438.0" y="618.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">100</text>
+<path d="M504 590 V592.110" stroke="#6451b9" stroke-width="10"/>
+<polyline points="500.00,592.11 508.00,592.11" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M519 590 V592.846" stroke="#ad4918" stroke-width="10"/>
+<polyline points="515.00,592.85 523.00,592.85" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M534 590 V590.894" stroke="#007451" stroke-width="10"/>
+<polyline points="530.00,590.89 538.00,590.89" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="519.0" y="618.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">120</text>
+<path d="M585 590 V591.468" stroke="#6451b9" stroke-width="10"/>
+<polyline points="581.00,591.47 589.00,591.47" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M600 590 V593.013" stroke="#ad4918" stroke-width="10"/>
+<polyline points="596.00,593.01 604.00,593.01" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M615 590 V590.075" stroke="#007451" stroke-width="10"/>
+<polyline points="611.00,590.08 619.00,590.08" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="600.0" y="618.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">160</text>
+<path d="M666 590 V592.072" stroke="#6451b9" stroke-width="10"/>
+<polyline points="662.00,592.07 670.00,592.07" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M681 590 V592.962" stroke="#ad4918" stroke-width="10"/>
+<polyline points="677.00,592.96 685.00,592.96" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M696 590 V592.781" stroke="#007451" stroke-width="10"/>
+<polyline points="692.00,592.78 700.00,592.78" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="681.0" y="618.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">250</text>
+<path d="M747 590 V550.195" stroke="#6451b9" stroke-width="10"/>
+<polyline points="743.00,550.20 751.00,550.20" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M762 590 V593.088" stroke="#ad4918" stroke-width="10"/>
+<polyline points="758.00,593.09 766.00,593.09" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M777 590 V581.394" stroke="#007451" stroke-width="10"/>
+<polyline points="773.00,581.39 781.00,581.39" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="762.0" y="618.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">500</text>
+<path d="M828 590 V542.049" stroke="#6451b9" stroke-width="10"/>
+<polyline points="824.00,542.05 832.00,542.05" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M843 590 V592.284" stroke="#ad4918" stroke-width="10"/>
+<polyline points="839.00,592.28 847.00,592.28" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M858 590 V564.772" stroke="#007451" stroke-width="10"/>
+<polyline points="854.00,564.77 862.00,564.77" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="843.0" y="618.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">1,000</text>
+<path d="M909 590 V591.496" stroke="#6451b9" stroke-width="10"/>
+<polyline points="905.00,591.50 913.00,591.50" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M924 590 V592.354" stroke="#ad4918" stroke-width="10"/>
+<polyline points="920.00,592.35 928.00,592.35" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M939 590 V591.645" stroke="#007451" stroke-width="10"/>
+<polyline points="935.00,591.64 943.00,591.64" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="924.0" y="618.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">2,000</text>
+<path d="M990 590 V587.879" stroke="#6451b9" stroke-width="10"/>
+<polyline points="986.00,587.88 994.00,587.88" stroke="#6451b9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1005 590 V592.499" stroke="#ad4918" stroke-width="10"/>
+<polyline points="1001.00,592.50 1009.00,592.50" stroke="#ad4918" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1020 590 V590.680" stroke="#007451" stroke-width="10"/>
+<polyline points="1016.00,590.68 1024.00,590.68" stroke="#007451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="1005.0" y="618.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">4,000</text>
+<polyline points="35.00,642.00 1045.00,642.00" stroke="#dce0df" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="35.0" y="675.0" fill="#555e6c" font-size="16" font-weight="400" text-anchor="start">Frequency in Hz    /    48 validation clips per group    /    One 0 dB tone per trial    /    Equal spacing for readability</text>
+</svg>

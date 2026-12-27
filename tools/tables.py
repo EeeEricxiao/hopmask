@@ -283,6 +283,7 @@ def runtime(read):
 
 def diagnostic(root, read):
     from .native_scores import LABELS, START
+    from .state_probe import RESETS
 
     with (root / "runtime/test-native.csv").open(encoding="utf8", newline="") as f:
         rows = list(csv.DictReader(f))
@@ -309,6 +310,16 @@ def diagnostic(root, read):
                 f"{diff:+.2f}",
                 f"{row['silence']['late']:.2f}",
                 f"{row['tone']['late']:.2f}",
+            ]
+        )
+    swap = read("runtime/state.json")
+    probes = []
+    for row in swap["groups"]:
+        label = {"clean": "Clean", "below125": "40–120", "above125": "160–4k"}[row["group"]]
+        probes.append(
+            [
+                f"{label} / {FILTERS[row['model']]}",
+                *[f"{row[name][key]:.2f}" for key in ("early", "late") for name in RESETS],
             ]
         )
     return [
@@ -346,6 +357,22 @@ def diagnostic(root, read):
                 "Late tone",
             ],
             tones,
+        ),
+        "### Reset at the end of the silent prefix",
+        f"Mean SNR in dB from [all {swap['trials']:,} state interventions](runtime/state.csv). "
+        "The first four columns show the first 1.024 seconds and the next four columns show the second 1.024 seconds. "
+        "G resets both global layers. L resets the local tile state. Both resets restore the cold state. "
+        f"Over {swap['matched']:,} paired trials the largest absolute SNR difference against Rust was {swap['max_native_gap_db']:.6f} dB.",
+        table(
+            [
+                "Hz / filter",
+                *[
+                    window + " " + reset
+                    for window in ("Early", "Late")
+                    for reset in ("none", "G", "L", "both")
+                ],
+            ],
+            probes,
         ),
     ]
 

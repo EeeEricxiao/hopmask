@@ -43,6 +43,8 @@ The experiments and audit commands run from the repository.
 python -m experiments.report --check
 python -m experiments.reference_report --check
 python -m experiments.asr_report --check
+python -m tools.onset --check
+python -m tools.state_probe --check
 python -m tools.figures --check
 python -m tools.tables --check
 python -m tools.audit
@@ -242,3 +244,21 @@ copying the input into WASM memory and the host call. See the
 The [CLAP effect](../plugin/README.md) has its own build, C host and
 [host-rate tests](plugin.md). These use the same primary weights and Rust
 engine. The effect and CLAP headers are optional for every command above.
+
+## 5. Repeat the exploratory diagnostics
+
+Complete sections 2 and 4 and prepare the validation split from the training
+archives. Run the following in a fresh checkout if you want to preserve the
+published CSVs. These commands regenerate them in place. The final command
+requires the preceding tone observations for its cross-engine checks.
+
+```sh
+python -m tools.native_scores data/16k "$bin/examples/segments" study/runtime/test-native.csv --jobs 3
+python -m tools.onset --cache data/16k --segments "$bin/examples/segments" --jobs 3
+python -m tools.state_probe --cache data/16k
+```
+
+The [diagnostic design](onset-plan.md) separates the observation on test
+data, the synthetic mixture experiment and the subsequent GRU intervention.
+Both the Rust executable and the PyTorch path use the three seed-173
+exports in the repository. Last digits may vary with CPU and math library.

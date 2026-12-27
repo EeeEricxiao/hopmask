@@ -304,6 +304,64 @@ def transfer(report):
     return chart.render()
 
 
+def onset(summary):
+    """Categorical frequencies, with a shared linear SNR scale for all three filters."""
+    chart = Chart(
+        698,
+        "What did the filter hear first?",
+        "Each group measures the same scored speech plus a tone. Before speech, "
+        "the filter starts fresh, hears silence or hears the tone alone. "
+        "The 40 Hz point dominates the three-tap filter's average response below 125 Hz.",
+    )
+    chart.text(35, 77, "Output SNR over the first 1.024 s    /    dB", 17, color=MUTED)
+    styles = (
+        ("cold", "Cold start", PURPLE),
+        ("silence", "Silence", ORANGE),
+        ("tone", "Tone alone", GREEN),
+    )
+    for i, (_, label, color) in enumerate(styles):
+        x = 570 + i * 159
+        chart.path([(x, 36), (x, 47)], color, 8)
+        chart.text(x + 17, 47, label, 16, weight=600)
+    chart.text(570, 77, "Prefix length    /    0 or 128 hops", 16, color=MUTED)
+    chart.path([(35, 95), (WIDTH - 35, 95)])
+    data = {
+        (row["model"], row["group"]): row for row in summary if isinstance(row["group"], int)
+    }
+    tones = sorted({hz for _, hz in data})
+    if len(tones) != 12 or len(data) != 36:
+        raise ValueError("Missing stimulus frequency")
+    for i, (model, (name, _, _)) in enumerate(FIT.items()):
+        base = 244 + i * 173
+        chart.text(35, base - 119, name, 17, weight=650)
+        for db in (0, 5, 10):
+            y = base - db * 8
+            chart.text(61, y + 5, str(db), 15, color=MUTED, anchor="end")
+            chart.path([(73, y), (1044, y)], MUTED if db == 0 else GRID)
+        for j, hz in enumerate(tones):
+            x = 114 + j * 81
+            for n, (key, _, color) in enumerate(styles):
+                value = data[model, hz][key]["early"]
+                if not -2 < value < 15:
+                    raise ValueError("Extend the SNR scale")
+                u = x + (n - 1) * 15
+                end = base - 8 * value
+                chart.parts.append(
+                    f'<path d="M{u} {base} V{end:.3f}" stroke="{color}" stroke-width="10"/>'
+                )
+                chart.path([(u - 4, end), (u + 4, end)], color, 1.6)
+            chart.text(x, base + 28, f"{hz:,}", 15, anchor="middle", color=MUTED)
+    chart.path([(35, 642), (WIDTH - 35, 642)])
+    chart.text(
+        35,
+        675,
+        "Frequency in Hz    /    48 validation clips per group    /    One 0 dB tone per trial    /    Equal spacing for readability",
+        16,
+        color=MUTED,
+    )
+    return chart.render()
+
+
 def figures(root):
     def read(name):
         return json.loads((root / name).read_text(encoding="utf8"))
@@ -314,6 +372,7 @@ def figures(root):
         "training.svg": training(traces),
         "paired.svg": paired(read("summary.json")),
         "recognition.svg": transfer(read("asr/summary.json")),
+        "onset.svg": onset(read("runtime/onset.json")),
     }
 
 

@@ -365,7 +365,7 @@ def layouts(page, output):
 
 def check_charts(page, output):
     """Verify the rendered text extents, including fallback fonts, without a server."""
-    for key in ("training", "paired", "recognition"):
+    for key in ("training", "paired", "recognition", "onset"):
         path = HERE.parent / "study" / "images" / f"{key}.svg"
         source = path.read_text(encoding="utf8")
         page.set_content('<!doctype html><meta charset="utf-8">' + source)

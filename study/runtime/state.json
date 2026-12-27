@@ -1,0 +1,223 @@
+{
+  "trials": 7488,
+  "matched": 3456,
+  "max_native_gap_db": 0.000678724,
+  "groups": [
+    {
+      "group": "clean",
+      "model": "complex",
+      "neither": {
+        "early": 46.9884143,
+        "late": 47.6212741,
+        "whole": 47.4457058
+      },
+      "global": {
+        "early": 36.1332995,
+        "late": 48.0661238,
+        "whole": 39.1722669
+      },
+      "local": {
+        "early": 48.1929041,
+        "late": 48.0330417,
+        "whole": 48.3289333
+      },
+      "both": {
+        "early": 40.4146538,
+        "late": 48.4138726,
+        "whole": 42.9586045
+      }
+    },
+    {
+      "group": "clean",
+      "model": "phase",
+      "neither": {
+        "early": 46.6903354,
+        "late": 45.824739,
+        "whole": 46.5094944
+      },
+      "global": {
+        "early": 40.3213633,
+        "late": 46.3439829,
+        "whole": 42.5856508
+      },
+      "local": {
+        "early": 46.5835827,
+        "late": 45.9835821,
+        "whole": 46.5708111
+      },
+      "both": {
+        "early": 39.7795577,
+        "late": 46.2942249,
+        "whole": 42.1262041
+      }
+    },
+    {
+      "group": "clean",
+      "model": "magnitude",
+      "neither": {
+        "early": 49.2980341,
+        "late": 48.4306976,
+        "whole": 49.0303741
+      },
+      "global": {
+        "early": 37.289077,
+        "late": 49.4171617,
+        "whole": 40.345236
+      },
+      "local": {
+        "early": 49.4412365,
+        "late": 49.2142323,
+        "whole": 49.4891782
+      },
+      "both": {
+        "early": 39.2786814,
+        "late": 49.5131922,
+        "whole": 42.1308196
+      }
+    },
+    {
+      "group": "below125",
+      "model": "complex",
+      "neither": {
+        "early": -0.3909936,
+        "late": -0.8844712,
+        "whole": 0.0528189
+      },
+      "global": {
+        "early": 4.1629071,
+        "late": 3.7041429,
+        "whole": 4.0688742
+      },
+      "local": {
+        "early": -0.3296478,
+        "late": 0.7228887,
+        "whole": 0.5982065
+      },
+      "both": {
+        "early": 2.3956228,
+        "late": 3.2326209,
+        "whole": 3.0343981
+      }
+    },
+    {
+      "group": "below125",
+      "model": "phase",
+      "neither": {
+        "early": -0.261956,
+        "late": 1.3532358,
+        "whole": 0.8129949
+      },
+      "global": {
+        "early": 4.1491736,
+        "late": 6.1638921,
+        "whole": 4.8476035
+      },
+      "local": {
+        "early": -0.1289133,
+        "late": 2.7788726,
+        "whole": 1.1975985
+      },
+      "both": {
+        "early": 3.294002,
+        "late": 6.1549465,
+        "whole": 4.3094504
+      }
+    },
+    {
+      "group": "below125",
+      "model": "magnitude",
+      "neither": {
+        "early": 0.3214973,
+        "late": 6.2243722,
+        "whole": 2.2232046
+      },
+      "global": {
+        "early": 7.5132639,
+        "late": 8.168103,
+        "whole": 7.72118
+      },
+      "local": {
+        "early": 0.8050786,
+        "late": 7.3702719,
+        "whole": 2.7733934
+      },
+      "both": {
+        "early": 3.4886215,
+        "late": 8.3737761,
+        "whole": 5.0235184
+      }
+    },
+    {
+      "group": "above125",
+      "model": "complex",
+      "neither": {
+        "early": -0.3650029,
+        "late": -0.8564046,
+        "whole": 0.0759668
+      },
+      "global": {
+        "early": -0.0937583,
+        "late": -0.160816,
+        "whole": 0.4827033
+      },
+      "local": {
+        "early": -0.3238813,
+        "late": -0.6923929,
+        "whole": 0.1706498
+      },
+      "both": {
+        "early": -0.0239895,
+        "late": 0.1174496,
+        "whole": 0.6229234
+      }
+    },
+    {
+      "group": "above125",
+      "model": "phase",
+      "neither": {
+        "early": -0.3381879,
+        "late": -0.4775747,
+        "whole": 0.24569
+      },
+      "global": {
+        "early": 0.0815363,
+        "late": 1.4131308,
+        "whole": 1.106062
+      },
+      "local": {
+        "early": -0.2027204,
+        "late": 0.9887881,
+        "whole": 0.8428053
+      },
+      "both": {
+        "early": 1.2090949,
+        "late": 4.2298186,
+        "whole": 2.7368225
+      }
+    },
+    {
+      "group": "above125",
+      "model": "magnitude",
+      "neither": {
+        "early": -0.3374921,
+        "late": -0.8828312,
+        "whole": 0.0775941
+      },
+      "global": {
+        "early": 1.2280913,
+        "late": 0.4818958,
+        "whole": 1.311249
+      },
+      "local": {
+        "early": -0.2967062,
+        "late": -0.7111662,
+        "whole": 0.1772706
+      },
+      "both": {
+        "early": 1.7675166,
+        "late": 1.7801923,
+        "whole": 2.1785332
+      }
+    }
+  ]
+}
