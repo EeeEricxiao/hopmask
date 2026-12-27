@@ -65,8 +65,32 @@ def test_tracks(page):
         page.keyboard.press(str(i))
         assert page.locator(f"[data-track={track}]").get_attribute("aria-pressed") == "true"
         assert page.locator("#play").get_attribute("data-action") == "pause"
-    page.locator("#play").click()
+    page.keyboard.press("2")
+    for name in ("phase", "magnitude"):
+        page.locator(f"[data-model={name}]").click()
+        ready(page)
+        eventually(page, "document.getElementById('play').dataset.action==='pause'")
+        assert page.locator("[data-track=enhanced]").get_attribute("aria-pressed") == "true"
+    count = "() => [window.fakeInput.runs, window.fakeInput.starts]"
+    before = page.evaluate(count)
+    assert before[0] == 3 and before[1] > 0
+    for name in ("complex", "magnitude", "phase", "complex"):
+        page.locator(f"[data-model={name}]").click()
+        ready(page)
+        assert page.locator("#play").get_attribute("data-action") == "pause"
+    assert page.evaluate(count) == before
+    page.keyboard.press("k")
     assert page.locator("#play").get_attribute("data-action") == "play"
+    seek = page.locator("#seek")
+    seek.press("Home")
+    seek.press("ArrowRight")
+    assert abs(float(seek.input_value()) - 0.1) < 0.002
+    seek.press("Shift+ArrowRight")
+    assert abs(float(seek.input_value()) - 1.1) < 0.002
+    # The cursor is shared by all versions, even while paused.
+    page.locator("[data-model=phase]").click()
+    assert abs(float(seek.input_value()) - 1.1) < 0.002
+    page.locator("[data-model=complex]").click()
     page.locator("#loop").click()
     for idx in (2, 1, 4, 3, 0):
         page.locator(f"[data-sample='{idx}']").click()
@@ -79,6 +103,14 @@ def test_tracks(page):
     }""")
     ready(page)
     assert page.locator("[data-sample='1']").get_attribute("aria-pressed") == "true"
+    # Return to a cached result before an uncached prediction arrives.
+    page.evaluate("""() => {
+      for (const model of ["phase", "complex"]) {
+        document.querySelector("[data-model="+model+"]").click();
+      }
+    }""")
+    ready(page)
+    assert page.locator("[data-model=complex]").get_attribute("aria-pressed") == "true"
 
 
 def test_file(page, data):
@@ -153,6 +185,27 @@ def test_live(page):
             page.keyboard.press("Escape")
         eventually(page, "window.fakeInput.tracks.every(t=>t.readyState==='ended')")
     assert page.evaluate("window.fakeInput.requests===3")
+    page.evaluate("window.fakeInput.deny=true")
+    page.locator("#live").click()
+    page.locator("#mic").click()
+    eventually(
+        page, "document.getElementById('liveStatus').textContent.includes('permissions')"
+    )
+    assert page.locator("#mic").is_enabled() and page.locator("#monitor").is_disabled()
+    # A user can close a dialog while the browser's permission prompt is open.
+    # Resolve a delayed request after a separate clip session has started.
+    page.evaluate("() => {window.fakeInput.deny=false; window.fakeInput.defer=true;}")
+    page.locator("#mic").click()
+    eventually(page, "typeof window.fakeInput.release==='function'")
+    page.locator("#liveClose").click()
+    page.locator("#live").click()
+    page.locator("#loopClip").click()
+    eventually(page, "document.getElementById('liveStatus').textContent.includes('blocks')")
+    page.evaluate("window.fakeInput.release()")
+    eventually(page, "window.fakeInput.tracks.every(t=>t.readyState==='ended')")
+    assert page.locator("#monitor").get_attribute("aria-pressed") == "true"
+    assert page.evaluate("window.fakeInput.requests===5")
+    page.locator("#liveClose").click()
 
 
 def layouts(page, output):

@@ -124,8 +124,11 @@ export function installLive({ $, t, player, processor, assets, current, notify }
       };
       paint(session);
     } catch (error) {
-      console.warn("HopMask live", error.name, error.message);
-      if (!session || active === session) stop(microphone ? "liveFail" : "noLive");
+      if (session && active !== session) return;
+      if (!["NotAllowedError", "NotFoundError", "NotReadableError"].includes(error.name)) {
+        console.warn("HopMask live", error.name, error.message);
+      }
+      stop(microphone ? "liveFail" : "noLive");
     }
   }
 
@@ -157,7 +160,9 @@ export function installLive({ $, t, player, processor, assets, current, notify }
     active.gate.gain.setTargetAtTime(active.enabled ? 1 : 0, active.context.currentTime, 0.01);
     paint(active);
   };
-  dialog.addEventListener("close", () => stop());
+  dialog.addEventListener("close", () => {
+    if (!dialog.open) stop();
+  });
   dialog.addEventListener("cancel", () => stop());
   window.addEventListener("pagehide", () => stop());
   document.addEventListener("visibilitychange", () => {

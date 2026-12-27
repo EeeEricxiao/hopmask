@@ -1,4 +1,5 @@
-// Synchronous sources share a start time. A/B changes adjust gains only.
+// Synchronous sources share a start time. Revisited models run as muted
+// voices on the same clock, so A/B comparisons only change gains.
 import { RATE } from "./engine.mjs";
 
 export function gains(track, wet) {
@@ -29,12 +30,29 @@ export class Audition {
     this.duration = 0;
   }
 
-  setClip(noisy, enhanced, clean) {
+  setClip(noisy, clean) {
     this.pause();
-    this.audio = [noisy, enhanced, clean];
-    this.buffers = null;
+    this.voices = new Map([["noisy", noisy]]);
+    if (clean) this.voices.set("clean", clean);
+    this.buffers = new Map();
     this.duration = noisy.length / RATE;
     this.offset = 0;
+  }
+
+  select(model, enhanced) {
+    if (!this.voices.has(model)) {
+      if (this.playing) throw new Error("Pause before adding a new voice");
+      if (this.voices.get("noisy").length !== enhanced.length) throw new Error("Length mismatch");
+      this.voices.set(model, enhanced);
+    }
+    this.model = model;
+    this.setMix(this.track, this.wet);
+  }
+
+  scale(name, factors) {
+    if (name === "noisy") return factors[0];
+    if (name === "clean") return factors[2];
+    return name === this.model ? factors[1] : 0;
   }
 
   get playing() {
@@ -51,9 +69,9 @@ export class Audition {
     this.track = track;
     this.wet = wet;
     const factors = gains(track, wet);
-    this.nodes.forEach(({ level }, i) => {
-      const now = this.context.currentTime;
-      level.gain.setTargetAtTime(factors[i], now, 0.004);
+    const now = this.context?.currentTime;
+    this.nodes.forEach(({ name, level }) => {
+      level.gain.setTargetAtTime(this.scale(name, factors), now, 0.004);
     });
   }
 
@@ -91,17 +109,16 @@ export class Audition {
       this.pause();
       return;
     }
-    if (!this.audio) return;
+    if (!this.voices) return;
     const epoch = ++this.epoch;
     if (!this.context) this.context = new AudioContext();
     await this.context.resume();
     if (epoch !== this.epoch) return;
-    if (!this.buffers) {
-      this.buffers = this.audio.filter(Boolean).map((x) => {
-        const b = this.context.createBuffer(1, x.length, RATE);
-        b.copyToChannel(x, 0);
-        return b;
-      });
+    for (const [name, audio] of this.voices) {
+      if (this.buffers.has(name)) continue;
+      const buffer = this.context.createBuffer(1, audio.length, RATE);
+      buffer.copyToChannel(audio, 0);
+      this.buffers.set(name, buffer);
     }
     this.start();
   }
@@ -110,14 +127,14 @@ export class Audition {
     if (this.offset >= this.duration) this.offset = 0;
     const context = this.context;
     const scales = gains(this.track, this.wet);
-    this.nodes = this.buffers.map((buffer, i) => {
+    this.nodes = Array.from(this.buffers, ([name, buffer]) => {
       const source = context.createBufferSource();
       const level = context.createGain();
       source.buffer = buffer;
       source.loop = this.loop;
-      level.gain.value = scales[i];
+      level.gain.value = this.scale(name, scales);
       source.connect(level).connect(context.destination);
-      return { source, level };
+      return { name, source, level };
     });
     const now = context.currentTime;
     this.origin = now - this.offset;

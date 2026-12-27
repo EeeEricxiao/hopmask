@@ -89,7 +89,7 @@ export const copy = {
       "SI-SDR compares this clip with its clean reference. Times cover local inference only. Both plots use the same scale.",
     custom:
       "Level change is the output/input RMS ratio. A clean reference is required to measure SI-SDR. Files stay in this tab.",
-    shortcuts: "Keys 1–4 switch tracks. Space plays or pauses.",
+    shortcuts: "Keys 1–4 switch tracks. K plays or pauses.",
     mono: "mono",
     stereo: "stereo",
     clipped: "samples clipped during PCM16 export.",
@@ -190,7 +190,7 @@ export const copy = {
     stats: "SI-SDR 使用本段的干净参考来计算。耗时只计本地推理，两张频谱使用相同色标。",
     custom:
       "电平变化按输出与输入的均方根之比计算。没有干净参考时无法测量 SI-SDR。文件只在本页处理。",
-    shortcuts: "按 1–4 切换轨道，空格播放或暂停。",
+    shortcuts: "按 1–4 切换轨道，按 K 播放或暂停。",
     mono: "单声道",
     stereo: "立体声",
     clipped: "个采样点在导出 PCM16 时被限幅。",

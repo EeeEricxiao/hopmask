@@ -28,6 +28,8 @@ const state = {
   sample: 0,
   clip: null,
   result: null,
+  cache: new Map(),
+  autoResume: false,
   request: 0,
   stage: "loading",
   ready: false,
@@ -58,7 +60,7 @@ function setBusy(key) {
   $("live").title = canLive ? t("live") : t("noLive");
   $("open").disabled = !state.ready;
   for (const b of all("[data-model]")) {
-    b.disabled = !state.ready || !assets.weights[b.dataset.model];
+    b.disabled = !state.ready || key === "reading" || !assets.weights[b.dataset.model];
     b.setAttribute("aria-pressed", String(b.dataset.model === state.model));
   }
   for (const b of all("[data-track]")) {
@@ -75,6 +77,7 @@ function drawTransport() {
   const position = player.position;
   const seek = $("seek");
   seek.value = String(position);
+  seek.setAttribute("aria-valuetext", timestamp(position) + " / " + timestamp(player.duration));
   $("time").textContent = timestamp(position);
   $("length").textContent = " / " + timestamp(player.duration);
   $("head").style.left = (100 * position) / Math.max(1 / RATE, player.duration) + "%";
@@ -203,18 +206,30 @@ let worker;
 function run(clip, sample, keep = false) {
   if (!state.ready || !clip) return;
   const id = ++state.request;
-  player.pause();
-  const offset = keep ? player.position : 0;
-  state.resumeAt = offset;
-  state.clip = clip;
-  state.sample = sample;
+  metric("parameters", packed.models[state.model].parameters.toLocaleString("en-US"));
+  const cached = keep && state.cache.get(state.model);
+  if (cached) {
+    showResult(cached);
+    return;
+  }
+  if (keep) {
+    state.autoResume = player.playing || state.autoResume;
+    player.pause();
+  } else {
+    state.autoResume = false;
+    state.cache.clear();
+    state.clip = clip;
+    state.sample = sample;
+    state.track = "enhanced";
+    player.setClip(clip.noisy, clip.clean);
+    player.setMix(state.track, state.mix);
+    $("seek").max = String(player.duration);
+    drawTransport();
+    drawClip();
+  }
   state.result = null;
-  if (!keep) state.track = "enhanced";
-  if (!clip.clean && state.track === "clean") state.track = "enhanced";
-  drawClip();
   setBusy("running");
   for (const field of ["quality", "processing", "speed"]) metric(field, "—");
-  metric("parameters", packed.models[state.model].parameters.toLocaleString("en-US"));
   worker.postMessage({
     kind: "run",
     model: state.model,
@@ -243,6 +258,7 @@ async function loadFile(file) {
     return;
   }
   const id = ++state.request;
+  state.autoResume = false;
   player.pause();
   state.sourceName = file.name;
   setBusy("reading");
@@ -255,6 +271,7 @@ async function loadFile(file) {
 }
 function engineFailed() {
   state.ready = false;
+  state.autoResume = false;
   player.pause();
   setBusy("engineError");
 }
@@ -271,6 +288,7 @@ function onMessage({ data }) {
   }
   if (data.id !== state.request) return;
   if (data.kind === "error") {
+    state.autoResume = false;
     if (data.stage === "decode") failFile(data.message);
     else setBusy("runError");
     return;
@@ -288,23 +306,29 @@ function onMessage({ data }) {
   }
   if (data.kind !== "result") return;
   const { noisy, clean } = state.clip;
-  state.result = {
+  const result = {
+    elapsed: data.elapsed,
     enhanced: data.enhanced,
     field: data.field,
     base: clean ? siSdr(clean, noisy) : null,
   };
-  player.setClip(noisy, data.enhanced, clean);
-  player.setMix(state.track, state.mix);
-  $("seek").max = String(player.duration);
-  player.seek(state.resumeAt);
+  state.cache.set(state.model, result);
+  showResult(result);
+}
+
+function showResult(result) {
+  state.result = result;
+  player.select(state.model, result.enhanced);
   drawTransport();
   axes($, player.duration);
-  plot($("original"), data.field, 0);
+  plot($("original"), result.field, 0);
   drawMix();
-  const elapsed = data.elapsed;
+  const elapsed = result.elapsed;
   metric("processing", elapsed > 0 ? elapsed.toFixed(1) : "<1", "ms");
   metric("speed", elapsed > 0 ? ((player.duration * 1000) / elapsed).toFixed(1) + "×" : "—");
   setBusy("");
+  if (state.autoResume && !document.hidden && !player.playing) togglePlayback();
+  state.autoResume = false;
 }
 
 function save() {
@@ -346,9 +370,19 @@ $("file").onchange = () => {
 };
 $("back").onclick = () => selectExample(0);
 $("save").onclick = save;
-$("play").onclick = () => player.toggle().catch(() => notify(t("audioError")));
+function togglePlayback() {
+  player.toggle().catch(() => notify(t("audioError")));
+}
+$("play").onclick = togglePlayback;
 $("loop").onclick = () => player.setLoop(!player.loop);
 $("seek").oninput = () => player.seek(Number($("seek").value));
+$("seek").onkeydown = (e) => {
+  const step = { ArrowLeft: -1, ArrowRight: 1, ArrowDown: -1, ArrowUp: 1 }[e.key];
+  if (step) {
+    e.preventDefault();
+    player.seek(player.position + step * (e.shiftKey ? 1 : 0.1));
+  }
+};
 let mixFrame;
 $("mix").oninput = () => {
   state.mix = Number($("mix").value) / 100;
@@ -359,7 +393,7 @@ $("mix").oninput = () => {
 window.addEventListener("keydown", (e) => {
   if ($("liveDialog").open || state.stage || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.target.closest("input,select,textarea,[contenteditable]")) return;
-  if (e.code === "Space" && !e.target.closest("button,a")) {
+  if (e.code === "KeyK" || (e.code === "Space" && !e.target.closest("button,a"))) {
     e.preventDefault();
     $("play").click();
   }
@@ -368,7 +402,10 @@ window.addEventListener("keydown", (e) => {
 window.addEventListener("resize", () => {
   if (state.result) axes($, player.duration);
 });
-window.addEventListener("pagehide", () => player.pause());
+window.addEventListener("pagehide", () => {
+  state.autoResume = false;
+  player.pause();
+});
 let drag = 0;
 function dragging(event) {
   if (!event.dataTransfer?.types.includes("Files")) return false;
