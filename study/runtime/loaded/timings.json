@@ -1,0 +1,39 @@
+{
+  "arch": "AMD64",
+  "audio_sha256": "a20afeb0f74a0fc8876594feeab69039cd45e99df0b5471edb478c6d844c4396",
+  "cpu": "Intel Core Ultra 9 275HX",
+  "hops": 12500,
+  "model_sha256": "c316ff5f19ca3ff8c4c1ebafb4dc4a9779a7de17e5188f590ca0564a2d287c7b",
+  "repetitions": 4,
+  "summary": {
+    "native": {
+      "count": 50000,
+      "max_us": 1385.4,
+      "mean_us": 88.36996600000002,
+      "median_us": 82.4,
+      "over_8ms": 0,
+      "p95_us": 109.6,
+      "p999_us": 241.1011000000042,
+      "p99_us": 143.2010000000002,
+      "rtf": 0.011046245750000003
+    },
+    "wasm": {
+      "count": 50000,
+      "max_us": 2076.1,
+      "mean_us": 145.76325,
+      "median_us": 142.9,
+      "over_8ms": 0,
+      "p95_us": 176.1,
+      "p999_us": 425.5003000000012,
+      "p99_us": 217.80100000000022,
+      "rtf": 0.01822040625
+    }
+  },
+  "system": "Windows",
+  "versions": {
+    "node": "v24.24.0",
+    "rustc": "rustc 1.91.1 (ed61e7d7e 2025-11-07)"
+  },
+  "warmup": 1024,
+  "wasm_sha256": "581803a00b346b39860aacfae46d2cee6eb21363381ddbffffd8ea5d1abef365"
+}
