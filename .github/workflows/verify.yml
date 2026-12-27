@@ -60,9 +60,11 @@ jobs:
       - name: Build sdist, rebuild wheel from it and install offline
         run: |
           python -m build
+          python -m tools.check_source dist --copy-to build/source
           python -m pip install --no-index --find-links dist --no-deps hopmask
           python -m pip check
       - name: Exercise installed API, CLI, training, resumption and scoring
+        working-directory: build/source
         run: |
           python -c "from hopmask import load_model; assert load_model().architecture == 'complex'"
           hopmask --help

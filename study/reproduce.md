@@ -1,7 +1,8 @@
 # Reproduction guide
 
 Pick the least expensive level that answers your question. Commands use a
-clone of the repository and a POSIX shell. Paths are relative to the
+clone or the unpacked source distribution and a POSIX shell. Both include
+the control weights, measurement tables and offline lab. Paths are relative to the
 repository root. Use a fresh environment and keep generated data under
 `data/` and `runs/`.
 
@@ -35,7 +36,9 @@ python -m pytest -q
 For CUDA training, select the compatible PyTorch build when installing
 PyTorch. On Windows activate with `.venv\Scripts\Activate.ps1`. The
 `hopmask` wheel alone includes the inference package and main model.
-The experiments and audit commands run from the repository.
+The experiments and audit commands run from the source tree. To check that
+the source distribution contains the exact files from a clean checkout,
+run `python -m build` followed by `python -m tools.check_source dist` there.
 
 ## 1. Recompute the statistics without downloading audio
 
