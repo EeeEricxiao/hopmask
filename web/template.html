@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f5f1">
+  <meta name="description" content="Try neural speech denoising on your own audio. Compare three trained filters locally in WebAssembly, hear what was removed, and export a WAV.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval' data:; worker-src blob:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>HopMask · Speech enhancement lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23161c29'/%3E%3Cpath stroke='%239bf0c3' stroke-width='3.4' stroke-linecap='round' d='M8 18v5m6-11v16m6-20v24m6-18v12m6-9v6'/%3E%3C/svg%3E">
+  <style>/*__CSS__*/</style>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap head-row">
+      <a class="brand" href="#lab" aria-label="HopMask">
+        <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#161c29"/><path stroke="#9bf0c3" stroke-width="3.4" stroke-linecap="round" d="M8 18v5m6-11v16m6-20v24m6-18v12m6-9v6"/></svg>
+        HopMask
+      </a>
+      <span class="local"><span class="dot"></span><span data-i="local">On device</span></span>
+      <nav>
+        <a class="hide-sm" href="#study" data-i="benchmark">Benchmark</a>
+        <button class="quiet" id="lang">中文</button>
+        <a class="github" href="https://github.com/EeeEricxiao/hopmask" target="_blank" rel="noopener noreferrer">GitHub <i data-icon="arrow"></i></a>
+      </nav>
+    </div>
+  </header>
+  <main id="lab" class="wrap">
+    <div class="intro">
+      <div>
+        <h1 data-i="title">Speech enhancement lab</h1>
+        <p data-i="subtitle">Listen to three trained filters on a sample or your own recording.</p>
+      </div>
+      <div class="actions">
+        <button class="button light" id="live"><i data-icon="radio"></i><span data-i="live">Live stream</span></button>
+        <button class="button dark" id="open"><i data-icon="folder"></i><span data-i="open">Open WAV</span></button>
+        <input hidden type="file" accept=".wav,audio/wav" id="file">
+      </div>
+    </div>
+    <div class="sources" id="samples" role="group" data-label="examples"></div>
+    <div id="fileInfo" class="file-info" hidden>
+      <i data-icon="audio"></i><strong id="fileName"></strong><span id="fileStats"></span>
+      <button class="quiet" id="back"><i data-icon="close"></i><span data-i="back">Back to examples</span></button>
+    </div>
+    <div class="desk" id="desk">
+      <section class="instrument" data-label="comparing">
+        <div class="screen-head">
+          <div class="clip-title"><i data-icon="bars"></i><b id="clip"></b><span id="clipInfo"></span></div>
+          <span class="scale">−92 <span class="gradient"></span> −20 dBFS</span>
+        </div>
+        <div class="chart">
+          <div class="axis" id="axisTop" aria-hidden="true"></div>
+          <div class="axis" id="axisBottom" aria-hidden="true"></div>
+          <div class="plots" id="plots">
+            <div class="lane">
+              <canvas id="original" aria-hidden="true"></canvas>
+              <span class="lane-tag"><b>A</b><span data-i="noisy">Original</span></span>
+            </div>
+            <div class="lane">
+              <canvas id="filtered" aria-hidden="true"></canvas>
+              <span class="lane-tag"><b>B</b><span data-i="enhanced">Enhanced</span></span>
+            </div>
+            <div class="grid" id="grid"></div>
+            <div class="playhead" id="head"></div>
+            <input id="seek" type="range" min="0" max="1" step="0.001" value="0" data-label="seek" disabled>
+          </div>
+          <div class="ticks" id="ticks"></div>
+          <div id="busy" class="busy" role="status"><span id="status">Loading…</span><progress id="progress" max="1"></progress></div>
+        </div>
+        <div class="transport">
+          <button class="play" id="play" data-label="play" disabled><i data-icon="play"></i></button>
+          <button class="quiet repeat" id="loop" data-label="loop" aria-pressed="false"><i data-icon="loop"></i></button>
+          <div class="clock"><span id="time">0:00.0</span><span id="length"> / 0:00.0</span></div>
+          <div class="listen" role="group" data-label="listen">
+            <button data-track="noisy" aria-pressed="false"><span data-i="noisy">Original</span></button>
+            <button data-track="enhanced" aria-pressed="true"><span data-i="enhanced">Enhanced</span></button>
+            <button data-track="removed" aria-pressed="false"><span data-i="removed">Removed</span></button>
+            <button data-track="clean" aria-pressed="false"><span data-i="clean">Reference</span></button>
+          </div>
+        </div>
+      </section>
+      <aside class="control">
+        <div class="control-heading"><h2 data-i="filter">Filter</h2><span class="pill">WASM</span></div>
+        <div class="models" role="group" data-label="filter">
+          <button data-model="complex" aria-pressed="true">
+            <span class="ring"></span><span><b>HopMask</b><small data-i="complexDesc">Three complex frames</small></span>
+          </button>
+          <button data-model="phase" aria-pressed="false">
+            <span class="ring"></span><span><b data-i="phase">Single-frame phase</b><small data-i="phaseDesc">Complex mask</small></span>
+          </button>
+          <button data-model="magnitude" aria-pressed="false">
+            <span class="ring"></span><span><b data-i="magnitude">Gain only</b><small data-i="magnitudeDesc">Real-valued mask</small></span>
+          </button>
+        </div>
+        <div class="mix">
+          <label for="mix"><span data-i="mix">Denoise mix</span> <output id="percent">100%</output></label>
+          <input type="range" id="mix" min="0" max="100" value="100">
+          <div><span data-i="noisy">Original</span><span data-i="enhanced">Enhanced</span></div>
+        </div>
+        <button class="button save" id="save" disabled><i data-icon="save"></i><span data-i="save">Save enhanced WAV</span></button>
+      </aside>
+    </div>
+    <div class="readings" aria-live="polite">
+      <div><span id="qualityLabel" data-i="quality">SI-SDR change</span><strong id="quality">—</strong></div>
+      <div><span data-i="processing">Processing time</span><strong id="processing">—</strong></div>
+      <div><span data-i="speed">Processing speed</span><strong id="speed">—</strong></div>
+      <div><span data-i="parameters">Parameters</span><strong id="parameters">348,904</strong></div>
+      <div><span data-i="hop">Frame shift</span><strong>8 <small>ms</small></strong></div>
+    </div>
+    <div class="footnote"><i data-icon="info"></i><p id="context"></p></div>
+    <section class="study" id="study">
+      <div class="study-heading">
+        <div><div class="overline">VoiceBank + DEMAND</div><h2 data-i="studyTitle">Across 824 test recordings</h2></div>
+        <label class="select"><span data-i="stratum">Environment</span><select id="group"></select></label>
+      </div>
+      <p id="studyInfo"></p>
+      <div class="table-shell">
+        <table>
+          <thead><tr><th data-i="method">Method</th><th>SI-SDR <span>(dB)</span></th><th>SNR <span>(dB)</span></th><th>STOI</th></tr></thead>
+          <tbody id="results"></tbody>
+        </table>
+      </div>
+      <p id="limits"></p>
+      <div class="links">
+        <a href="https://github.com/EeeEricxiao/hopmask/blob/main/study/protocol.md" target="_blank" rel="noopener noreferrer"><span data-i="protocol">Study design</span><i data-icon="arrow"></i></a>
+        <a href="https://github.com/EeeEricxiao/hopmask/tree/main/study/scores" target="_blank" rel="noopener noreferrer"><span data-i="raw">Per-recording scores</span><i data-icon="arrow"></i></a>
+      </div>
+    </section>
+    <footer>
+      <div><b>HopMask</b> <span data-i="license">Code and weights · MIT</span></div>
+      <p><span data-i="credit">Audio examples adapted from</span> <a href="https://doi.org/10.7488/ds/2117" target="_blank" rel="noopener noreferrer">Cassia Valentini-Botinhao (2017), University of Edinburgh</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. <span data-i="resampled">Converted to 16 kHz PCM16.</span></p>
+    </footer>
+  </main>
+  <dialog id="liveDialog" aria-labelledby="liveTitle">
+    <div class="live-head"><h2 id="liveTitle" data-i="live">Live stream</h2><button id="liveClose" class="quiet" data-label="close"><i data-icon="close"></i></button></div>
+    <p data-i="liveIntro">Run a local clip in real time or use your microphone. Microphone monitoring starts muted. Use headphones to prevent feedback.</p>
+    <div class="live-sources">
+      <button id="loopClip" class="button dark"><i data-icon="loop"></i><span data-i="liveClip">Stream current clip</span></button>
+      <button id="mic" class="button light"><i data-icon="mic"></i><span data-i="mic">Start mic</span></button>
+    </div>
+    <div class="meters">
+      <div><span data-i="input">Input</span><meter id="meterInput" min="0" max="1" value="0"></meter></div>
+      <div><span data-i="output">Output</span><meter id="meterOutput" min="0" max="1" value="0"></meter></div>
+      <p id="liveStatus" role="status"></p>
+    </div>
+    <div class="live-actions">
+      <button class="button light" id="bypass" aria-pressed="false" disabled data-i="bypass">Bypass</button>
+      <button class="button light" id="monitor" aria-pressed="false" disabled data-i="monitor">Monitor</button>
+      <button class="button dark" id="stopLive" disabled data-i="stop">Stop</button>
+    </div>
+    <p class="small" data-i="liveNote">The worklet adds a block of buffering to the model’s one-block delay. Total alignment is 16 ms plus device and system buffering. No microphone audio is stored.</p>
+  </dialog>
+  <div class="toast" role="alert" id="toast" hidden></div>
+  <noscript>This local audio lab requires JavaScript and WebAssembly.</noscript>
+  <script id="assets" type="application/json">__ASSETS__</script>
+  <script id="worker-code" type="text/plain">__WORKER__</script>
+  <script id="worklet-code" type="text/plain">__WORKLET__</script>
+  <script>/*__APP__*/</script>
+</body>
+</html>

@@ -55,12 +55,10 @@ export function installLive({ $, t, player, processor, assets, current, notify }
       }
       await context.resume();
       if (active !== session) return;
-      const url = URL.createObjectURL(new Blob([processor], { type: "text/javascript" }));
-      try {
-        await context.audioWorklet.addModule(url);
-      } finally {
-        URL.revokeObjectURL(url);
-      }
+      // A file: page has an opaque origin in Chromium. A blob:null worklet
+      // cannot be loaded there. The module here contains bundled code only.
+      const url = "data:application/javascript;charset=utf-8," + encodeURIComponent(processor);
+      await context.audioWorklet.addModule(url, { credentials: "omit" });
       if (active !== session) return;
       const module = await WebAssembly.compile(assets.binary);
       if (active !== session) return;
@@ -105,8 +103,9 @@ export function installLive({ $, t, player, processor, assets, current, notify }
         processorOptions: { module, weights: assets.weights[source.model], wet: source.mix },
       });
       session.node = node;
-      node.onprocessorerror = () => {
-        if (active === session) stop("liveFail");
+      node.onprocessorerror = (event) => {
+        console.warn("HopMask processor", event.message);
+        if (active === session) stop("noLive");
       };
       const gate = context.createGain();
       session.gate = gate;
@@ -122,8 +121,9 @@ export function installLive({ $, t, player, processor, assets, current, notify }
           t("liveRunning") + " · 16 kHz · " + data.hops + " " + t("blocks");
       };
       paint(session);
-    } catch {
-      if (!session || active === session) stop("liveFail");
+    } catch (error) {
+      console.warn("HopMask live", error.name, error.message);
+      if (!session || active === session) stop(microphone ? "liveFail" : "noLive");
     }
   }
 
