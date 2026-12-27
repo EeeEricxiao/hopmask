@@ -27,7 +27,8 @@ from experiments.report import make_report, read_scores, rounded
 from hopmask import HOP, load_model
 
 from .benchmark import timing_summary
-from .build_web import MODELS, assets, embedded, page
+from .build_web import MODELS, assets, page
+from .bundle_data import embedded
 from .continuity import MODES, SHUFFLE_SEED
 from .examples import ROOT, pack, select
 from .parity import fixtures

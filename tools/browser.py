@@ -17,7 +17,7 @@ from playwright.sync_api import sync_playwright
 from hopmask import HOP, RATE
 from hopmask.weights import loads
 
-from .build_web import embedded
+from .bundle_data import embedded
 
 HERE = Path(__file__).parent
 

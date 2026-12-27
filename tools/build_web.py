@@ -12,6 +12,7 @@ from pathlib import Path
 
 from hopmask.weights import loads
 
+from .bundle_data import embedded
 from .examples import ROOT, examples
 
 WEB = ROOT / "web"
@@ -89,14 +90,6 @@ def page(data):
             raise ValueError(f"Expected exactly one {key} slot")
         source = source.replace(key, content)
     return source.encode("utf8")
-
-
-def embedded(path):
-    source = path.read_text(encoding="utf8")
-    raw = source.split('<script id="assets" type="application/json">', 1)[1].split(
-        "</script>", 1
-    )[0]
-    return json.loads(raw)
 
 
 def main():
