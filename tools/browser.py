@@ -208,7 +208,45 @@ def test_live(page):
     page.locator("#liveClose").click()
 
 
+def test_inspection(page):
+    page.locator("#inspection summary").click()
+    page.locator("#probeBody").wait_for(state="visible")
+    assert page.locator("#probeCells tr").count() == 3
+    cell = page.locator("#gainMap")
+    rect = cell.bounding_box()
+    cell.click(position={"x": rect["width"] * 0.5, "y": rect["height"] * 0.5})
+    assert abs(int(page.locator("#probeBin").input_value()) - 128) <= 2
+    page.locator("#probeBin").fill("0")
+    assert page.locator("#endpoint").is_visible()
+    page.locator("#probeTime").fill("13")
+    page.locator("#probeBin").fill("31")
+    assert page.locator("#probeHz").inner_text() == "968.75 Hz"
+    assert page.locator("#endpoint").is_hidden()
+    original = page.locator("#probeSum").inner_text()
+    assert "i" in original and "NaN" not in original
+    for key, n in (("phase", 1), ("magnitude", 1), ("complex", 3)):
+        page.locator(f"[data-model={key}]").click()
+        ready(page)
+        assert page.locator("#probeCells tr").count() == n
+        assert page.locator("#probeTime").input_value() == "13"
+        assert page.locator("#probeBin").input_value() == "31"
+    assert page.locator("#probeSum").inner_text() == original
+    page.locator("#mix").fill("0")
+    assert page.locator("#probeSum").inner_text() == original
+    page.locator("#mix").fill("100")
+    if page.locator("#fromPlayhead").is_visible():
+        page.locator("#fromPlayhead").click()
+        assert page.locator("#probeTime").input_value() == "0"
+    # A clip change picks a new peak before the layout pass.
+    page.locator("[data-sample='0']").click()
+    ready(page)
+    assert page.evaluate("Number(document.getElementById('probeBin').value)>=4")
+    page.locator("#fromHistory").click()
+    assert page.locator("#probeFrame").inner_text() != "0.000 s"
+
+
 def layouts(page, output):
+    page.locator("#toast").wait_for(state="hidden")
     if output:
         output.mkdir(exist_ok=True, parents=True)
     for lang in ["en", "zh"]:
@@ -227,11 +265,16 @@ def layouts(page, output):
             assert page.evaluate("document.body.scrollWidth<=innerWidth"), (lang, width)
             assert page.evaluate("document.getElementById('plots').clientHeight>=220")
             clipped = page.evaluate("""Array.from(document.querySelectorAll(
-                '.sample, .models button, .listen button, .readings>div, .screen-head, .transport'
+                '.sample, .models button, .listen button, .readings>div, .screen-head, .transport,'+
+                '#probeBody, .map-panel, .operand-panel, .probe-layout, .phase-panel'
               )).filter(v=>v.scrollWidth>v.clientWidth+2).map(v=>v.outerHTML.slice(0,80))""")
             assert not clipped, (lang, width, clipped)
             if output and width in {1440, 390}:
+                page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
                 page.screenshot(path=output / f"lab-{lang}-{width}.png")
+                page.locator("#inspection").screenshot(
+                    path=output / f"probe-{lang}-{width}.png"
+                )
     assert page.locator("#lang").text_content() == "EN"
 
 
@@ -287,6 +330,7 @@ def check(args):
             if not args.file_only:
                 test_worklet(page, data)
                 test_live(page)
+            test_inspection(page)
             if not args.preview:
                 for name in ["bus", "cafe", "living", "office", "psquare", "all"]:
                     page.locator("#group").select_option(name)

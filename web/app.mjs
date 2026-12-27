@@ -4,6 +4,7 @@ import { icon } from "./icons.mjs";
 import { encodeWave, unpackPair, siSdr, mixAudio } from "./pcm.mjs";
 import { Audition } from "./player.mjs";
 import { installLive } from "./live.mjs";
+import { FilterView } from "./inspect.mjs";
 import { plot, axes, renderStudy, timestamp } from "./render.mjs";
 
 const $ = (id) => document.getElementById(id);
@@ -36,6 +37,7 @@ const state = {
   sourceName: "",
 };
 const player = new Audition(drawTransport);
+const inspector = new FilterView($, t, () => player.position);
 const canPlay = typeof AudioContext === "function";
 const canLive = canPlay && window.isSecureContext && typeof AudioWorkletNode === "function";
 let timer;
@@ -191,6 +193,7 @@ function translate() {
   drawClip();
   drawTransport();
   setBusy(state.stage);
+  inspector.refresh();
   renderStudy($, t, packed.study);
 }
 
@@ -228,6 +231,7 @@ function run(clip, sample, keep = false) {
     drawClip();
   }
   state.result = null;
+  inspector.clear(!keep);
   setBusy("running");
   for (const field of ["quality", "processing", "speed"]) metric(field, "—");
   worker.postMessage({
@@ -307,6 +311,7 @@ function onMessage({ data }) {
   if (data.kind !== "result") return;
   const { noisy, clean } = state.clip;
   const result = {
+    trace: data.trace,
     elapsed: data.elapsed,
     enhanced: data.enhanced,
     field: data.field,
@@ -318,6 +323,7 @@ function onMessage({ data }) {
 
 function showResult(result) {
   state.result = result;
+  inspector.load(result.trace, state.model);
   player.select(state.model, result.enhanced);
   drawTransport();
   axes($, player.duration);

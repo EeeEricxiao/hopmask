@@ -108,6 +108,60 @@
       <div><span data-i="hop">Frame shift</span><strong>8 <small>ms</small></strong></div>
     </div>
     <div class="footnote"><i data-icon="info"></i><p id="context"></p></div>
+    <details id="inspection">
+      <summary>
+        <span><i data-icon="bars"></i><b data-i="inside">Inside the filter</b></span>
+        <span id="probeName"></span>
+      </summary>
+      <p id="probeWait" data-i="loading"></p>
+      <div id="probeBody" hidden>
+        <p data-i="insideHint"></p>
+        <div class="probe-layout">
+          <div class="map-panel">
+            <div class="map-heading">
+              <span data-i="spectralGain"></span>
+              <strong id="probeDb"></strong>
+              <div class="map-key">−24 <i></i> +6 dB</div>
+            </div>
+            <div class="map-inner">
+              <div class="map-axis" aria-hidden="true"><span>8k</span><span>4k</span><span>0 Hz</span></div>
+              <div class="map-chart">
+                <canvas id="gainMap" aria-hidden="true"></canvas>
+                <div id="probeV"></div><div id="probeH"></div>
+              </div>
+            </div>
+            <div class="map-controls">
+              <label for="probeTime"><span data-i="frameTime"></span><output id="probeFrame"></output></label>
+              <label for="probeBin"><span data-i="frequency"></span><output id="probeHz"></output></label>
+              <input type="range" id="probeTime" min="0" step="1" value="0">
+              <input type="range" id="probeBin" min="0" max="256" step="1" value="32">
+            </div>
+          </div>
+          <div class="phase-panel">
+            <canvas id="phasors" width="560" height="444" aria-hidden="true"></canvas>
+            <div class="map-legend">
+              <span data-i="input"></span><span data-i="sum"></span>
+            </div>
+          </div>
+        </div>
+        <div class="probe-tools">
+          <p data-i="phasorHint"></p>
+          <div class="probe-jump">
+            <button class="quiet" id="fromHistory" data-i="peakHistory"></button>
+            <button class="quiet" id="fromPlayhead" data-i="playhead"></button>
+          </div>
+        </div>
+        <div class="operand-panel">
+          <table class="operands">
+            <thead><tr><th data-i="tap"></th><th data-i="aligned"></th><th data-i="weight"></th><th data-i="contribution"></th></tr></thead>
+            <tbody id="probeCells"></tbody>
+            <tfoot><tr><th scope="row" colspan="3" data-i="sum"></th><td id="probeSum"></td></tr></tfoot>
+          </table>
+        </div>
+        <p id="endpoint" hidden data-i="realBin"></p>
+        <p data-i="traceLimits"></p>
+      </div>
+    </details>
     <section class="study" id="study">
       <div class="study-heading">
         <div><div class="overline">VoiceBank + DEMAND</div><h2 data-i="studyTitle">Across 824 test recordings</h2></div>

@@ -1,7 +1,8 @@
 // Node bridge for the PyTorch check in tools/diagnostics.py.
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
-import { HopEngine, HOP, RATE, tracePlan } from "../web/engine.mjs";
+import { HopEngine, HOP, RATE, BINS, tracePlan } from "../web/engine.mjs";
+import { readCell, gainMap, gainDb, locate } from "../web/trace.mjs";
 
 const [wasm, weights] = process.argv.slice(2);
 const engine = new HopEngine(readFileSync(wasm), readFileSync(weights));
@@ -20,6 +21,26 @@ const plain = engine.enhance(samples);
 const trace = tracePlan(samples.length);
 const observed = engine.enhance(samples, undefined, trace);
 assert.deepEqual(observed, plain);
+const map = gainMap(trace);
+assert.equal(map.pixels.length, map.width * BINS * 4);
+assert.equal(gainDb(0, 0), null);
+assert.equal(gainDb(1, 1), 0);
+assert.equal(gainDb(1, 0), -Infinity);
+assert.throws(() => readCell(trace, -1, 0), RangeError);
+assert.throws(() => readCell(trace, 0, BINS), RangeError);
+for (let frame = 0; frame < map.width; frame++) {
+  for (let bin = 0; bin < BINS; bin++) {
+    const coords = locate((frame + 0.5) / map.width, 1 - (bin + 0.5) / BINS, map.width);
+    assert.equal(coords[0], frame);
+    assert.equal(coords[1], bin);
+    const { taps, output, hop } = readCell(trace, frame, bin);
+    assert.equal(hop, trace.indices[frame]);
+    for (const i of [0, 1]) {
+      const sum = taps.reduce((value, tap) => Math.fround(value + tap.product[i]), 0);
+      assert(sum === output[i]);
+    }
+  }
+}
 const memory = engine.api.memory.buffer;
 engine.reset();
 assert(engine.diagnostics.every((x) => x === 0));

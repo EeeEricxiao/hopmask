@@ -61,7 +61,17 @@ def page(data):
     replacements = {
         "/*__CSS__*/": (WEB / "style.css").read_text(encoding="utf8"),
         "/*__APP__*/": bundle(
-            "engine", "pcm", "spectrum", "icons", "copy", "render", "player", "live", "app"
+            "engine",
+            "pcm",
+            "spectrum",
+            "icons",
+            "copy",
+            "render",
+            "player",
+            "live",
+            "trace",
+            "inspect",
+            "app",
         ),
         "__WORKER__": bundle("engine", "wave", "spectrum", "worker"),
         "__WORKLET__": bundle("engine", "live-dsp", "worklet"),

@@ -86,7 +86,28 @@ export const copy = {
     clipUnit: "dB SNR",
     all: "All five",
     stats:
-      "SI-SDR compares this clip with its clean reference. Times cover local inference only. Both plots use the same scale.",
+      "SI-SDR uses the clean reference. Timings include inference and trace capture. Both plots share a scale.",
+    inside: "Inside the filter",
+    insideHint:
+      "Choose a time and frequency on the map or with the sliders. Purple means attenuation, mint means little change and orange means amplification.",
+    snapshots: "snapshots",
+    spectralGain: "Magnitude change",
+    frequency: "Frequency",
+    frameTime: "Hop start",
+    phasorHint:
+      "Follow the colored arrows from the center. Each adds a weighted spectrum to the previous sum. The dashed line shows the current input.",
+    playhead: "Match playhead",
+    peakHistory: "Peak contribution from past frames",
+    tap: "Frame",
+    aligned: "Aligned input",
+    weight: "Learned weight",
+    contribution: "Contribution",
+    now: "Current",
+    sum: "Output",
+    realBin:
+      "At DC and Nyquist the inverse transform keeps only the real terms. The table shows the projected contributions.",
+    traceLimits:
+      "Values come from the selected model before synthesis or mixing. The map samples up to 256 analysis hops on a linear frequency scale. Very weak input bins appear dark. Values are rounded for display.",
     custom:
       "Level change is the output/input RMS ratio. A clean reference is required to measure SI-SDR. Files stay in this tab.",
     shortcuts: "Keys 1–4 switch tracks. K plays or pauses.",
@@ -187,7 +208,28 @@ export const copy = {
     running: "正在本地降噪…",
     clipUnit: "dB SNR",
     all: "全部环境",
-    stats: "SI-SDR 使用本段的干净参考来计算。耗时只计本地推理，两张频谱使用相同色标。",
+    stats:
+      "SI-SDR 使用本段的干净参考来计算。耗时包括本地推理和采集滤波系数，两张频谱使用相同色标。",
+    inside: "查看滤波过程",
+    insideHint:
+      "点击图中任意位置，或用滑块选择时间和频率。紫色表示衰减，薄荷绿表示变化很小，橙色表示放大。",
+    snapshots: "个采样帧",
+    spectralGain: "幅度变化",
+    frequency: "频率",
+    frameTime: "帧移起点",
+    phasorHint:
+      "从原点开始，依次沿彩色箭头相加，得到输出频谱。每个箭头代表一帧加权后的贡献，虚线表示当前输入。",
+    playhead: "定位到播放位置",
+    peakHistory: "跳到历史帧贡献最大处",
+    tap: "来源",
+    aligned: "相位对齐后的输入",
+    weight: "模型权重",
+    contribution: "加权贡献",
+    now: "当前帧",
+    sum: "输出",
+    realBin: "直流和奈奎斯特频点只保留实部。表中列出的是投影后的贡献。",
+    traceLimits:
+      "这里显示当前模型在波形合成和强度混合之前的数值。幅度图最多抽取 256 帧，频率轴为线性刻度。输入过弱的频点显示为暗色，表中数值经过四舍五入。",
     custom:
       "电平变化按输出与输入的均方根之比计算。没有干净参考时无法测量 SI-SDR。文件只在本页处理。",
     shortcuts: "按 1–4 切换轨道，按 K 播放或暂停。",
