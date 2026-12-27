@@ -106,7 +106,9 @@ def run(args):
     if cuda:
         torch.backends.cuda.matmul.allow_tf32 = True
         torch.backends.cudnn.allow_tf32 = True
-    net = HopMask(args.architecture).to(args.device)
+    # Keep the original single-precision training and selection protocol.
+    # Portable inference promotes FFT accumulation only.
+    net = HopMask(args.architecture, precise_fft=False).to(args.device)
     ema = copy.deepcopy(net).requires_grad_(False).eval()
     train = Corpus(args.cache, "train")
     valid = Corpus(args.cache, "valid")

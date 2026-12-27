@@ -36,7 +36,7 @@ class HopMask(nn.Module):
     uses two additional lagged spectra and can be evaluated with taps disabled.
     """
 
-    def __init__(self, architecture: str = "complex"):
+    def __init__(self, architecture: str = "complex", *, precise_fft: bool = True):
         super().__init__()
         tap_counts = {"complex": 3, "phase": 1, "magnitude": 0}
         if architecture not in tap_counts:
@@ -44,7 +44,7 @@ class HopMask(nn.Module):
         self.architecture = architecture
         self.taps = tap_counts[architecture]
         self.outputs = max(1, 2 * self.taps)
-        self.bank = Filterbank()
+        self.bank = Filterbank(precise_fft=precise_fft)
         self.encoder = nn.Sequential(
             nn.Linear(4 * BANDS, GLOBAL), nn.LayerNorm(GLOBAL), nn.SiLU()
         )

@@ -37,8 +37,9 @@ def _power(spectrum: Tensor) -> Tensor:
 class Filterbank(nn.Module):
     """32 ms analysis window with only 16 ms of nonzero synthesis support."""
 
-    def __init__(self):
+    def __init__(self, *, precise_fft: bool = True):
         super().__init__()
+        self.precise_fft = precise_fft
         lead = (torch.arange(3 * HOP, dtype=torch.float64) + 0.5) * (math.pi / (6 * HOP))
         angle = (torch.arange(HOP, dtype=torch.float64) + 0.5) * (math.pi / (2 * HOP))
         analysis = torch.cat([lead.sin(), angle.cos()])
@@ -60,10 +61,14 @@ class Filterbank(nn.Module):
         """One frame per received hop, without any right padding."""
         timeline = torch.cat([history, samples], dim=1)
         frames = timeline.unfold(1, FFT, HOP) * self.analysis
-        return torch.fft.rfft(frames), timeline[:, -(FFT - HOP) :].clone()
+        # Loud single bins can leak enough roundoff energy to move near-silent
+        # log features. Match the native double accumulators at deployment.
+        bins = torch.fft.rfft(frames.double() if self.precise_fft else frames)
+        return bins.cfloat(), timeline[:, -(FFT - HOP) :].clone()
 
     def synthesize(self, frames: Tensor, carry: Tensor) -> tuple[Tensor, Tensor]:
-        recent = torch.fft.irfft(frames, n=FFT)[..., -2 * HOP :] * self.synthesis
+        values = torch.fft.irfft(frames.cdouble() if self.precise_fft else frames, n=FFT)
+        recent = values[..., -2 * HOP :].float() * self.synthesis
         now, future = recent.split(HOP, dim=-1)
         previous = torch.cat([carry[:, None], future[:, :-1]], dim=1)
         return (now + previous).flatten(1), future[:, -1].clone()

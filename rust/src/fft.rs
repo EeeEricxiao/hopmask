@@ -1,29 +1,33 @@
 //! Radix-2 FFT for the single transform size used by the filter bank.
 
 use std::f64::consts::TAU;
-use std::ops::{Add, Mul, Sub};
+use std::ops::{Add, Mul, Neg, Sub};
 
 use crate::FFT;
 
 #[derive(Clone, Copy, Default, Debug)]
-pub(crate) struct C {
-    pub re: f32,
-    pub im: f32,
+pub(crate) struct C<T = f32> {
+    pub re: T,
+    pub im: T,
 }
 
-impl C {
-    pub const ZERO: Self = Self { re: 0., im: 0. };
-
+impl<T: Neg<Output = T>> C<T> {
     pub fn conj(self) -> Self {
         Self {
             re: self.re,
             im: -self.im,
         }
     }
+}
 
-    pub fn power(self) -> f32 {
+impl<T: Copy + Add<Output = T> + Mul<Output = T>> C<T> {
+    pub fn power(self) -> T {
         self.re * self.re + self.im * self.im
     }
+}
+
+impl C {
+    pub const ZERO: Self = Self { re: 0., im: 0. };
 
     pub fn rotate(self, k: usize) -> Self {
         match k & 3 {
@@ -44,7 +48,7 @@ impl C {
     }
 }
 
-impl Add for C {
+impl<T: Add<Output = T>> Add for C<T> {
     type Output = Self;
     #[inline]
     fn add(self, other: Self) -> Self {
@@ -54,7 +58,7 @@ impl Add for C {
         }
     }
 }
-impl Sub for C {
+impl<T: Sub<Output = T>> Sub for C<T> {
     type Output = Self;
     #[inline]
     fn sub(self, other: Self) -> Self {
@@ -64,7 +68,7 @@ impl Sub for C {
         }
     }
 }
-impl Mul for C {
+impl<T: Copy + Add<Output = T> + Sub<Output = T> + Mul<Output = T>> Mul for C<T> {
     type Output = Self;
     #[inline]
     fn mul(self, other: Self) -> Self {
@@ -75,8 +79,12 @@ impl Mul for C {
     }
 }
 
+// Strong pure tones leave many bins close to the logarithmic floor. Use wide
+// FFT accumulators so rounding in a loud bin does not move those features.
+pub(crate) type Wide = C<f64>;
+
 pub(crate) struct Plan {
-    roots: [C; FFT / 2],
+    roots: [Wide; FFT / 2],
     reverse: [usize; FFT],
 }
 
@@ -85,15 +93,15 @@ impl Plan {
         let roots = std::array::from_fn(|i| {
             let a = -TAU * i as f64 / FFT as f64;
             C {
-                re: a.cos() as f32,
-                im: a.sin() as f32,
+                re: a.cos(),
+                im: a.sin(),
             }
         });
         let reverse = std::array::from_fn(|i| i.reverse_bits() >> (usize::BITS - FFT.ilog2()));
         Self { roots, reverse }
     }
 
-    pub fn transform(&self, x: &mut [C; FFT], inverse: bool) {
+    pub fn transform(&self, x: &mut [Wide; FFT], inverse: bool) {
         for (i, &j) in self.reverse.iter().enumerate() {
             if i < j {
                 x.swap(i, j);
@@ -116,8 +124,8 @@ impl Plan {
         }
         if inverse {
             for sample in x {
-                sample.re /= FFT as f32;
-                sample.im /= FFT as f32;
+                sample.re /= FFT as f64;
+                sample.im /= FFT as f64;
             }
         }
     }
@@ -133,19 +141,19 @@ mod tests {
         let original = std::array::from_fn(|i| {
             let a = TAU * 37. * i as f64 / FFT as f64;
             C {
-                re: a.cos() as f32,
-                im: a.sin() as f32,
+                re: a.cos(),
+                im: a.sin(),
             }
         });
         let mut x = original;
         plan.transform(&mut x, false);
         for (k, v) in x.iter().enumerate() {
-            let target = if k == 37 { FFT as f32 } else { 0. };
-            assert!((v.re - target).abs() < 0.00008 && v.im.abs() < 0.00008);
+            let target = if k == 37 { FFT as f64 } else { 0. };
+            assert!((v.re - target).abs() < 1e-10 && v.im.abs() < 1e-10);
         }
         plan.transform(&mut x, true);
         for (a, b) in x.iter().zip(original) {
-            assert!((*a - b).power() < 3e-13);
+            assert!((*a - b).power() < 1e-28);
         }
     }
 }

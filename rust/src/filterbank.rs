@@ -1,6 +1,6 @@
 //! Causal analysis, band features and the two-hop overlap-add synthesis.
 
-use crate::fft::{Plan, C};
+use crate::fft::{Plan, Wide, C};
 use crate::network::{sigmoid, Features, Predictions};
 use crate::{BANDS, FFT, HOP};
 use std::f64::consts::FRAC_PI_2;
@@ -132,18 +132,21 @@ impl Bank {
     }
 
     pub fn analyze(&self, input: &[f32; HOP], state: &mut Memory) -> (Spectrum, Features) {
-        let mut x = [C::ZERO; FFT];
+        let mut x = [Wide::default(); FFT];
         for ((value, &s), w) in x
             .iter_mut()
             .zip(state.history.iter().chain(input))
             .zip(self.analysis.iter())
         {
-            value.re = s * w;
+            value.re = f64::from(s * w);
         }
         state.history.copy_within(HOP.., 0);
         state.history[2 * HOP..].copy_from_slice(input);
         self.plan.transform(&mut x, false);
-        let bins: Spectrum = x[..BINS].try_into().expect("FFT output");
+        let bins = std::array::from_fn(|i| C {
+            re: x[i].re as f32,
+            im: x[i].im as f32,
+        });
         let features = feature_frame(&bins, state);
         (bins, features)
     }
@@ -156,15 +159,20 @@ impl Bank {
         outputs: usize,
     ) -> [f32; HOP] {
         let filtered = combine(x, state, raw, outputs);
-        let mut y = [C::ZERO; FFT];
-        y[..BINS].copy_from_slice(&filtered);
+        let mut y = [Wide::default(); FFT];
+        for (out, v) in y.iter_mut().zip(filtered) {
+            *out = Wide {
+                re: f64::from(v.re),
+                im: f64::from(v.im),
+            };
+        }
         for i in 1..BINS - 1 {
-            y[FFT - i] = filtered[i].conj();
+            y[FFT - i] = y[i].conj();
         }
         self.plan.transform(&mut y, true);
         std::array::from_fn(|i| {
-            let result = y[2 * HOP + i].re * self.first[i] + state.carry[i];
-            state.carry[i] = y[3 * HOP + i].re * self.last[i];
+            let result = y[2 * HOP + i].re as f32 * self.first[i] + state.carry[i];
+            state.carry[i] = y[3 * HOP + i].re as f32 * self.last[i];
             result
         })
     }
