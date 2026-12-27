@@ -15,6 +15,7 @@ dependencies = ["numpy>=1.24", "torch>=2.3"]
 
 [project.optional-dependencies]
 study = ["scipy>=1.11", "pystoi==0.4.1"]
+asr = ["scipy>=1.11", "pystoi==0.4.1", "soundfile==0.13.1", "transformers==4.57.6", "safetensors>=0.5"]
 dev = ["build", "pytest>=8", "ruff>=0.14", "playwright>=1.52"]
 
 [project.urls]
@@ -28,7 +29,7 @@ hopmask = "hopmask.cli:main"
 packages = ["src/hopmask"]
 
 [tool.hatch.build.targets.sdist]
-exclude = ["/.github", "/docs", "/study/runtime", "/study/controls", "/study/runs", "/study/scores"]
+exclude = ["/.github", "/docs", "/study/runtime", "/study/controls", "/study/runs", "/study/scores", "/study/asr", "/study/images"]
 
 [tool.ruff]
 target-version = "py310"

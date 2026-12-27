@@ -6,6 +6,18 @@ The original HopMask code, trained weights and interface design are released und
 the [MIT License](LICENSE). The project was built by EeeEricxiao. The authors of
 the speech corpus have not endorsed this project.
 
+## Additional recognition experiment
+
+The [transcription study](https://github.com/EeeEricxiao/hopmask/blob/main/study/transcription.md)
+uses [LibriSpeech ASR Corpus, OpenSLR 12](https://www.openslr.org/12),
+Vassil Panayotov, Guoguo Chen, Daniel Povey and Sanjeev Khudanpur (2015),
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Selected recordings were level matched and mixed with generated noise
+or a second reader. Published tables contain identifiers, waveforms'
+checksums and scores. Neither the speech files nor transcript text are
+included. The [Wav2Vec2 recognizer](https://huggingface.co/facebook/wav2vec2-base-960h)
+is a separate download. Its weights are not part of HopMask.
+
 ## Speech and environmental recordings
 
 The five listening examples embedded in the demo are adaptations of material by

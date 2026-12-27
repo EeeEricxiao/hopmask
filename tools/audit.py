@@ -18,6 +18,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from experiments.asr_report import report as transcription_report
 from experiments.collect import PRIMARY, SEEDS, VARIANTS, validate_log
 from experiments.data import Corpus
 from experiments.evaluate import FIELDS, verify_weights
@@ -213,6 +214,7 @@ def audit(cache=None, weights=None):
     runtime = STUDY / "runtime"
     rows = validation(runtime)
     plugin(runtime, rows)
+    transcription_report(STUDY / "asr", check=True)
     timing = timings(runtime)
     loaded = timings(runtime / "loaded")
     for key in ("model_sha256", "wasm_sha256", "audio_sha256", "hops", "repetitions", "warmup"):
