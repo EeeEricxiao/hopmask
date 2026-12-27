@@ -36,6 +36,7 @@ from .examples import ROOT, pack, select
 from .figures import render
 from .parity import fixtures
 from .plugin_timings import summarize as plugin_summary
+from .tables import render_tables
 
 STUDY = ROOT / "study"
 
@@ -247,6 +248,7 @@ def audit(cache=None, weights=None):
         "External reference differs from paired recordings",
     )
     render(STUDY, check=True)
+    render_tables(STUDY, check=True)
     print("Training, paired effects and recognition charts match the study.")
     html = ROOT / "docs/index.html"
     data = embedded(html)

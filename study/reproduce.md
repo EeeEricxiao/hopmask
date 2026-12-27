@@ -44,12 +44,13 @@ python -m experiments.report --check
 python -m experiments.reference_report --check
 python -m experiments.asr_report --check
 python -m tools.figures --check
+python -m tools.tables --check
 python -m tools.audit
 ```
 
 The first three commands read the trial tables and recompute aggregates and
 paired intervals. The [recognition guide](transcription-run.md) covers
-the separate 40-reader study. Omit `--check` from a report or figure
+the separate 40-reader study. Omit `--check` from a report, table or figure
 command to regenerate that output. The full audit checks checkpoint selection,
 shared settings, weight identities, sample coverage, timing quantiles,
 the metadata-only listening selection and the exact HTML bytes. It runs
