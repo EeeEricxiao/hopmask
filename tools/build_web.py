@@ -58,7 +58,11 @@ def assets(wasm: Path, models: dict, clips: list, report: dict | None):
 
 def page(data):
     source = (WEB / "template.html").read_text(encoding="utf8")
+    license_text = (ROOT / "LICENSE").read_text(encoding="utf8")
+    if "--" in license_text:
+        raise ValueError("Expected a license safe to include in an HTML comment")
     replacements = {
+        "__LICENSE__": license_text.strip(),
         "/*__CSS__*/": (WEB / "style.css").read_text(encoding="utf8"),
         "/*__APP__*/": bundle(
             "engine",
