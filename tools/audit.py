@@ -33,6 +33,7 @@ from .bundle_data import embedded
 from .check_plugin import RATES, radius
 from .continuity import MODES, SHUFFLE_SEED
 from .examples import ROOT, pack, select
+from .figures import render
 from .parity import fixtures
 from .plugin_timings import summarize as plugin_summary
 
@@ -245,6 +246,8 @@ def audit(cache=None, weights=None):
         external(STUDY, metadata, scores) == reference,
         "External reference differs from paired recordings",
     )
+    render(STUDY, check=True)
+    print("Training, paired effects and recognition charts match the study.")
     html = ROOT / "docs/index.html"
     data = embedded(html)
     wasm = base64.b64decode(data["wasm"], validate=True)

@@ -42,11 +42,15 @@ The experiments and audit commands run from the repository.
 ```sh
 python -m experiments.report --check
 python -m experiments.reference_report --check
+python -m experiments.asr_report --check
+python -m tools.figures --check
 python -m tools.audit
 ```
 
-The first two commands read the trial tables and recompute aggregates and
-paired intervals. The full audit additionally checks checkpoint selection,
+The first three commands read the trial tables and recompute aggregates and
+paired intervals. The [recognition guide](transcription-run.md) covers
+the separate 40-reader study. Omit `--check` from a report or figure
+command to regenerate that output. The full audit checks checkpoint selection,
 shared settings, weight identities, sample coverage, timing quantiles,
 the metadata-only listening selection and the exact HTML bytes. It runs
 Node to check the inline scripts. It reuses the recorded WASM bytes after
@@ -84,7 +88,9 @@ and [Taal et al.](https://sps.ewi.tudelft.nl/pubs/Taal2011_1.pdf).
 Download `hopmask-0.1.0-models.zip` from the
 [release](https://github.com/EeeEricxiao/hopmask/releases/latest) and extract
 the nine `.hm` files directly into `runs/weights/`. Check the release
-manifest. The three primary files are also in the repository.
+manifest and run `python -m tools.package_models hopmask-0.1.0-models.zip --verify`.
+The three primary files are also in the repository. The
+[model card](../MODELS.md) explains the names and filter choices.
 
 ```sh
 python -m experiments.prepare data data/16k --only test --download
@@ -166,6 +172,7 @@ recreate all five listening pairs with
 
 ```sh
 python -m tools.audit --weights runs/weights --cache data/16k
+python -m tools.package_models runs/weights --out dist
 ```
 
 ## 4. Build and exercise both portable engines

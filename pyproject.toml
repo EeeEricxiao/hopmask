@@ -29,7 +29,11 @@ hopmask = "hopmask.cli:main"
 packages = ["src/hopmask"]
 
 [tool.hatch.build.targets.sdist]
-exclude = ["/.github", "/docs", "/study/runtime", "/study/controls", "/study/runs", "/study/scores", "/study/asr", "/study/images"]
+exclude = [
+    "/.github", "/docs", "/study/runtime", "/study/controls",
+    "/study/runs", "/study/scores", "/study/asr", "/study/images",
+    "/study/summary.json", "/study/reference"
+]
 
 [tool.ruff]
 target-version = "py310"
