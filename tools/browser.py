@@ -12,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 from hopmask import HOP, RATE
 from hopmask.weights import loads
@@ -117,6 +117,7 @@ def test_file(page, data):
     x = np.random.default_rng(35).integers(-11000, 11000, size=8151, dtype=np.int16)
     payload = dict(name="local <b>test</b>.wav", mimeType="audio/wav", buffer=pcm_bytes(x))
     page.locator("#file").set_input_files(payload)
+    expect(page.locator("#fileName")).to_have_text(payload["name"])
     ready(page)
     assert page.locator("#fileName").text_content() == payload["name"]
     assert page.locator("#fileName b").count() == 0
@@ -209,9 +210,11 @@ def test_live(page):
 
 
 def test_inspection(page):
+    expect(page.locator("[data-model=complex]")).to_have_attribute("aria-pressed", "true")
     page.locator("#inspection summary").click()
     page.locator("#probeBody").wait_for(state="visible")
-    assert page.locator("#probeCells tr").count() == 3
+    # The details element opens before its queued toggle event draws the rows.
+    expect(page.locator("#probeCells tr")).to_have_count(3)
     cell = page.locator("#gainMap")
     rect = cell.bounding_box()
     cell.click(position={"x": rect["width"] * 0.5, "y": rect["height"] * 0.5})
@@ -227,7 +230,7 @@ def test_inspection(page):
     for key, n in (("phase", 1), ("magnitude", 1), ("complex", 3)):
         page.locator(f"[data-model={key}]").click()
         ready(page)
-        assert page.locator("#probeCells tr").count() == n
+        expect(page.locator("#probeCells tr")).to_have_count(n)
         assert page.locator("#probeTime").input_value() == "13"
         assert page.locator("#probeBin").input_value() == "31"
     assert page.locator("#probeSum").inner_text() == original

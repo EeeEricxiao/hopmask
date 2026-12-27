@@ -133,4 +133,8 @@ Without the cache, omit `--valid data/16k` for the synthetic test. Use
 `python -m tools.plugin_timings runs/plugin` to summarize the CSV again.
 The regular workflow builds the effect and checks the unpacked archive on
 each runner. The optional manual release check uses the external validator
-with [pinned download digests](../tools/validator_fixture.py).
+with [pinned archive and executable digests](../tools/validator_fixture.py).
+The Windows release ZIP contains the program directly. The Linux and macOS
+ZIPs each contain a compressed tar archive whose name starts with
+`clap-validator-0.3.2-127-g152b982`. The loader checks the distributed
+bytes and reads only the expected program from the inner archive.
