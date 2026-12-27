@@ -1,0 +1,23 @@
+[package]
+name = "hopmask-clap"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Mono CLAP effect with latency-compensated neural speech denoising"
+license = "MIT"
+repository = "https://github.com/EeeEricxiao/hopmask"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+clap-sys = "=0.6.0"
+hopmask = { path = "../rust" }
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = "thin"
+panic = "abort"
+strip = "symbols"
