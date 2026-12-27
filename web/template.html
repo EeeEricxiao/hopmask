@@ -183,6 +183,50 @@ __LICENSE__
         <a href="https://github.com/EeeEricxiao/hopmask/tree/main/study/scores" target="_blank" rel="noopener noreferrer"><span data-i="raw">Per-recording scores</span><i data-icon="arrow"></i></a>
       </div>
     </section>
+    <section class="study recognition" id="transcription" hidden>
+      <div class="study-heading">
+        <div>
+          <div class="overline">LibriSpeech · Wav2Vec2</div>
+          <h2 data-i="asrQuestion"></h2>
+        </div>
+        <label class="select asr-picker">
+          <span data-i="asrMask"></span>
+          <select id="asrCondition"></select>
+        </label>
+      </div>
+      <p data-i="asrIntro"></p>
+      <div class="reader-study">
+        <div class="scatter-shell">
+          <div class="scatter-header">
+            <div class="chart-modes" role="group" data-label="asrSystem">
+              <button data-asr="1" aria-pressed="true">HopMask</button>
+              <button data-asr="2" aria-pressed="false">RNNoise</button>
+            </div>
+            <div class="points-key">
+              <span id="asrFewer"></span><span id="asrSame"></span><span id="asrMore"></span>
+            </div>
+          </div>
+          <svg id="readerMap" xmlns="http://www.w3.org/2000/svg" role="img" data-label="asrChart"></svg>
+        </div>
+        <div class="reader-panel">
+          <div class="cohort">
+            <div class="reader-kicker" data-i="asrMean"></div>
+            <output id="asrMean"></output>
+            <div id="asrInterval"></div>
+            <div id="asrLevel"></div>
+          </div>
+          <div class="point-data">
+            <label class="select"><span data-i="asrReader"></span><select id="asrReader"></select></label>
+            <dl id="readerSummary" aria-live="polite" aria-atomic="true"></dl>
+          </div>
+        </div>
+      </div>
+      <p id="asrNote"></p>
+      <div class="links">
+        <a href="https://github.com/EeeEricxiao/hopmask/blob/main/study/transcription.md" target="_blank" rel="noopener noreferrer"><span data-i="asrProtocol"></span><i data-icon="arrow"></i></a>
+        <a href="https://github.com/EeeEricxiao/hopmask/tree/main/study/asr" target="_blank" rel="noopener noreferrer"><span data-i="asrRecords"></span><i data-icon="arrow"></i></a>
+      </div>
+    </section>
     <footer>
       <div><b>HopMask</b> <span data-i="license">Code and weights · MIT</span></div>
       <p><span data-i="credit">Audio examples adapted from</span> <a href="https://doi.org/10.7488/ds/2117" target="_blank" rel="noopener noreferrer">Cassia Valentini-Botinhao (2017), University of Edinburgh</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. <span data-i="resampled">Converted to 16 kHz PCM16.</span></p>

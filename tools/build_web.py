@@ -12,6 +12,7 @@ from pathlib import Path
 
 from hopmask.weights import loads
 
+from .asr_view import packed_asr
 from .bundle_data import embedded
 from .examples import ROOT, examples
 
@@ -44,7 +45,9 @@ def bundle(*names):
     return combined
 
 
-def assets(wasm: Path | bytes, models: dict, clips: list, report: dict | None):
+def assets(
+    wasm: Path | bytes, models: dict, clips: list, report: dict | None, asr=None, reference=None
+):
     values = {}
     for name, path in models.items():
         data = path.read_bytes()
@@ -55,7 +58,14 @@ def assets(wasm: Path | bytes, models: dict, clips: list, report: dict | None):
             weights=encode(data), parameters=sum(p.numel() for p in net.parameters())
         )
     module = wasm if isinstance(wasm, bytes) else wasm.read_bytes()
-    return dict(wasm=encode(module), models=values, examples=clips, study=report)
+    return dict(
+        wasm=encode(module),
+        models=values,
+        examples=clips,
+        study=report,
+        asr=asr,
+        reference=reference,
+    )
 
 
 def page(data):
@@ -77,6 +87,7 @@ def page(data):
             "live",
             "trace",
             "inspect",
+            "readers",
             "app",
         ),
         "__WORKER__": bundle("engine", "wave", "spectrum", "worker"),
@@ -110,7 +121,10 @@ def main():
         if trace["model_sha256"] != hashlib.sha256(path.read_bytes()).hexdigest():
             raise ValueError(f"Weight digest mismatch for {name}")
     report = json.loads((ROOT / "study/summary.json").read_text(encoding="utf8"))
-    output = page(assets(args.wasm, MODELS, clips, report))
+    reference = json.loads((ROOT / "study/reference/summary.json").read_text(encoding="utf8"))
+    output = page(
+        assets(args.wasm, MODELS, clips, report, packed_asr(ROOT / "study/asr"), reference)
+    )
     if args.check:
         if args.output.read_bytes() != output:
             raise ValueError(

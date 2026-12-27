@@ -18,7 +18,6 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from experiments.asr_report import report as transcription_report
 from experiments.collect import PRIMARY, SEEDS, VARIANTS, validate_log
 from experiments.data import Corpus
 from experiments.evaluate import FIELDS, verify_weights
@@ -27,6 +26,7 @@ from experiments.reference_report import external
 from experiments.report import make_report, read_scores, rounded
 from hopmask import HOP, load_model
 
+from .asr_view import packed_asr
 from .benchmark import timing_summary
 from .build_web import MODELS, assets, page
 from .bundle_data import embedded
@@ -214,7 +214,7 @@ def audit(cache=None, weights=None):
     runtime = STUDY / "runtime"
     rows = validation(runtime)
     plugin(runtime, rows)
-    transcription_report(STUDY / "asr", check=True)
+    asr = packed_asr(STUDY / "asr")
     timing = timings(runtime)
     loaded = timings(runtime / "loaded")
     for key in ("model_sha256", "wasm_sha256", "audio_sha256", "hops", "repetitions", "warmup"):
@@ -240,8 +240,9 @@ def audit(cache=None, weights=None):
         rounded(make_report(metadata, scores)) == report, "Summary differs from paired scores"
     )
     print(f"{len(scores)} conditions, {len(metadata)} records, paired comparisons reproduced.")
+    reference = read_json(STUDY / "reference/summary.json")
     require(
-        external(STUDY, metadata, scores) == read_json(STUDY / "reference/summary.json"),
+        external(STUDY, metadata, scores) == reference,
         "External reference differs from paired recordings",
     )
     html = ROOT / "docs/index.html"
@@ -271,7 +272,8 @@ def audit(cache=None, weights=None):
             "Demo audio differs from original pairs",
         )
     require(
-        page(assets(wasm, MODELS, clips, report)) == html.read_bytes(), "Stale offline page"
+        page(assets(wasm, MODELS, clips, report, asr, reference)) == html.read_bytes(),
+        "Stale offline page",
     )
     print("Rebuilt demo with the timed WASM, packaged models, example pairs and study tables.")
 

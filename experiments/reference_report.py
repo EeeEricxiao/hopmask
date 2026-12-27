@@ -16,6 +16,7 @@ from .report import (
     paired,
     read_scores,
     rounded,
+    strata,
 )
 from .rnnoise import DELAY, FRAME, RATE
 
@@ -40,6 +41,7 @@ def external(directory, metadata, scores, *, draws=DRAWS):
             for k, v in {key: scores[key], "input": scores["input"], **values}.items()
         },
         paired={f"{key}_minus_{k}": paired(scores[key] - x, counts) for k, x in values.items()},
+        by=strata(metadata, values),
     )
     return rounded(report)
 

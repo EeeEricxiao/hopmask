@@ -72,7 +72,7 @@ export function timestamp(t) {
   );
 }
 
-export function renderStudy($, t, report) {
+export function renderStudy($, t, report, reference) {
   const group = $("group");
   const previous = group.value;
   group.replaceChildren(new Option(t("all"), "all"));
@@ -81,11 +81,22 @@ export function renderStudy($, t, report) {
     group.disabled = true;
     return;
   }
-  const noises = report.by.noise;
-  for (const name of Object.keys(noises)) group.add(new Option(t(name), name));
+  for (const field of ["noise", "snr_db", "speaker"]) {
+    const segment = document.createElement("optgroup");
+    segment.label = t("by_" + field);
+    let keys = Object.keys(report.by[field]);
+    if (field === "snr_db") keys = keys.sort((a, b) => Number(a) - Number(b));
+    for (const value of keys) {
+      const text = field === "snr_db" ? value + " dB SNR" : t(value);
+      segment.append(new Option(text, field + "/" + value));
+    }
+    group.append(segment);
+  }
   group.value = previous || "all";
-  const subset = noises[group.value];
+  const [field, value] = group.value.split("/");
+  const subset = report.by[field]?.[value];
   const scores = subset ? subset.scores : report.means;
+  const baseline = subset ? reference.by[field][value].scores : reference.means;
   $("studyInfo").textContent = (subset ? subset.count : report.n) + " " + t("studyCaption");
   $("limits").textContent = t("limits");
   $("results").replaceChildren();
@@ -94,10 +105,12 @@ export function renderStudy($, t, report) {
     ["magnitude-173", "magnitude"],
     ["phase-173", "phase"],
     ["complex-173", "HopMask"],
+    ["rnnoise-test-shared16", "RNNoise · 16k"],
+    ["rnnoise-test-native48", "RNNoise · 48k"],
   ]) {
     const row = document.createElement("tr");
     if (key === "complex-173") row.className = "selected";
-    const s = scores[key];
+    const s = scores[key] || baseline[key];
     for (const value of [t(label), s.si_sdr.toFixed(2), s.snr.toFixed(2), s.stoi.toFixed(4)]) {
       const cell = document.createElement("td");
       cell.textContent = value;

@@ -97,6 +97,21 @@ def describe(data):
     )
 
 
+def strata(metadata, scores):
+    cells = {}
+    for field in ("speaker", "noise", "snr_db"):
+        labels = np.array([row[field] for row in metadata])
+        groups = {}
+        for value in sorted(set(labels), key=float if field == "snr_db" else str):
+            subset = labels == value
+            groups[str(value)] = dict(
+                count=int(subset.sum()),
+                scores={k: describe(v[subset]) for k, v in scores.items()},
+            )
+        cells[field] = groups
+    return cells
+
+
 def make_report(metadata, scores, draws=DRAWS):
     counts = bootstrap_counts([r["speaker"] for r in metadata], draws=draws)
     primary = f"complex-{PRIMARY}"
@@ -113,17 +128,8 @@ def make_report(metadata, scores, draws=DRAWS):
             scores[primary] - scores[f"taps-{taps}"], counts
         )
 
-    cells = {}
-    for field in ("speaker", "noise", "snr_db"):
-        labels = np.array([row[field] for row in metadata])
-        groups = {}
-        for value in sorted(set(labels), key=float if field == "snr_db" else str):
-            subset = labels == value
-            models = ["input", *[f"{variant}-{PRIMARY}" for variant in VARIANTS]]
-            groups[str(value)] = dict(
-                count=int(subset.sum()), scores={m: describe(scores[m][subset]) for m in models}
-            )
-        cells[field] = groups
+    models = ["input", *[f"{variant}-{PRIMARY}" for variant in VARIANTS]]
+    cells = strata(metadata, {m: scores[m] for m in models})
 
     delta = scores[primary] - scores["input"]
     failures = []

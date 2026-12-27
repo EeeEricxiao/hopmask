@@ -156,7 +156,16 @@ def test_report_refuses_unmatched_references_and_weighting_drift(tmp_path):
                 )
     path = tmp_path / "edits.csv"
     write(path, rows)
-    result = summarize(tables(tmp_path), n=50)
+    from tools.asr_view import reader_view
+
+    counts = tables(tmp_path)
+    result = summarize(counts, n=50)
+    readers = [r["reader"] for r in run["cases"][::10]]
+    view = reader_view(counts, readers, result)
+    assert [r["reader"] for r in view["clean"]["rows"]] == sorted(readers)
+    assert view["clean"]["rows"][0]["gain"] is None
+    example = view["nonspeech"]["rows"][0]
+    assert example["gain"] == [0.0, 3.0, 6.0] and example["errors"] == [80, 40, 0]
     main = result["groups"]["nonspeech"]
     assert main["n"] == 1600 and main["systems"]["input"]["wer"] == 12.0
     assert main["systems"]["input"]["micro_wer"] == pytest.approx(100 * 2 / 30)

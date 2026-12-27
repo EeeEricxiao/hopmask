@@ -245,6 +245,44 @@ def test_inspection(page):
     assert page.locator("#probeFrame").inner_text() != "0.000 s"
 
 
+def test_recognition(page, report):
+    chart = page.locator("#readerMap")
+    page.locator("#transcription").scroll_into_view_if_needed()
+    assert page.locator("#asrReader option").count() == 40
+    assert page.locator("#asrCondition option").count() == 8
+    for mode in (2, 1):
+        page.locator(f'[data-asr="{mode}"]').click()
+        for group, series in report.items():
+            page.locator("#asrCondition").select_option(group)
+            assert chart.locator(".reader-dot").count() == 40
+            assert page.locator("#readerSummary dd").count() == (4 if group == "clean" else 5)
+            totals = [
+                int(page.locator(f"#asr{label}").inner_text().split()[0])
+                for label in ("Fewer", "Same", "More")
+            ]
+            expected = [0, 0, 0]
+            for r in series["rows"]:
+                a, b = r["errors"][mode], r["errors"][0]
+                expected[1 + (a > b) - (a < b)] += 1
+            assert totals == expected, (mode, group, totals, expected)
+            rendered = float(page.locator("#asrMean").inner_text().split()[0].replace("−", "-"))
+            assert abs(rendered - series["intervals"][mode - 1]["mean"]) <= 0.00501
+            page.locator("#asrReader").select_option("39")
+            row = series["rows"][39]
+            assert chart.locator(".reader-id").text_content() == f"#{row['reader']}"
+            assert (
+                page.locator("#readerSummary dd").nth(1).inner_text()
+                == f"{row['errors'][0]} → {row['errors'][mode]}"
+            )
+    page.locator("#asrCondition").select_option("nonspeech")
+    first = chart.locator(".reader-dot").first
+    x, y = [float(first.get_attribute(k)) for k in ("cx", "cy")]
+    box = chart.bounding_box()
+    assert box and 0 < x < box["width"] and 0 < y < box["height"]
+    chart.click(position=dict(x=x, y=y))
+    assert page.locator("#asrReader").input_value() == "0"
+
+
 def layouts(page, output):
     page.locator("#toast").wait_for(state="hidden")
     if output:
@@ -266,15 +304,28 @@ def layouts(page, output):
             assert page.evaluate("document.getElementById('plots').clientHeight>=220")
             clipped = page.evaluate("""Array.from(document.querySelectorAll(
                 '.sample, .models button, .listen button, .readings>div, .screen-head, .transport,'+
-                '#probeBody, .map-panel, .operand-panel, .probe-layout, .phase-panel'
+                  '#probeBody, .map-panel, .operand-panel, .probe-layout, .phase-panel,'+
+                  '.reader-study, .scatter-shell, .reader-panel, .point-data, .cohort, #readerSummary, .table-shell'
               )).filter(v=>v.scrollWidth>v.clientWidth+2).map(v=>v.outerHTML.slice(0,80))""")
             assert not clipped, (lang, width, clipped)
+            if page.locator("#transcription").is_visible():
+                assert page.locator("#readerMap").evaluate(
+                    "el=>el.getBoundingClientRect().height>=280"
+                )
+                assert page.locator("#readerMap").evaluate("""el=>[...el.querySelectorAll('text')].every(t=>{
+                  const box=t.getBBox()
+                  return box.x>=-1 && box.x+box.width<=el.clientWidth+1 && box.y>=-1 && box.y+box.height<=el.clientHeight+2
+                })"""), (lang, width, "clipped chart label")
             if output and width in {1440, 390}:
                 page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
                 page.screenshot(path=output / f"lab-{lang}-{width}.png")
                 page.locator("#inspection").screenshot(
                     path=output / f"probe-{lang}-{width}.png"
                 )
+                if page.locator("#transcription").is_visible():
+                    page.locator("#transcription").screenshot(
+                        path=output / f"readers-{lang}-{width}.png"
+                    )
     assert page.locator("#lang").text_content() == "EN"
 
 
@@ -286,6 +337,7 @@ def check(args):
     if not args.preview:
         assert set(data["models"]) == {"complex", "phase", "magnitude"}
         assert data["study"]["n"] == 824
+        assert data["asr"] and b"TEST DATA" not in args.page.read_bytes()
     with sync_playwright() as p:
         options = {}
         if args.engine == "chromium":
@@ -331,10 +383,38 @@ def check(args):
                 test_worklet(page, data)
                 test_live(page)
             test_inspection(page)
-            if not args.preview:
-                for name in ["bus", "cafe", "living", "office", "psquare", "all"]:
+            if data["study"]:
+                options = [
+                    (
+                        f"{field}/{key}",
+                        r["scores"],
+                        data["reference"]["by"][field][key]["scores"],
+                    )
+                    for field, group in data["study"]["by"].items()
+                    for key, r in group.items()
+                ]
+                options.append(("all", data["study"]["means"], data["reference"]["means"]))
+                assert len(options) == 12
+                for name, primary, reference in options:
                     page.locator("#group").select_option(name)
-                    assert page.locator("#results tr").count() == 4
+                    assert page.locator("#results tr").count() == 6
+                    keys = [
+                        "input",
+                        "magnitude-173",
+                        "phase-173",
+                        "complex-173",
+                        "rnnoise-test-shared16",
+                        "rnnoise-test-native48",
+                    ]
+                    cells = page.locator("#results td").all_text_contents()
+                    for i, key in enumerate(keys):
+                        target = primary[key] if key in primary else reference[key]
+                        for j, k in enumerate(("si_sdr", "snr", "stoi")):
+                            assert abs(float(cells[i * 4 + j + 1]) - target[k]) <= (
+                                0.000051 if k == "stoi" else 0.00501
+                            ), (name, key, k)
+            if data.get("asr"):
+                test_recognition(page, data["asr"])
             layouts(page, args.screens)
         finally:
             browser.close()

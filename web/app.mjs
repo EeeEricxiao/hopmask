@@ -5,6 +5,7 @@ import { encodeWave, unpackPair, siSdr, mixAudio } from "./pcm.mjs";
 import { Audition } from "./player.mjs";
 import { installLive } from "./live.mjs";
 import { FilterView } from "./inspect.mjs";
+import { ReaderStudy } from "./readers.mjs";
 import { plot, axes, renderStudy, timestamp } from "./render.mjs";
 
 const $ = (id) => document.getElementById(id);
@@ -38,6 +39,7 @@ const state = {
 };
 const player = new Audition(drawTransport);
 const inspector = new FilterView($, t, () => player.position);
+const recognition = new ReaderStudy($, t, packed.asr);
 const canPlay = typeof AudioContext === "function";
 const canLive = canPlay && window.isSecureContext && typeof AudioWorkletNode === "function";
 let timer;
@@ -194,7 +196,8 @@ function translate() {
   drawTransport();
   setBusy(state.stage);
   inspector.refresh();
-  renderStudy($, t, packed.study);
+  renderStudy($, t, packed.study, packed.reference);
+  recognition.refresh();
 }
 
 function audition(track) {
@@ -367,7 +370,7 @@ $("lang").onclick = () => {
   lang = lang === "en" ? "zh" : "en";
   translate();
 };
-$("group").onchange = () => renderStudy($, t, packed.study);
+$("group").onchange = () => renderStudy($, t, packed.study, packed.reference);
 $("open").onclick = () => $("file").click();
 $("file").onchange = () => {
   const file = $("file").files[0];

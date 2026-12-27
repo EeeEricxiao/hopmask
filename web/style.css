@@ -243,6 +243,71 @@ th:first-child,td:first-child {text-align:left;font-family:"Segoe UI",system-ui,
 .links {gap:22px;margin-top:17px;color:var(--green)}
 .links a {font-size:14px;gap:5px;font-weight:550}
 .links i {font-size:11px}
+.recognition {margin-top:0}
+.recognition .links {flex-wrap:wrap}
+.reader-study {display:grid;grid-template-columns:minmax(0,1fr) 345px;gap:18px;margin-top:23px}
+.scatter-shell,.reader-panel {border-radius:18px;min-width:0}
+.scatter-shell {background:var(--graph);color:#fff;display:flex;flex-direction:column;padding:19px 19px 15px}
+.scatter-header,.points-key,.chart-modes,.points-key span {display:flex;align-items:center}
+.scatter-header {justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.points-key {font-size:13px;color:#eee;gap:15px;flex-wrap:wrap}
+.points-key span {gap:5px}
+.points-key span:before {content:"";width:8px;height:8px;border-radius:50%;background:#90f2c4}
+#asrSame:before {background:#c9cde0}
+#asrMore:before {background:#ff9e7d}
+.chart-modes {border-radius:10px;color:#eceefb;background:#2a2f40;padding:4px;font-size:13px;font-weight:600}
+.chart-modes button {padding:7px 14px;border-radius:7px}
+.chart-modes button[aria-pressed=true] {background:white;color:var(--ink)}
+#readerMap {width:100%;min-height:305px;flex:1 0 305px;display:block;user-select:none;min-width:0}
+#readerMap .guide {stroke:#333848;stroke-width:1}
+#readerMap .zero {stroke:#8b93ac;stroke-width:1.1;stroke-dasharray:5 4}
+#readerMap .axis-label {fill:#e2e6f4;font-size:13px}
+#readerMap .tick {fill:#bdc5df;font:12px var(--number)}
+#readerMap .reader-dot {cursor:pointer;stroke:#151a29;stroke-width:1;opacity:.85}
+#readerMap .reader-dot:hover {opacity:1;stroke:white;stroke-width:2}
+#readerMap .reader-ring {fill:#151a29;stroke:white;stroke-width:1.7;pointer-events:none}
+#readerMap .reader-tag {fill:white;pointer-events:none}
+#readerMap .reader-id {font:600 12px var(--number);fill:var(--ink);pointer-events:none}
+.reader-panel {border:1px solid var(--line);background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
+.reader-panel>div {padding:21px 23px}
+.reader-panel .cohort {background:#e6f7ef;color:#065b40;border-bottom:1px solid #d3e9df}
+.reader-kicker {font-size:14px;font-weight:600}
+#asrMean {font:650 32px var(--number);letter-spacing:-.035em;margin:10px 0 6px;display:block}
+html[lang=zh-CN] #asrMean {font-size:26px}
+#asrLevel,#asrInterval {font:13px var(--number);line-height:1.6}
+#asrLevel {margin-top:4px;font-weight:550}
+.point-data {flex:1}
+.reader-panel .select {justify-content:space-between;font-weight:600;margin:0}
+.reader-panel .select select {padding-right:16px;font:14px var(--number)}
+#readerSummary {font-size:14px;display:grid;grid-template-columns:1fr auto;gap:12px 8px;margin:17px 0 0;align-items:baseline}
+#readerSummary dt {color:var(--dim)}
+#readerSummary dd {margin:0;font:14px var(--number);text-align:right}
+@media (max-width:1060px) {
+  .reader-study {grid-template-columns:minmax(0,1fr) 306px;gap:13px}
+  .reader-panel>div {padding-inline:17px}
+  .asr-picker {flex-shrink:0}
+  .asr-picker select {max-width:215px}
+}
+@media (max-width:850px) {
+  .reader-study {grid-template-columns:1fr}
+  .reader-panel {display:grid;grid-template-columns:1fr 1fr}
+  .reader-panel .cohort {display:flex;flex-direction:column;justify-content:center;border-bottom:none}
+  .recognition .study-heading {display:block}
+  .asr-picker {margin-top:14px}
+}
+@media (max-width:650px) {
+  .reader-panel {display:block}
+  .reader-panel>div {padding:17px}
+  .reader-panel .cohort {border-bottom:1px solid #d3e9df}
+  .scatter-shell {padding:15px 10px}
+  .scatter-header {padding-left:5px}
+  .points-key {gap:9px;font-size:12px}
+  #readerMap {min-height:285px;flex-basis:285px}
+  #readerMap .axis-label {font-size:12px}
+  .asr-picker {flex-wrap:wrap}
+  #readerSummary,#readerSummary dd {font-size:13px}
+  .reader-panel .select {font-size:14px}
+}
 footer {padding:24px 0 36px;color:var(--dim);font-size:12.5px;line-height:1.65;border-top:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:25px}
 footer b {color:var(--ink);margin-right:8px}
 footer div {flex-shrink:0}

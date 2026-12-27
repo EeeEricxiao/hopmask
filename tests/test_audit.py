@@ -80,6 +80,11 @@ def test_paired_report_and_alignment_guard(tmp_path):
     for name in SYSTEMS:
         write_csv(reference_dir / f"{name}.csv", baseline)
     independent = external(tmp_path, meta, scores, draws=60)
+    for field in ("noise", "speaker", "snr_db"):
+        assert sum(r["count"] for r in independent["by"][field].values()) == 824
+        for key, subset in independent["by"][field].items():
+            assert subset["count"] == report["by"][field][key]["count"]
+            assert set(subset["scores"]) == set(SYSTEMS)
     assert all(v["si_sdr"] == result for v in independent["paired"].values())
     with pytest.raises(ValueError, match="not paired"):
         external(tmp_path, meta[::-1], scores, draws=60)
