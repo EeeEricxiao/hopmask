@@ -156,6 +156,84 @@ Subtract the named system from HopMask. Negative WER differences favor HopMask. 
 | speech-10 / input | -5.47 [-7.54, -3.40] | 29 | 2 | 9 | +0.64 [+0.37, +0.90] |
 | speech-10 / rnnoise | -3.80 [-5.11, -2.54] | 29 | 0 | 11 | +1.33 [+1.18, +1.48] |
 
+## Post-hoc diagnostics
+
+[Protocol and interpretation limits](onset-plan.md) · [Rust stream scores](runtime/test-native.csv) · [Tone trials](runtime/onset.csv)
+
+### Error by time and frequency
+
+Each entry is 10,000 times the mean of squared error energy divided by whole-recording clean energy. The first three and last five columns each add to the same total, up to rounding. The first three use elapsed milliseconds. The rest use Hz. Lower is better.
+
+| Subset / filter | 0–250 | 250–1k | 1k+ | 0–125 | 125–500 | 500–2k | 2–4k | 4–8k |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| All / Gain | 22.16 | 100.43 | 131.16 | 139.61 | 69.03 | 38.44 | 4.65 | 2.03 |
+| All / Phase | 19.08 | 90.80 | 126.92 | 125.82 | 67.06 | 37.21 | 4.62 | 2.10 |
+| All / HopMask | 30.45 | 118.33 | 129.60 | 167.43 | 65.54 | 38.36 | 4.78 | 2.29 |
+| bus / Gain | 43.93 | 155.03 | 88.10 | 260.99 | 15.30 | 8.63 | 1.31 | 0.83 |
+| bus / Phase | 29.72 | 115.16 | 81.99 | 202.04 | 14.13 | 8.77 | 1.31 | 0.63 |
+| bus / HopMask | 60.95 | 181.36 | 95.63 | 310.59 | 14.78 | 10.55 | 1.34 | 0.67 |
+| cafe / Gain | 21.17 | 128.89 | 216.36 | 100.66 | 134.05 | 117.42 | 11.04 | 3.25 |
+| cafe / Phase | 18.88 | 122.39 | 208.57 | 95.59 | 128.41 | 111.19 | 10.93 | 3.70 |
+| cafe / HopMask | 28.30 | 126.10 | 204.02 | 101.96 | 126.74 | 113.90 | 11.55 | 4.28 |
+| living / Gain | 15.62 | 110.06 | 176.46 | 108.40 | 149.50 | 35.33 | 5.19 | 3.72 |
+| living / Phase | 17.18 | 120.96 | 175.17 | 122.26 | 147.57 | 34.36 | 5.19 | 3.94 |
+| living / HopMask | 18.82 | 110.98 | 166.20 | 109.58 | 141.79 | 35.20 | 5.24 | 4.19 |
+| office / Gain | 18.90 | 47.50 | 71.73 | 125.42 | 6.65 | 3.64 | 1.66 | 0.77 |
+| office / Phase | 18.51 | 33.60 | 71.05 | 110.86 | 6.60 | 3.51 | 1.53 | 0.67 |
+| office / HopMask | 31.74 | 106.87 | 85.95 | 210.19 | 6.99 | 4.89 | 1.73 | 0.76 |
+| psquare / Gain | 11.38 | 61.05 | 102.96 | 103.42 | 39.02 | 27.34 | 4.05 | 1.56 |
+| psquare / Phase | 11.25 | 61.89 | 97.60 | 98.71 | 37.99 | 28.34 | 4.15 | 1.55 |
+| psquare / HopMask | 12.80 | 67.06 | 96.19 | 106.27 | 36.80 | 27.40 | 4.04 | 1.53 |
+
+### Controlled tone histories
+
+Early and late are the first and second 1.024 seconds. Each value is the mean SNR in dB over 48 clean validation crops with synthetic interference. The first two groups each average six tones. Δ subtracts the early silence score from the early tone score. Higher is better.
+
+| Hz / filter | Early cold | Early silence | Early tone | Δ early | Late silence | Late tone |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 40–120 / HopMask | 2.40 | -0.39 | 2.21 | +2.60 | -0.88 | 3.08 |
+| 40–120 / Phase | 3.29 | -0.26 | 2.70 | +2.96 | 1.35 | 6.79 |
+| 40–120 / Gain | 3.49 | 0.32 | 3.09 | +2.77 | 6.22 | 8.58 |
+| 160–4k / HopMask | -0.02 | -0.37 | -0.23 | +0.14 | -0.86 | 0.10 |
+| 160–4k / Phase | 1.21 | -0.34 | 2.64 | +2.98 | -0.48 | 5.16 |
+| 160–4k / Gain | 1.77 | -0.34 | 0.60 | +0.93 | -0.88 | 1.73 |
+| 40 / HopMask | 7.66 | -0.38 | 13.75 | +14.13 | -0.88 | 15.30 |
+| 40 / Phase | 8.90 | -0.37 | 2.95 | +3.32 | 3.67 | 17.20 |
+| 40 / Gain | 6.49 | 0.90 | 3.85 | +2.95 | 15.47 | 17.44 |
+| 50 / HopMask | 1.26 | -0.40 | 0.13 | +0.52 | -0.98 | 2.19 |
+| 50 / Phase | 1.64 | -0.36 | 1.57 | +1.93 | 1.85 | 9.19 |
+| 50 / Gain | 2.99 | 0.69 | 2.65 | +1.96 | 9.93 | 14.85 |
+| 60 / HopMask | 2.34 | -0.44 | 0.22 | +0.66 | -0.71 | 2.56 |
+| 60 / Phase | 2.61 | 0.14 | 2.32 | +2.18 | 5.31 | 8.92 |
+| 60 / Gain | 4.47 | 1.09 | 3.76 | +2.68 | 10.46 | 12.37 |
+| 80 / HopMask | 2.27 | -0.39 | -0.17 | +0.22 | -0.71 | 0.16 |
+| 80 / Phase | 1.38 | -0.27 | 1.80 | +2.07 | -0.76 | 0.44 |
+| 80 / Gain | 6.94 | 0.03 | 8.21 | +8.17 | 3.46 | 5.84 |
+| 100 / HopMask | 1.14 | -0.36 | -0.34 | +0.02 | -1.02 | -0.84 |
+| 100 / Phase | 4.70 | -0.34 | 6.56 | +6.89 | -0.95 | 4.07 |
+| 100 / Gain | 0.31 | -0.42 | 0.18 | +0.59 | -0.99 | -0.10 |
+| 120 / HopMask | -0.30 | -0.38 | -0.35 | +0.04 | -1.01 | -0.86 |
+| 120 / Phase | 0.53 | -0.38 | 0.99 | +1.37 | -1.00 | 0.94 |
+| 120 / Gain | -0.26 | -0.36 | -0.11 | +0.24 | -0.99 | 1.08 |
+| 160 / HopMask | -0.37 | -0.39 | -0.39 | +0.01 | -1.02 | -0.90 |
+| 160 / Phase | -0.11 | -0.37 | 0.53 | +0.90 | -1.02 | 4.90 |
+| 160 / Gain | -0.18 | -0.38 | -0.01 | +0.37 | -1.01 | 3.09 |
+| 250 / HopMask | 0.06 | -0.40 | 0.06 | +0.45 | -0.75 | 3.94 |
+| 250 / Phase | -0.10 | -0.39 | 1.01 | +1.40 | -1.00 | 6.00 |
+| 250 / Gain | -0.26 | -0.37 | -0.35 | +0.02 | -0.98 | 0.15 |
+| 500 / HopMask | 0.86 | -0.35 | -0.08 | +0.26 | -0.51 | 0.25 |
+| 500 / Phase | 2.34 | -0.29 | 2.22 | +2.51 | 1.09 | 8.82 |
+| 500 / Gain | 4.98 | -0.39 | 1.08 | +1.46 | -0.99 | 6.87 |
+| 1000 / HopMask | 0.00 | -0.29 | -0.21 | +0.08 | -0.87 | -0.73 |
+| 1000 / Phase | 3.27 | -0.36 | 4.70 | +5.06 | -0.90 | 5.23 |
+| 1000 / Gain | 5.99 | -0.29 | 3.15 | +3.44 | -0.52 | 1.65 |
+| 2000 / HopMask | -0.34 | -0.35 | -0.32 | +0.03 | -0.98 | -0.98 |
+| 2000 / Phase | 1.75 | -0.26 | 7.29 | +7.56 | -0.06 | 5.95 |
+| 2000 / Gain | -0.19 | -0.29 | -0.21 | +0.09 | -0.89 | -0.73 |
+| 4000 / HopMask | -0.35 | -0.41 | -0.40 | +0.01 | -1.02 | -1.01 |
+| 4000 / Phase | 0.11 | -0.37 | 0.10 | +0.46 | -0.98 | 0.04 |
+| 4000 / Gain | 0.27 | -0.31 | -0.09 | +0.23 | -0.90 | -0.63 |
+
 ## Timing samples
 
 Durations are in microseconds, on one Windows x64 laptop. The first measurement set below ran without concurrent model fitting. The other ran while a GPU fit was in progress. These are separate runs under ordinary OS scheduling. They do not isolate a causal effect of load.

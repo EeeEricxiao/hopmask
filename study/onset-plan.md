@@ -60,3 +60,27 @@ These stimuli can isolate sensitivity to history in each fixed filter.
 They cannot establish that the actual office recordings contain stationary
 tones, or separate all the mechanisms in the learned recurrent state.
 No adaptation, retraining or selection follows this test.
+
+## Follow-up after the tone measurements
+
+The silence condition gave surprisingly low SNR. A preliminary run of
+128 zero hops through each PyTorch model produced exactly zero output,
+history buffer, overlap and spectral lags, but nonzero global and local GRU
+states. This motivates a **second, exploratory** intervention.
+
+Repeat all 48 validation crops and all 12 frequencies, plus the clean
+crops. Keep the same 128-hop digital-silence prefix. At the boundary
+reset neither GRU, only the global GRU (both layers), only the shared
+tile GRU, or both. Do this in PyTorch before the first scored input hop.
+Retain the buffers and verify that resetting both recovers the original
+cold state elementwise. Compare unmodified and double-reset scores with
+the Rust silence and cold conditions on each tone, respectively. Report
+SNR in the same windows, giving equal weight to each clip and tone, and
+keep all 7,488 outcomes. Keep the separate clean condition out of the
+tone averages.
+
+A mixed hidden state may lie outside the trajectory the model normally
+visits. Differences in these software interventions can locate a dependency
+on a state variable. They cannot decompose the trained network into
+independent causes. This does not test a voice activity detector or a
+reset policy for continuous audio.

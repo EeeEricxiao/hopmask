@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
+import statistics
 from pathlib import Path
 
 from experiments.asr_cases import CONDITIONS
@@ -279,6 +281,75 @@ def runtime(read):
     return lines
 
 
+def diagnostic(root, read):
+    from .native_scores import LABELS, START
+
+    with (root / "runtime/test-native.csv").open(encoding="utf8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    with (root / "scores/input.csv").open(encoding="utf8", newline="") as f:
+        classes = {r["id"]: r["noise"] for r in csv.DictReader(f)}
+    partitions = []
+    for label in ["All", *sorted(set(classes.values()))]:
+        for model, name in FILTERS.items():
+            use = [
+                r
+                for r in rows
+                if r["model"] == model and (label == "All" or classes[r["id"]] == label)
+            ]
+            values = [statistics.mean(float(r[k]) for r in use) * 10000 for k in START + LABELS]
+            partitions.append([label + " / " + name, *(f"{v:.2f}" for v in values)])
+    tones = []
+    for row in read("runtime/onset.json"):
+        label = {"below125": "40–120", "above125": "160–4k"}.get(row["group"], row["group"])
+        diff = row["tone"]["early"] - row["silence"]["early"]
+        tones.append(
+            [
+                f"{label} / {FILTERS[row['model']]}",
+                *[f"{row[k]['early']:.2f}" for k in ["cold", "silence", "tone"]],
+                f"{diff:+.2f}",
+                f"{row['silence']['late']:.2f}",
+                f"{row['tone']['late']:.2f}",
+            ]
+        )
+    return [
+        "## Post-hoc diagnostics",
+        "[Protocol and interpretation limits](onset-plan.md) · [Rust stream scores](runtime/test-native.csv) · [Tone trials](runtime/onset.csv)",
+        "### Error by time and frequency",
+        "Each entry is 10,000 times the mean of squared error energy divided by whole-recording clean energy. "
+        "The first three and last five columns each add to the same total, up to rounding. "
+        "The first three use elapsed milliseconds. The rest use Hz. Lower is better.",
+        table(
+            [
+                "Subset / filter",
+                "0–250",
+                "250–1k",
+                "1k+",
+                "0–125",
+                "125–500",
+                "500–2k",
+                "2–4k",
+                "4–8k",
+            ],
+            partitions,
+        ),
+        "### Controlled tone histories",
+        "Early and late are the first and second 1.024 seconds. Each value is the mean SNR in dB over 48 clean validation crops with synthetic interference. "
+        "The first two groups each average six tones. Δ subtracts the early silence score from the early tone score. Higher is better.",
+        table(
+            [
+                "Hz / filter",
+                "Early cold",
+                "Early silence",
+                "Early tone",
+                "Δ early",
+                "Late silence",
+                "Late tone",
+            ],
+            tones,
+        ),
+    ]
+
+
 def render_tables(root, check=False):
     def read(path):
         return json.loads((root / path).read_text(encoding="utf8"))
@@ -290,6 +361,7 @@ def render_tables(root, check=False):
         "[Transcription design](transcription.md) · [Callback method](plugin.md#callback-budget)",
         *enhancement(read("summary.json"), read("reference/summary.json"), read),
         *recognition(read("asr/summary.json")),
+        *diagnostic(root, read),
         *runtime(read),
     ]
     text = ("\n\n".join(content) + "\n").encode("utf8")

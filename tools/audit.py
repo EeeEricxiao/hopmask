@@ -34,6 +34,9 @@ from .check_plugin import RATES, radius
 from .continuity import MODES, SHUFFLE_SEED
 from .examples import ROOT, adverse, listening, select
 from .figures import render
+from .native_scores import LABELS, START
+from .onset import select as onset_clips
+from .onset import verify as verify_onset
 from .parity import fixtures
 from .plugin_timings import summarize as plugin_summary
 from .tables import render_tables
@@ -219,6 +222,30 @@ def check_clips(metadata, clips, scores):
         )
 
 
+def check_independent(root, metadata, scores):
+    records = read_csv(root / "test-native.csv")
+    for family in VARIANTS:
+        actual = [r for r in records if r["model"] == family]
+        require([r["id"] for r in actual] == [m["id"] for m in metadata], "Native test order")
+        values = np.asarray(
+            [[float(row[k]) for k in ("si_sdr", "snr", *START, *LABELS)] for row in actual]
+        )
+        require(
+            np.isfinite(values).all() and not (values[:, 2:] < 0).any(),
+            "Native scores or partitions",
+        )
+        errors = np.abs(values[:, :2] - scores[f"{family}-{PRIMARY}"][:, :2])
+        require(errors.max() < 0.001, f"Native test differences for {family}")
+        ratio = 10 ** (-values[:, 1] / 10)
+        cut = 2 + len(START)
+        for groups in [values[:, 2:cut], values[:, cut:]]:
+            np.testing.assert_allclose(groups.sum(axis=1), ratio, rtol=1e-10, atol=1e-15)
+    require(len(records) == len(VARIANTS) * len(metadata), "Unknown native test system")
+    require(
+        verify_onset(root / "onset.csv") == read_json(root / "onset.json"), "Stale tone summary"
+    )
+
+
 def audit(cache=None, weights=None):
     cfg = training(STUDY / "runs", weights)
     print("All selected checkpoints, schedules and packaged model identities agree.")
@@ -246,6 +273,7 @@ def audit(cache=None, weights=None):
         )
     print("Validation coverage, numerical error bounds and timing summaries agree.")
     metadata, scores = read_scores(STUDY / "scores")
+    check_independent(runtime, metadata, scores)
     report = read_json(STUDY / "summary.json")
     require(
         rounded(make_report(metadata, scores)) == report, "Summary differs from paired scores"
@@ -268,6 +296,7 @@ def audit(cache=None, weights=None):
     if cache is not None:
         require(Corpus(cache, "train").digest == cfg["train_sha256"], "Training audio")
         source = Corpus(cache, "valid")
+        verify_onset(runtime / "onset.csv", onset_clips(source))
         require(source.digest == cfg["valid_sha256"], "Validation audio")
         require(
             {r["id"]: int(r["samples"]) for r in rows}

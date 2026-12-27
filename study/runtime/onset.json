@@ -1,0 +1,800 @@
+[
+  {
+    "group": "below125",
+    "model": "complex",
+    "cold": {
+      "early": 2.3956238,
+      "late": 3.2326226,
+      "whole": 3.0343991
+    },
+    "silence": {
+      "early": -0.3909936,
+      "late": -0.8844712,
+      "whole": 0.0528189
+    },
+    "tone": {
+      "early": 2.2068632,
+      "late": 3.0847123,
+      "whole": 3.0288176
+    }
+  },
+  {
+    "group": "below125",
+    "model": "phase",
+    "cold": {
+      "early": 3.2940003,
+      "late": 6.1549454,
+      "whole": 4.3094486
+    },
+    "silence": {
+      "early": -0.2619559,
+      "late": 1.3532358,
+      "whole": 0.8129948
+    },
+    "tone": {
+      "early": 2.6970634,
+      "late": 6.7938215,
+      "whole": 3.9233259
+    }
+  },
+  {
+    "group": "below125",
+    "model": "magnitude",
+    "cold": {
+      "early": 3.4886224,
+      "late": 8.373777,
+      "whole": 5.0235191
+    },
+    "silence": {
+      "early": 0.3214963,
+      "late": 6.2243713,
+      "whole": 2.2232036
+    },
+    "tone": {
+      "early": 3.0891594,
+      "late": 8.5792148,
+      "whole": 4.6917045
+    }
+  },
+  {
+    "group": "above125",
+    "model": "complex",
+    "cold": {
+      "early": -0.0239894,
+      "late": 0.1174498,
+      "whole": 0.6229236
+    },
+    "silence": {
+      "early": -0.3650027,
+      "late": -0.8564032,
+      "whole": 0.0759674
+    },
+    "tone": {
+      "early": -0.2257438,
+      "late": 0.096837,
+      "whole": 0.4960978
+    }
+  },
+  {
+    "group": "above125",
+    "model": "phase",
+    "cold": {
+      "early": 1.2090954,
+      "late": 4.2298209,
+      "whole": 2.7368231
+    },
+    "silence": {
+      "early": -0.3381879,
+      "late": -0.4775745,
+      "whole": 0.2456901
+    },
+    "tone": {
+      "early": 2.6421483,
+      "late": 5.1558207,
+      "whole": 3.9104509
+    }
+  },
+  {
+    "group": "above125",
+    "model": "magnitude",
+    "cold": {
+      "early": 1.7675169,
+      "late": 1.780192,
+      "whole": 2.1785333
+    },
+    "silence": {
+      "early": -0.3374922,
+      "late": -0.8828314,
+      "whole": 0.0775939
+    },
+    "tone": {
+      "early": 0.5969416,
+      "late": 1.7309731,
+      "whole": 1.5024014
+    }
+  },
+  {
+    "group": 40,
+    "model": "complex",
+    "cold": {
+      "early": 7.6557529,
+      "late": 12.3327739,
+      "whole": 9.3389032
+    },
+    "silence": {
+      "early": -0.3778213,
+      "late": -0.878023,
+      "whole": 0.0646129
+    },
+    "tone": {
+      "early": 13.7525798,
+      "late": 15.2950848,
+      "whole": 14.3411609
+    }
+  },
+  {
+    "group": 40,
+    "model": "phase",
+    "cold": {
+      "early": 8.9001706,
+      "late": 16.8930899,
+      "whole": 10.7748136
+    },
+    "silence": {
+      "early": -0.3724532,
+      "late": 3.6676976,
+      "whole": 1.4339683
+    },
+    "tone": {
+      "early": 2.9472787,
+      "late": 17.2014115,
+      "whole": 6.0944822
+    }
+  },
+  {
+    "group": 40,
+    "model": "magnitude",
+    "cold": {
+      "early": 6.4923362,
+      "late": 17.4361522,
+      "whole": 9.2641718
+    },
+    "silence": {
+      "early": 0.8978044,
+      "late": 15.4746058,
+      "whole": 4.0790875
+    },
+    "tone": {
+      "early": 3.8519515,
+      "late": 17.4409951,
+      "whole": 7.0304665
+    }
+  },
+  {
+    "group": 50,
+    "model": "complex",
+    "cold": {
+      "early": 1.2624689,
+      "late": 3.6323248,
+      "whole": 2.5135292
+    },
+    "silence": {
+      "early": -0.3971363,
+      "late": -0.9822437,
+      "whole": 0.0037368
+    },
+    "tone": {
+      "early": 0.1251782,
+      "late": 2.1881401,
+      "whole": 1.4036215
+    }
+  },
+  {
+    "group": 50,
+    "model": "phase",
+    "cold": {
+      "early": 1.6422759,
+      "late": 8.2037088,
+      "whole": 3.7347981
+    },
+    "silence": {
+      "early": -0.3608945,
+      "late": 1.8475455,
+      "whole": 0.9857109
+    },
+    "tone": {
+      "early": 1.5675516,
+      "late": 9.1881952,
+      "whole": 3.8899811
+    }
+  },
+  {
+    "group": 50,
+    "model": "magnitude",
+    "cold": {
+      "early": 2.9899468,
+      "late": 14.8248815,
+      "whole": 5.9316457
+    },
+    "silence": {
+      "early": 0.6879965,
+      "late": 9.9307018,
+      "whole": 3.4166986
+    },
+    "tone": {
+      "early": 2.6505205,
+      "late": 14.8486487,
+      "whole": 5.6268774
+    }
+  },
+  {
+    "group": 60,
+    "model": "complex",
+    "cold": {
+      "early": 2.3443987,
+      "late": 4.3564204,
+      "whole": 3.519469
+    },
+    "silence": {
+      "early": -0.4423773,
+      "late": -0.7121884,
+      "whole": 0.1057027
+    },
+    "tone": {
+      "early": 0.2165737,
+      "late": 2.5637248,
+      "whole": 1.6199721
+    }
+  },
+  {
+    "group": 60,
+    "model": "phase",
+    "cold": {
+      "early": 2.6104913,
+      "late": 8.3654023,
+      "whole": 4.6293482
+    },
+    "silence": {
+      "early": 0.1401017,
+      "late": 5.3129642,
+      "whole": 2.2228691
+    },
+    "tone": {
+      "early": 2.3200321,
+      "late": 8.9245456,
+      "whole": 4.5484961
+    }
+  },
+  {
+    "group": 60,
+    "model": "magnitude",
+    "cold": {
+      "early": 4.4690182,
+      "late": 12.6388283,
+      "whole": 7.1867946
+    },
+    "silence": {
+      "early": 1.0870438,
+      "late": 10.4601977,
+      "whole": 3.9521762
+    },
+    "tone": {
+      "early": 3.7641309,
+      "late": 12.367377,
+      "whole": 6.5331831
+    }
+  },
+  {
+    "group": 80,
+    "model": "complex",
+    "cold": {
+      "early": 2.2736049,
+      "late": 0.4541667,
+      "whole": 1.846132
+    },
+    "silence": {
+      "early": -0.3882783,
+      "late": -0.7057642,
+      "whole": 0.1402391
+    },
+    "tone": {
+      "early": -0.1723354,
+      "late": 0.156153,
+      "whole": 0.6121109
+    }
+  },
+  {
+    "group": 80,
+    "model": "phase",
+    "cold": {
+      "early": 1.3808532,
+      "late": 0.0222485,
+      "whole": 1.3342882
+    },
+    "silence": {
+      "early": -0.265028,
+      "late": -0.7592289,
+      "whole": 0.1799283
+    },
+    "tone": {
+      "early": 1.8049232,
+      "late": 0.442415,
+      "whole": 1.7484274
+    }
+  },
+  {
+    "group": 80,
+    "model": "magnitude",
+    "cold": {
+      "early": 6.9350628,
+      "late": 5.5521954,
+      "whole": 6.5781974
+    },
+    "silence": {
+      "early": 0.030584,
+      "late": 3.4564951,
+      "whole": 1.8806146
+    },
+    "tone": {
+      "early": 8.2050654,
+      "late": 5.8356178,
+      "whole": 7.3033971
+    }
+  },
+  {
+    "group": 100,
+    "model": "complex",
+    "cold": {
+      "early": 1.1367212,
+      "late": -0.52736,
+      "whole": 0.8752191
+    },
+    "silence": {
+      "early": -0.3590971,
+      "late": -1.017869,
+      "whole": 0.0050463
+    },
+    "tone": {
+      "early": -0.3355221,
+      "late": -0.8366697,
+      "whole": 0.1062053
+    }
+  },
+  {
+    "group": 100,
+    "model": "phase",
+    "cold": {
+      "early": 4.7029761,
+      "late": 3.4384473,
+      "whole": 4.4944357
+    },
+    "silence": {
+      "early": -0.335352,
+      "late": -0.946938,
+      "whole": 0.0522866
+    },
+    "tone": {
+      "early": 6.5552936,
+      "late": 4.0707099,
+      "whole": 5.7167075
+    }
+  },
+  {
+    "group": 100,
+    "model": "magnitude",
+    "cold": {
+      "early": 0.3091186,
+      "late": -0.386305,
+      "whole": 0.6374288
+    },
+    "silence": {
+      "early": -0.4187327,
+      "late": -0.988658,
+      "whole": -0.0115087
+    },
+    "tone": {
+      "early": 0.175004,
+      "late": -0.098388,
+      "whole": 0.710806
+    }
+  },
+  {
+    "group": 120,
+    "model": "complex",
+    "cold": {
+      "early": -0.2992037,
+      "late": -0.8525903,
+      "whole": 0.113142
+    },
+    "silence": {
+      "early": -0.3812513,
+      "late": -1.0107391,
+      "whole": -0.0024246
+    },
+    "tone": {
+      "early": -0.3452949,
+      "late": -0.8581594,
+      "whole": 0.0898347
+    }
+  },
+  {
+    "group": 120,
+    "model": "phase",
+    "cold": {
+      "early": 0.5272349,
+      "late": 0.0067755,
+      "whole": 0.8890077
+    },
+    "silence": {
+      "early": -0.3781094,
+      "late": -1.0026255,
+      "whole": 0.0032056
+    },
+    "tone": {
+      "early": 0.9873013,
+      "late": 0.935652,
+      "whole": 1.541861
+    }
+  },
+  {
+    "group": 120,
+    "model": "magnitude",
+    "cold": {
+      "early": -0.2637484,
+      "late": 0.1769096,
+      "whole": 0.5428764
+    },
+    "silence": {
+      "early": -0.3557182,
+      "late": -0.9871146,
+      "whole": 0.0221536
+    },
+    "tone": {
+      "early": -0.111716,
+      "late": 1.0810385,
+      "whole": 0.9454971
+    }
+  },
+  {
+    "group": 160,
+    "model": "complex",
+    "cold": {
+      "early": -0.3737787,
+      "late": -0.9787107,
+      "whole": 0.0163095
+    },
+    "silence": {
+      "early": -0.3912204,
+      "late": -1.0162365,
+      "whole": -0.0101549
+    },
+    "tone": {
+      "early": -0.3858831,
+      "late": -0.9022086,
+      "whole": 0.0420861
+    }
+  },
+  {
+    "group": 160,
+    "model": "phase",
+    "cold": {
+      "early": -0.114686,
+      "late": 1.1212769,
+      "whole": 0.8228445
+    },
+    "silence": {
+      "early": -0.3681243,
+      "late": -1.0154316,
+      "whole": 0.0017744
+    },
+    "tone": {
+      "early": 0.529051,
+      "late": 4.8972242,
+      "whole": 2.2545975
+    }
+  },
+  {
+    "group": 160,
+    "model": "magnitude",
+    "cold": {
+      "early": -0.1834377,
+      "late": 1.6239349,
+      "whole": 1.0220355
+    },
+    "silence": {
+      "early": -0.3766077,
+      "late": -1.0120034,
+      "whole": -0.0007362
+    },
+    "tone": {
+      "early": -0.0094026,
+      "late": 3.0879016,
+      "whole": 1.5891331
+    }
+  },
+  {
+    "group": 250,
+    "model": "complex",
+    "cold": {
+      "early": 0.0597737,
+      "late": 3.2802538,
+      "whole": 1.794333
+    },
+    "silence": {
+      "early": -0.3961887,
+      "late": -0.7523447,
+      "whole": 0.1085156
+    },
+    "tone": {
+      "early": 0.0555652,
+      "late": 3.9412415,
+      "whole": 1.9784758
+    }
+  },
+  {
+    "group": 250,
+    "model": "phase",
+    "cold": {
+      "early": -0.0968449,
+      "late": 4.8658894,
+      "whole": 1.8791569
+    },
+    "silence": {
+      "early": -0.38724,
+      "late": -1.0006253,
+      "whole": -0.0003767
+    },
+    "tone": {
+      "early": 1.0133366,
+      "late": 6.0012037,
+      "whole": 3.1296883
+    }
+  },
+  {
+    "group": 250,
+    "model": "magnitude",
+    "cold": {
+      "early": -0.2590188,
+      "late": 1.1654041,
+      "whole": 0.7862575
+    },
+    "silence": {
+      "early": -0.3703069,
+      "late": -0.9816844,
+      "whole": 0.0175734
+    },
+    "tone": {
+      "early": -0.3476489,
+      "late": 0.1470859,
+      "whole": 0.4640548
+    }
+  },
+  {
+    "group": 500,
+    "model": "complex",
+    "cold": {
+      "early": 0.8555772,
+      "late": 0.9704263,
+      "whole": 1.47739
+    },
+    "silence": {
+      "early": -0.3466338,
+      "late": -0.5053682,
+      "whole": 0.2370934
+    },
+    "tone": {
+      "early": -0.0841429,
+      "late": 0.2530834,
+      "whole": 0.7018123
+    }
+  },
+  {
+    "group": 500,
+    "model": "phase",
+    "cold": {
+      "early": 2.33689,
+      "late": 9.1472847,
+      "whole": 4.9335258
+    },
+    "silence": {
+      "early": -0.2873063,
+      "late": 1.0852092,
+      "whole": 0.8812606
+    },
+    "tone": {
+      "early": 2.2247886,
+      "late": 8.817367,
+      "whole": 4.7825861
+    }
+  },
+  {
+    "group": 500,
+    "model": "magnitude",
+    "cold": {
+      "early": 4.9756042,
+      "late": 7.7950311,
+      "whole": 6.6612059
+    },
+    "silence": {
+      "early": -0.385952,
+      "late": -0.9893725,
+      "whole": 0.0059009
+    },
+    "tone": {
+      "early": 1.0758107,
+      "late": 6.8655946,
+      "whole": 3.4580083
+    }
+  },
+  {
+    "group": 1000,
+    "model": "complex",
+    "cold": {
+      "early": 0.0038701,
+      "late": -0.5766979,
+      "whole": 0.4023962
+    },
+    "silence": {
+      "early": -0.2908637,
+      "late": -0.865014,
+      "whole": 0.1154898
+    },
+    "tone": {
+      "early": -0.2117062,
+      "late": -0.726979,
+      "whole": 0.2233249
+    }
+  },
+  {
+    "group": 1000,
+    "model": "phase",
+    "cold": {
+      "early": 3.2682342,
+      "late": 4.9671823,
+      "whole": 4.4698858
+    },
+    "silence": {
+      "early": -0.3553893,
+      "late": -0.8999931,
+      "whole": 0.0647659
+    },
+    "tone": {
+      "early": 4.7000595,
+      "late": 5.2328207,
+      "whole": 5.3997456
+    }
+  },
+  {
+    "group": 1000,
+    "model": "magnitude",
+    "cold": {
+      "early": 5.9938271,
+      "late": 1.3991601,
+      "whole": 3.8310714
+    },
+    "silence": {
+      "early": -0.2854876,
+      "late": -0.5201518,
+      "whole": 0.2559203
+    },
+    "tone": {
+      "early": 3.1535161,
+      "late": 1.6459424,
+      "whole": 2.9422542
+    }
+  },
+  {
+    "group": 2000,
+    "model": "complex",
+    "cold": {
+      "early": -0.3377799,
+      "late": -0.9861635,
+      "whole": 0.0315777
+    },
+    "silence": {
+      "early": -0.3545294,
+      "late": -0.9809815,
+      "whole": 0.0258181
+    },
+    "tone": {
+      "early": -0.3238495,
+      "late": -0.9787344,
+      "whole": 0.0422425
+    }
+  },
+  {
+    "group": 2000,
+    "model": "phase",
+    "cold": {
+      "early": 1.753729,
+      "late": 5.4997277,
+      "whole": 3.6956728
+    },
+    "silence": {
+      "early": -0.2649172,
+      "late": -0.0563629,
+      "whole": 0.5055577
+    },
+    "tone": {
+      "early": 7.2903804,
+      "late": 5.9511133,
+      "whole": 7.1800527
+    }
+  },
+  {
+    "group": 2000,
+    "model": "magnitude",
+    "cold": {
+      "early": -0.1869823,
+      "late": -0.7061432,
+      "whole": 0.2465612
+    },
+    "silence": {
+      "early": -0.2942478,
+      "late": -0.8949239,
+      "whole": 0.0989732
+    },
+    "tone": {
+      "early": -0.205602,
+      "late": -0.7297506,
+      "whole": 0.2255729
+    }
+  },
+  {
+    "group": 4000,
+    "model": "complex",
+    "cold": {
+      "early": -0.3515987,
+      "late": -1.0044095,
+      "whole": 0.0155353
+    },
+    "silence": {
+      "early": -0.4105803,
+      "late": -1.0184746,
+      "whole": -0.0209578
+    },
+    "tone": {
+      "early": -0.4044461,
+      "late": -1.0053811,
+      "whole": -0.0113547
+    }
+  },
+  {
+    "group": 4000,
+    "model": "phase",
+    "cold": {
+      "early": 0.1072503,
+      "late": -0.2224354,
+      "whole": 0.6198525
+    },
+    "silence": {
+      "early": -0.36615,
+      "late": -0.9782432,
+      "whole": 0.0211589
+    },
+    "tone": {
+      "early": 0.0952738,
+      "late": 0.0351952,
+      "whole": 0.7160354
+    }
+  },
+  {
+    "group": 4000,
+    "model": "magnitude",
+    "cold": {
+      "early": 0.2651088,
+      "late": -0.596235,
+      "whole": 0.5240683
+    },
+    "silence": {
+      "early": -0.3123512,
+      "late": -0.8988526,
+      "whole": 0.0879319
+    },
+    "tone": {
+      "early": -0.0850239,
+      "late": -0.630935,
+      "whole": 0.3353849
+    }
+  }
+]
