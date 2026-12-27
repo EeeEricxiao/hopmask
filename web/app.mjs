@@ -1,4 +1,4 @@
-import { RATE, HOP } from "./engine.mjs";
+import { RATE } from "./engine.mjs";
 import { copy } from "./copy.mjs";
 import { icon } from "./icons.mjs";
 import { encodeWave, unpackPair, siSdr, mixAudio } from "./pcm.mjs";
@@ -34,6 +34,8 @@ const state = {
   sourceName: "",
 };
 const player = new Audition(drawTransport);
+const canPlay = typeof AudioContext === "function";
+const canLive = canPlay && window.isSecureContext && typeof AudioWorkletNode === "function";
 let timer;
 function notify(text) {
   const n = $("toast");
@@ -50,7 +52,10 @@ function setBusy(key) {
   $("progress").removeAttribute("value");
   $("progress").hidden = key === "engineError" || key === "runError";
   const disabled = !!key || !state.result;
-  for (const id of ["seek", "play", "mix", "save", "live"]) $(id).disabled = disabled;
+  for (const id of ["mix", "save"]) $(id).disabled = disabled;
+  for (const id of ["seek", "play", "loop"]) $(id).disabled = disabled || !canPlay;
+  $("live").disabled = disabled || !canLive;
+  $("live").title = canLive ? t("live") : t("noLive");
   $("open").disabled = !state.ready;
   for (const b of all("[data-model]")) {
     b.disabled = !state.ready || !assets.weights[b.dataset.model];
@@ -58,7 +63,7 @@ function setBusy(key) {
   }
   for (const b of all("[data-track]")) {
     const unavailable = b.dataset.track === "clean" && !state.clip?.clean;
-    b.disabled = disabled || unavailable;
+    b.disabled = disabled || unavailable || !canPlay;
     b.title = unavailable ? t("refNote") : "";
     b.setAttribute("aria-pressed", String(b.dataset.track === state.track));
   }
@@ -128,7 +133,8 @@ function drawClip() {
     $("clip").textContent = t(s.noise);
     $("clipInfo").textContent = s.id + " · 16 kHz";
   }
-  $("context").textContent = t(local ? "custom" : "stats") + " " + t("shortcuts");
+  $("context").textContent =
+    t(local ? "custom" : "stats") + " " + t(canPlay ? "shortcuts" : "fileOnly");
   $("qualityLabel").textContent = t(local ? "gainChange" : "quality");
 }
 

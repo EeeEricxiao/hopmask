@@ -18,8 +18,9 @@ async ({ wasm, weights, audio, wet }) => {
     processorOptions: { module, weights: bytes(weights), wet },
   });
   const source = context.createBufferSource();
-  source.buffer = context.createBuffer(1, n, 16000);
-  source.buffer.copyToChannel(data, 0);
+  const clip = context.createBuffer(1, n, 16000);
+  clip.copyToChannel(data, 0);
+  source.buffer = clip;
   source.connect(processor).connect(context.destination);
   source.start();
   const output = await context.startRendering();

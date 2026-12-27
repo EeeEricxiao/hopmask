@@ -89,8 +89,10 @@ export function installLive({ $, t, player, processor, assets, current, notify }
         session.input = context.createMediaStreamSource(media);
       } else {
         const input = context.createBufferSource();
-        input.buffer = context.createBuffer(1, source.noisy.length, RATE);
-        input.buffer.copyToChannel(source.noisy, 0);
+        // Populate first. A source may capture the audio buffer on assignment.
+        const clip = context.createBuffer(1, source.noisy.length, RATE);
+        clip.copyToChannel(source.noisy, 0);
+        input.buffer = clip;
         input.loop = true;
         session.input = input;
       }

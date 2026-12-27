@@ -43,7 +43,7 @@ def eventually(page, expression):
 
 def ready(page):
     page.locator("#busy").wait_for(state="hidden", timeout=12000)
-    assert page.locator("#play").is_enabled()
+    assert page.locator("#save").is_enabled()
 
 
 def save(page):
@@ -191,15 +191,21 @@ def check(args):
         assert set(data["models"]) == {"complex", "phase", "magnitude"}
         assert data["study"]["n"] == 824
     with sync_playwright() as p:
-        browser = p.chromium.launch(
-            channel=args.channel,
-            headless=True,
-            args=[
+        options = {}
+        if args.engine == "chromium":
+            options["channel"] = args.channel
+            options["args"] = [
                 "--mute-audio",
                 "--disable-background-networking",
                 "--use-fake-device-for-media-stream",
-            ],
-        )
+            ]
+        elif args.engine == "firefox":
+            options["firefox_user_prefs"] = {
+                "media.volume_scale": "0.0",
+                "media.navigator.streams.fake": True,
+            }
+        browser = getattr(p, args.engine).launch(headless=True, **options)
+        print(args.engine, browser.version, flush=True)
         context = browser.new_context(
             offline=True, locale="en-US", viewport={"width": 1360, "height": 900}
         )
@@ -221,10 +227,13 @@ def check(args):
         )
         try:
             page.goto(args.page.resolve().as_uri())
-            test_tracks(page)
+            ready(page)
+            if not args.file_only:
+                test_tracks(page)
             test_file(page, data)
-            test_worklet(page, data)
-            test_live(page)
+            if not args.file_only:
+                test_worklet(page, data)
+                test_live(page)
             if not args.preview:
                 for name in ["bus", "cafe", "living", "office", "psquare", "all"]:
                     page.locator("#group").select_option(name)
@@ -235,13 +244,21 @@ def check(args):
             if errors or requests:
                 print(json.dumps(dict(errors=errors, requests=requests), ensure_ascii=False))
     assert not errors and not requests
-    print("Offline playback, live stream, device release, export, requests and layouts passed.")
+    print("Offline file processing, export, requests and layouts passed.")
+    if not args.file_only:
+        print("Playback, live stream and virtual input release passed.")
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("page", type=Path, nargs="?", default=Path("docs/index.html"))
     p.add_argument("--channel", help="Use a preinstalled browser, e.g. chrome")
+    p.add_argument("--engine", choices=["chromium", "firefox", "webkit"], default="chromium")
+    p.add_argument(
+        "--file-only",
+        action="store_true",
+        help="File processing and UI for engines without Web Audio",
+    )
     p.add_argument("--screens", type=Path)
     p.add_argument(
         "--preview", action="store_true", help="Allow an unfinished study for UI development"
