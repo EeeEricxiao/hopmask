@@ -175,6 +175,19 @@ def audit(cache=None, weights=None):
     for key in ("model_sha256", "wasm_sha256", "audio_sha256", "hops", "repetitions", "warmup"):
         require(timing[key] == loaded[key], f"Timing mismatch {key}")
     require(timing["model_sha256"] == sha(MODELS["complex"].read_bytes()), "Timed model")
+    memory = read_json(runtime / "memory.json")
+    require(memory["wasm_sha256"] == timing["wasm_sha256"], "Memory benchmark module")
+    for family, path in MODELS.items():
+        data = path.read_bytes()
+        row = memory["models"][family]
+        require(
+            row["sha256"] == sha(data) and row["file_bytes"] == len(data),
+            f"Memory model {family}",
+        )
+        require(
+            row["native"]["processing_allocations"] == 0 and not row["wasm"]["grew_after_load"],
+            f"Processing memory check {family}",
+        )
     print("Validation coverage, numerical error bounds and timing summaries agree.")
     metadata, scores = read_scores(STUDY / "scores")
     report = read_json(STUDY / "summary.json")

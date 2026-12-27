@@ -1,0 +1,66 @@
+{
+  "platform": "win32",
+  "arch": "x64",
+  "node": "v24.24.0",
+  "wasm_sha256": "06204d64789b10003058624514210adf2cd209b20d54fc4d2aec1743a093cf2c",
+  "linear_initial_bytes": 1114112,
+  "models": {
+    "complex": {
+      "sha256": "c316ff5f19ca3ff8c4c1ebafb4dc4a9779a7de17e5188f590ca0564a2d287c7b",
+      "file_bytes": 1395648,
+      "native": {
+        "shared_heap_bytes": 1409048,
+        "processor_bytes": 13848,
+        "stream_bytes": 14376,
+        "optional_trace_bytes": 14392,
+        "fixed_hops": 1024,
+        "variable_packets": 1024,
+        "stream_samples": 82848,
+        "processing_allocations": 0
+      },
+      "wasm": {
+        "linear_loaded_bytes": 4653056,
+        "hops": 2048,
+        "grew_after_load": false
+      }
+    },
+    "phase": {
+      "sha256": "5acc8377ea756c50e540512fdc3785f5fe879e861978c88eaa7923fa16ab122a",
+      "file_bytes": 1392512,
+      "native": {
+        "shared_heap_bytes": 1405912,
+        "processor_bytes": 13848,
+        "stream_bytes": 14376,
+        "optional_trace_bytes": 14392,
+        "fixed_hops": 1024,
+        "variable_packets": 1024,
+        "stream_samples": 82848,
+        "processing_allocations": 0
+      },
+      "wasm": {
+        "linear_loaded_bytes": 4653056,
+        "hops": 2048,
+        "grew_after_load": false
+      }
+    },
+    "magnitude": {
+      "sha256": "160e05c6b704ce7952c9a27d6ee2a8ca87f7c3d849a66cab2db3d8c111e89ec1",
+      "file_bytes": 1391728,
+      "native": {
+        "shared_heap_bytes": 1405896,
+        "processor_bytes": 13848,
+        "stream_bytes": 14376,
+        "optional_trace_bytes": 14392,
+        "fixed_hops": 1024,
+        "variable_packets": 1024,
+        "stream_samples": 82848,
+        "processing_allocations": 0
+      },
+      "wasm": {
+        "linear_loaded_bytes": 4653056,
+        "hops": 2048,
+        "grew_after_load": false
+      }
+    }
+  }
+}
