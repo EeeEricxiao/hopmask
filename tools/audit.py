@@ -1,0 +1,222 @@
+"""Audit the committed study and offline demo, without downloading audio.
+
+The optional --weights and --cache arguments also check external replicates
+and recreate the example pairs from their original float32 source.
+"""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import csv
+import hashlib
+import json
+import math
+import re
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from experiments.collect import PRIMARY, SEEDS, VARIANTS, validate_log
+from experiments.data import Corpus
+from experiments.evaluate import FIELDS, verify_weights
+from experiments.prepare import NUMBERS, VALIDATION
+from experiments.report import make_report, read_scores, rounded
+from hopmask import HOP, load_model
+
+from .benchmark import timing_summary
+from .build_web import MODELS, assets, embedded, page
+from .continuity import MODES, SHUFFLE_SEED
+from .examples import ROOT, pack, select
+from .parity import fixtures
+
+STUDY = ROOT / "study"
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf8"))
+
+
+def read_csv(path):
+    with path.open("r", encoding="utf8", newline="") as source:
+        return list(csv.DictReader(source))
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def training(directory, weights=None):
+    shared = None
+    seen = set()
+    for family in VARIANTS:
+        packaged = MODELS[family]
+        model = load_model(packaged)
+        require(model.architecture == family, f"Wrong architecture in {packaged}")
+        size = sum(p.numel() for p in model.parameters())
+        for seed in SEEDS:
+            name = f"{family}-{seed}"
+            trace = read_json(directory / f"{name}.json")
+            cfg = trace["config"]
+            require((cfg["architecture"], cfg["seed"]) == (family, seed), name)
+            require(cfg["parameters"] == size, f"Parameter count for {name}")
+            step, score = validate_log(cfg, trace["history"])
+            require(
+                (step, score) == (trace["selected_step"], trace["score"]),
+                f"Checkpoint selection for {name}",
+            )
+            digest = trace["model_sha256"]
+            require(
+                re.fullmatch("[0-9a-f]{64}", digest) and digest not in seen,
+                f"Invalid or duplicate digest for {name}",
+            )
+            seen.add(digest)
+            if seed == PRIMARY:
+                require(digest == sha(packaged.read_bytes()), f"Packaged weights for {name}")
+            common = {
+                k: v for k, v in cfg.items() if k not in {"architecture", "seed", "parameters"}
+            }
+            if shared is None:
+                shared = common
+                require((cfg["batch"], cfg["hops"]) == (32, 192), "Unexpected crop settings")
+            require(common == shared, f"Unmatched setup for {name}")
+    if weights:
+        verify_weights(weights, directory)
+    return shared
+
+
+def timings(directory):
+    meta = read_json(directory / "timings.json")
+    rows = read_csv(directory / "timings.csv")
+    hops, repeats = meta["hops"], meta["repetitions"]
+    require({r["backend"] for r in rows} == {"native", "wasm"}, "Timing backends")
+    require(len(rows) == 2 * hops * repeats, "Timing table length")
+    for key in ("native", "wasm"):
+        trials = (r for r in rows if r["backend"] == key)
+        for i, r in enumerate(trials):
+            require(
+                (int(r["trial"]), int(r["hop"])) == divmod(i, hops), f"Timing index for {key}"
+            )
+    summary = timing_summary(rows)
+    for key, actual in summary.items():
+        expected = meta["summary"][key]
+        for name, value in actual.items():
+            require(
+                math.isclose(value, expected[name], rel_tol=1e-10, abs_tol=1e-10),
+                f"Timing aggregate {key}.{name} in {directory}",
+            )
+    return meta
+
+
+def validation(runtime):
+    rows = read_csv(runtime / "continuity.csv")
+    keys = [r["id"] for r in rows]
+    n = NUMBERS["valid"]
+    require(len(rows) == len(set(keys)) == n, "Validation identities")
+    order = np.random.default_rng(SHUFFLE_SEED).permutation(n)
+    require(keys == np.array(sorted(keys))[order].tolist(), "Unexpected validation order")
+    require({k.split("_")[0] for k in keys} == VALIDATION, "Unexpected validation speaker")
+    for key in ["input", *MODES]:
+        for row in rows:
+            for field in ("si_sdr", "snr", "onset_sse", "rest_sse"):
+                value = float(row[f"{key}_{field}"])
+                require(
+                    math.isfinite(value) and (not field.endswith("sse") or value >= 0),
+                    f"Invalid {key} {field} for {row['id']}",
+                )
+    precision = read_csv(runtime / "precision.csv")
+    require([r["id"] for r in precision] == sorted(keys), "FFT check coverage")
+    for r in precision:
+        for field in ["si_sdr_delta", "snr_delta"]:
+            require(abs(float(r[field])) < 1e-3, f"Precision drift in {r['id']}")
+    expected = [(k, len(x)) for k, x in fixtures()]
+    expected += sorted((r["id"], int(r["samples"])) for r in rows)
+    for suffix in ("", "-phase", "-magnitude"):
+        recorded = read_csv(runtime / f"parity{suffix}.csv")
+        require(
+            [(r["id"], int(r["samples"])) for r in recorded] == expected,
+            f"Parity coverage for {suffix or 'primary'}",
+        )
+        for r in recorded:
+            for backend in ("native", "wasm"):
+                peak, rms = (float(r[f"{backend}_{stat}"]) for stat in ("max", "rms"))
+                require(
+                    0 <= peak <= 1e-4 and 0 <= rms <= min(peak + 1e-12, 1e-5),
+                    f"Parity error for {r['id']} in {backend}",
+                )
+    return rows
+
+
+def check_clips(metadata, clips):
+    entries = [dict(r, snr_db=float(r["snr_db"]), length=int(r["length"])) for r in metadata]
+    expected = read_json(STUDY / "examples.json")["examples"]
+    for i, spec, clip in zip(select(entries), expected, clips, strict=True):
+        require(
+            all(entries[i][k] == v == clip[k] for k, v in spec.items()), "Listening example"
+        )
+        raw = base64.b64decode(clip["pcm"], validate=True)
+        require(len(raw) == 4 * entries[i]["length"], f"Clip length for {clip['id']}")
+
+
+def audit(cache=None, weights=None):
+    cfg = training(STUDY / "runs", weights)
+    print("All selected checkpoints, schedules and packaged model identities agree.")
+    runtime = STUDY / "runtime"
+    rows = validation(runtime)
+    timing = timings(runtime)
+    loaded = timings(runtime / "loaded")
+    for key in ("model_sha256", "wasm_sha256", "audio_sha256", "hops", "repetitions", "warmup"):
+        require(timing[key] == loaded[key], f"Timing mismatch {key}")
+    require(timing["model_sha256"] == sha(MODELS["complex"].read_bytes()), "Timed model")
+    print("Validation coverage, numerical error bounds and timing summaries agree.")
+    metadata, scores = read_scores(STUDY / "scores")
+    report = read_json(STUDY / "summary.json")
+    require(
+        rounded(make_report(metadata, scores)) == report, "Summary differs from paired scores"
+    )
+    print(f"{len(scores)} conditions, {len(metadata)} records, paired comparisons reproduced.")
+    html = ROOT / "docs/index.html"
+    data = embedded(html)
+    wasm = base64.b64decode(data["wasm"], validate=True)
+    require(sha(wasm) == timing["wasm_sha256"], "Timed module differs from demo")
+    clips = data["examples"]
+    check_clips(metadata, clips)
+    if cache is not None:
+        require(Corpus(cache, "train").digest == cfg["train_sha256"], "Training audio")
+        source = Corpus(cache, "valid")
+        require(source.digest == cfg["valid_sha256"], "Validation audio")
+        require(
+            {r["id"]: int(r["samples"]) for r in rows}
+            == {r["id"]: r["length"] for r in source.entries},
+            "Validation sample counts",
+        )
+        pcm = source.samples[: timing["hops"] * HOP, 0].astype("<f4").tobytes()
+        require(sha(pcm) == timing["audio_sha256"], "Timed PCM")
+        heldout = Corpus(cache, "test")
+        for meta, entry in zip(metadata, heldout.entries, strict=True):
+            require(
+                all(meta[k] == str(entry[k]) for k in FIELDS), f"Test metadata for {meta['id']}"
+            )
+        require(
+            clips == pack(heldout, select(heldout.entries)),
+            "Demo audio differs from original pairs",
+        )
+    require(
+        page(assets(wasm, MODELS, clips, report)) == html.read_bytes(), "Stale offline page"
+    )
+    print("Rebuilt demo with the timed WASM, packaged models, example pairs and study tables.")
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--cache", type=Path)
+    p.add_argument("--weights", type=Path)
+    args = p.parse_args()
+    torch.set_num_threads(1)
+    audit(args.cache, args.weights)

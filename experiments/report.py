@@ -43,7 +43,15 @@ def read_scores(directory: Path):
         elif current != metadata:
             raise ValueError(f"Unpaired rows for {name}")
         data = np.array([[float(r[k]) for k in METRICS] for r in rows], dtype=np.float64)
-        if not np.isfinite(data).all() or (np.abs(data[:, 2]) > 1.000001).any():
+        outliers = data[:, -1]
+        length = np.array([int(r["length"]) for r in rows])
+        if (
+            not np.isfinite(data).all()
+            or (np.abs(data[:, 2]) > 1.000001).any()
+            or (outliers < 0).any()
+            or (outliers > length).any()
+            or (outliers != np.floor(outliers)).any()
+        ):
             raise ValueError(f"Invalid scores in {name}")
         scores[name] = data
     return metadata, scores

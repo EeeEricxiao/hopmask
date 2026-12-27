@@ -43,7 +43,7 @@ def bundle(*names):
     return combined
 
 
-def assets(wasm: Path, models: dict, clips: list, report: dict | None):
+def assets(wasm: Path | bytes, models: dict, clips: list, report: dict | None):
     values = {}
     for name, path in models.items():
         data = path.read_bytes()
@@ -53,7 +53,8 @@ def assets(wasm: Path, models: dict, clips: list, report: dict | None):
         values[name] = dict(
             weights=encode(data), parameters=sum(p.numel() for p in net.parameters())
         )
-    return dict(wasm=encode(wasm.read_bytes()), models=values, examples=clips, study=report)
+    module = wasm if isinstance(wasm, bytes) else wasm.read_bytes()
+    return dict(wasm=encode(module), models=values, examples=clips, study=report)
 
 
 def page(data):
