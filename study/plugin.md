@@ -98,6 +98,23 @@ overrun count matter because a short callback can trigger a full neural hop
 even if its neighbors only resample. These back-to-back measurements on an
 Intel Core Ultra 9 275HX under Windows x64 are not hard real-time guarantees.
 
+Without concurrent training, none of the 80,000 calls exceeded its period.
+The closest came at **32 frames / 48 kHz**, with only 11.6 µs to spare on
+the longest call. For hosts doing other work, allow headroom. The median
+at 128 frames can be misleading because many calls do not run the network.
+
+| Rate | Frames | Median µs | p99 µs | Maximum µs | Period µs |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 16,000 | 128 | 78.9 | 132.5 | 705.9 | 8,000.0 |
+| 44,100 | 128 | 3.9 | 111.6 | 307.3 | 2,902.5 |
+| 48,000 | 32 | 0.6 | 84.7 | 655.1 | 666.7 |
+| 48,000 | 128 | 2.4 | 105.7 | 900.3 | 2,666.7 |
+| 48,000 | 512 | 89.7 | 226.4 | 1,009.0 | 10,666.7 |
+| 96,000 | 128 | 2.5 | 95.9 | 538.3 | 1,333.3 |
+
+[All eight settings in two runs](tables.md#clap-host-callback) ·
+[Raw calls](runtime/callbacks.csv) · [During GPU training](runtime/loaded/callbacks.csv)
+
 ## Reproduce
 
 Use the [build instructions](../plugin/README.md#build-and-verify). For a

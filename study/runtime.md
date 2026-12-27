@@ -167,4 +167,30 @@ products. For comparison across implementations, error on the unnormalized
 spectrum is divided by the larger of one and the sum of the three input
 magnitudes. This remains meaningful when large terms cancel to almost zero.
 
-See [reproduction commands](reproduce.md) and the [measured per-hop timings](runtime/timings.json).
+## Compute time per 8 ms hop
+
+The model advances by 128 samples per call. On an Intel Core Ultra 9 275HX
+under Windows x64 we ran four trials per engine with 1,024 warm-up hops
+and 12,500 measured hops per trial. Each trial starts a new process, resets
+the recurrent state after warm-up and replays the same 100 seconds of
+validation input. The first engine alternates across trials. Median, p99
+and maximum below are in microseconds over **50,000 calls** per row.
+
+| Workload | Engine | Median | p99 | Maximum | Mean compute / hop period |
+| --- | --- | ---: | ---: | ---: | ---: |
+| No training job | Native Rust | 79.5 | 135.3 | 968.6 | 1.04% |
+| No training job | Node + WASM | 129.2 | 219.0 | 1,150.1 | 1.68% |
+| Concurrent GPU fit | Native Rust | 89.9 | 205.2 | 1,482.7 | 1.18% |
+| Concurrent GPU fit | Node + WASM | 147.7 | 293.8 | 2,725.7 | 1.93% |
+
+[Native timing code](../rust/examples/timings.rs) surrounds `process_hop`.
+[Node timing code](../tools/wasm.mjs) includes copying input into the
+WebAssembly buffer and calling the engine. The output remains in that buffer.
+The builds use Rust 1.91.1 release mode and WebAssembly SIMD on Node 24.24.0.
+Neither measurement includes device I/O, playback, startup, a real audio
+callback or UI work. No measured call exceeded 8 ms. The maximum in a
+finite run cannot bound future scheduling stalls. Model delay and
+[host buffering](plugin.md#callback-budget) still apply.
+
+[Reproduce](reproduce.md) · [Per-call times](runtime/timings.csv) ·
+[Concurrent run](runtime/loaded/timings.csv) · [Both summaries](tables.md#timing-samples)
