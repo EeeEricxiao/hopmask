@@ -29,9 +29,11 @@ from hopmask import HOP, load_model
 from .benchmark import timing_summary
 from .build_web import MODELS, assets, page
 from .bundle_data import embedded
+from .check_plugin import RATES, radius
 from .continuity import MODES, SHUFFLE_SEED
 from .examples import ROOT, pack, select
 from .parity import fixtures
+from .plugin_timings import summarize as plugin_summary
 
 STUDY = ROOT / "study"
 
@@ -155,6 +157,45 @@ def validation(runtime):
     return rows
 
 
+def plugin(runtime, valid):
+    rows = read_csv(runtime / "plugin.csv")
+    clips = sorted((r["id"], int(r["samples"])) for r in valid)
+    selected = [clips[i] for i in (0, 120, 274, 502, 769)]
+    expect = []
+    for rate in RATES:
+        latency = radius(rate, 16000) + math.ceil((256 + radius(16000, rate)) * rate / 16000)
+        tail = (
+            latency
+            + radius(rate, 16000)
+            + math.ceil((896 + radius(16000, rate)) * rate / 16000)
+            + 2
+        )
+        lengths = [("sweep", rate * 2 + 37)] + [
+            (key, math.ceil(n * rate / 16000)) for key, n in selected
+        ]
+        for key, n in lengths:
+            expect.append((key, rate, latency, tail, n + rate // 5 - latency))
+    actual = [
+        (r["id"], int(r["rate"]), int(r["latency"]), int(r["tail"]), int(r["samples"]))
+        for r in rows
+    ]
+    require(actual == expect, "Host-rate coverage, tail and alignment")
+    for r in rows:
+        peak, rms = float(r["peak"]), float(r["rms"])
+        require(
+            0 <= peak <= 1e-4 and 0 <= rms <= min(peak + 1e-12, 1e-5), "Plugin sample errors"
+        )
+        require(int(r["rate"]) != 16000 or peak == 0, "Direct plugin path")
+    for root in (runtime, runtime / "loaded"):
+        expected = read_json(root / "callbacks.json")
+        for a, b in zip(plugin_summary(root / "callbacks.csv"), expected, strict=True):
+            for key, value in a.items():
+                require(
+                    math.isclose(value, b[key], rel_tol=1e-10, abs_tol=1e-10),
+                    f"Plugin timing {key}",
+                )
+
+
 def check_clips(metadata, clips):
     entries = [dict(r, snr_db=float(r["snr_db"]), length=int(r["length"])) for r in metadata]
     expected = read_json(STUDY / "examples.json")["examples"]
@@ -171,6 +212,7 @@ def audit(cache=None, weights=None):
     print("All selected checkpoints, schedules and packaged model identities agree.")
     runtime = STUDY / "runtime"
     rows = validation(runtime)
+    plugin(runtime, rows)
     timing = timings(runtime)
     loaded = timings(runtime / "loaded")
     for key in ("model_sha256", "wasm_sha256", "audio_sha256", "hops", "repetitions", "warmup"):

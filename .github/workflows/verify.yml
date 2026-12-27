@@ -12,6 +12,10 @@ on:
         options:
           - macos-26-intel
           - macos-latest
+      validator:
+        description: Add the digest-pinned external CLAP release tests
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -103,11 +107,55 @@ jobs:
             "rust/target/release/examples/footprint$EXE" "$weights"
           done
           python -m tools.package_native "rust/target/release/hopmask-native$EXE"
+      - name: Check the audio effect, host clocks and heap probe
+        working-directory: plugin
+        run: |
+          cargo fmt --all -- --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked --release
+      - name: Load the independent C headers for CLAP 1.2.11
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          repository: free-audio/clap
+          ref: e0657772aac32bb40ab383d9bc2e342ee77aab6a
+          path: build/clap
+      - name: Compile the host with MSVC
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          Import-Module "$vs\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
+          Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64'
+          cl /nologo /std:c11 /W4 /WX /MT /O2 /Ibuild\clap\include plugin\host.c /Fobuild\host.obj /Febuild\host.exe
+      - name: Compile the host with cc
+        if: runner.os != 'Windows'
+        run: cc -O2 -std=c11 -Wall -Wextra -Werror -isystem build/clap/include plugin/host.c -o build/host -ldl -lm
+      - name: Test the unpacked CLAP plugin with the C host and SciPy
+        env:
+          RUSTFLAGS: ${{ runner.os == 'Windows' && '-Ctarget-feature=+crt-static' || '' }}
+          VALIDATE: ${{ inputs.validator || false }}
+        run: |
+          python -m pip install numpy==2.4.6 scipy==1.18.1
+          cargo build --release --locked --manifest-path plugin/Cargo.toml
+          exe=""
+          case "$RUNNER_OS" in
+            Windows) lib=hopmask_clap.dll; exe=.exe ;;
+            macOS) lib=libhopmask_clap.dylib ;;
+            Linux) lib=libhopmask_clap.so ;;
+          esac
+          extra=()
+          if [[ "$VALIDATE" == true ]]; then
+            python -m tools.validator_fixture build
+            extra=(--validator "build/clap-validator$exe")
+          fi
+          python -m tools.package_plugin "plugin/target/release/$lib" --host "build/host$exe" \
+            --native "rust/target/release/hopmask-native$exe" "${extra[@]}"
       - name: Keep tested archives on main
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: cli-${{ runner.os }}-${{ runner.arch }}
+          name: native-${{ runner.os }}-${{ runner.arch }}
           path: dist/hopmask-*.zip
           compression-level: 0
           if-no-files-found: error

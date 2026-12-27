@@ -401,6 +401,18 @@ int main(int argc, char **argv) {
         fprintf(stderr, "%s\n", dlerror());
     REQUIRE(lib);
     const clap_plugin_entry_t *entry = dlsym(lib, "clap_entry");
+#ifdef __APPLE__
+    // dlopen receives the Mach-O file. CLAP init receives its outer bundle.
+    char bundle[4096];
+    const char *contents = strstr(path, ".clap/Contents/MacOS/");
+    if (contents) {
+        size_t n = (size_t)(contents - path) + strlen(".clap");
+        REQUIRE(n < sizeof(bundle));
+        memcpy(bundle, path, n);
+        bundle[n] = 0;
+        path = bundle;
+    }
+#endif
     double rate = argc == 3 ? strtod(argv[2], NULL) : 0.;
     bool timing = argc == 3 && !strcmp(argv[2], "bench");
 #endif
