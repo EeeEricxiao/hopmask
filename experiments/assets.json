@@ -1,0 +1,35 @@
+{
+  "source": "https://doi.org/10.7488/ds/2117",
+  "files": [
+    {
+      "name": "clean_trainset_28spk_wav.zip",
+      "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/245452b6-6235-44b6-a6f9-e7eb19797769/content",
+      "size": 2486057279,
+      "md5": "d2d5a45ec32f8fcbf201bde0447e20ba"
+    },
+    {
+      "name": "noisy_trainset_28spk_wav.zip",
+      "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/ecb5a102-bb00-46d3-8af5-40c79823b837/content",
+      "size": 2830205201,
+      "md5": "1fca9e8bafb8cd069f6653c6d92f9e9c"
+    },
+    {
+      "name": "clean_testset_wav.zip",
+      "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/dec213d3-bf57-4777-9663-c24bdce92d5e/content",
+      "size": 154332064,
+      "md5": "34eb1c0ba7ef667e9b966866c542fc16"
+    },
+    {
+      "name": "noisy_testset_wav.zip",
+      "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/13c1bfbf-14a6-41db-9b41-8f7310f01ad5/content",
+      "size": 170578854,
+      "md5": "fb1b86caa31e8ba5b506c0c64da9aab5"
+    },
+    {
+      "name": "logfiles.zip",
+      "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/11185dc8-9cf1-405b-b858-35bd6a04aedd/content",
+      "size": 115932,
+      "md5": "0d16f5b6afe12d64238d1e4a0e6ff6e8"
+    }
+  ]
+}
