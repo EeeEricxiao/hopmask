@@ -19,6 +19,12 @@ The archive contains all nine independently fitted systems. No ensemble
 or per-recording model selection is used. The two smaller heads share the
 same phase-aware input features and recurrent context as the main model.
 
+The [held-out results](https://github.com/EeeEricxiao/hopmask/blob/main/study/results.md)
+put the phase mask first on mean SI-SDR at each seed. Try
+`phase-173.hm` alongside the default for this use. The separate
+recognition study evaluated only the original three-tap system and an
+external baseline. It cannot rank the three learned heads for transcription.
+
 ## Run a recording
 
 With the [native CLI](https://github.com/EeeEricxiao/hopmask/releases/latest)

@@ -2,13 +2,18 @@
 
 [![Verify](https://github.com/EeeEricxiao/hopmask/actions/workflows/verify.yml/badge.svg)](https://github.com/EeeEricxiao/hopmask/actions/workflows/verify.yml)
 [![License](https://img.shields.io/badge/code%20%2B%20weights-MIT-146849)](LICENSE)
-[简体中文](README.zh-CN.md) · [Open the audio lab](https://eeeericxiao.github.io/hopmask/) · [Download](https://github.com/EeeEricxiao/hopmask/releases/latest) · [Study design](study/protocol.md)
+[简体中文](README.zh-CN.md) · [Open the audio lab](https://eeeericxiao.github.io/hopmask/) · [Download](https://github.com/EeeEricxiao/hopmask/releases/latest) · [Results](study/results.md) · [Reproduce](study/reproduce.md)
 
 **Neural speech denoising in 8 ms hops.** A 349k-parameter recurrent network
 learns how to combine the current spectrum with two earlier ones. Run it
 in a browser, on a mono CLAP track, in a dependency-free Rust audio
 pipeline or in PyTorch.
 The trained weights, training code and sample-level checks are included.
+
+**Do the extra frames help?** The three-tap filter led on validation.
+A one-frame phase mask scored higher on the held-out speakers at all
+three seeds. Try both on the same recording, including the three
+[largest regressions](study/results.md#which-examples-are-worth-hearing).
 
 [![Interactive speech enhancement lab with aligned input and output spectrograms](study/images/lab.png)](https://eeeericxiao.github.io/hopmask/)
 
@@ -27,6 +32,8 @@ The trained weights, training code and sample-level checks are included.
    in your tab. Without a clean target the lab reports a level change.
    The live option uses a 16 kHz AudioWorklet. Microphone monitoring
    starts muted. Use headphones before enabling it.
+5. Inspect the results by speaker, noise and input SNR. In the recognition
+   experiment, select a reader to compare word edits before and after filtering.
 
 ![Per-bin phase rotations, learned coefficients and the complex output sum](study/images/inspection.png)
 
@@ -38,18 +45,35 @@ The smallest control can only change amplitude. The next can rotate phase.
 HopMask can also draw on two earlier spectra after compensating their
 expected phase advance.
 
-| Filter | Learned output per band | Parameters | Validation SI-SDR gain |
-| --- | --- | ---: | ---: |
-| Gain only | One real weight | 347,924 | +8.71 dB |
-| Phase mask | One complex weight | 348,120 | +8.82 dB |
-| HopMask | Three complex weights | 348,904 | +8.94 dB |
+| Filter | Output per band | Parameters | Validation gain | Test gain |
+| --- | --- | ---: | ---: | ---: |
+| Gain only | One real weight | 347,924 | +8.71 dB | +9.28 dB |
+| Phase mask | One complex weight | 348,120 | +8.82 dB | **+9.56 dB** |
+| HopMask | Three complex weights | 348,904 | **+8.94 dB** | +8.98 dB |
 
-These are primary-seed **validation** results on the 770 recordings used
-for checkpoint selection. The [study design](study/protocol.md) fixes the
-primary seed, endpoint, selection rule and two repeat seeds. The separate
-[RNNoise comparison](study/reference.md) documents the effect of giving
-a 48 kHz system access to its native input bandwidth.
+Gain is mean SI-SDR change from noisy input at the [prespecified](study/protocol.md)
+primary seed. We used 770 recordings to select checkpoints and 824 separate
+recordings for the test. HopMask improved SI-SDR on 821 of them. It trailed
+gain only by 0.31 dB on average, with much of the loss concentrated in
+office noise. [Follow the investigation from audio to GRU state](study/results.md#why-investigate-startup).
 
+The default stays at the original three-tap fit. To try the single-frame
+alternative select the phase mask in the lab, or use
+`hopmask input.wav phase.wav --model study/controls/phase-173.hm` from a clone.
+
+### Does cleaner audio help speech recognition?
+
+On 40 LibriSpeech readers, the primary filter reduced mean word error rate
+from 39.27% to 31.45% across the four nonspeech conditions. Most of that
+improvement came from pink noise. With bursts at 0 dB the filter improved
+SI-SDR by 5.25 dB and **raised** word error rate from 33.54% to 36.51%.
+[RNNoise](study/reference.md) reached 25.34% across the four conditions.
+These results use one fixed English recognizer.
+
+[![Reader-level word errors in the browser lab](study/images/readers.png)](https://eeeericxiao.github.io/hopmask/#transcription)
+
+[Results and limitations](study/results.md) ·
+[Tables from all 8,400 decodes](study/tables.md#librispeech-with-controlled-interference) ·
 [Model equations and training loss](study/method.md) ·
 [Reproduction guide](study/reproduce.md) ·
 [Per-recording scores](study/scores)
@@ -145,6 +169,9 @@ the coefficients and aligned spectra for all 257 bins. See the
 - **Memory.** On Windows x64 the native primary model retains 1.34 MiB of
   shared heap storage. Each `Stream` occupies about 14 KiB. A separate
   [allocation probe](rust/examples/footprint.rs) checks the hot path.
+- **Compute.** For 50,000 hops on one laptop the Rust core took 79.5 µs at
+  the median and 135.3 µs at p99. The [full timing distributions](study/tables.md#timing-samples)
+  include WebAssembly and host callbacks. Device scheduling adds variability.
 - **State.** Keep the same state across packets from a recording. Reset
   between independent sources. [A 38-minute integration test](study/continuity.md)
   measures the cost of both mistakes.
@@ -155,8 +182,8 @@ the coefficients and aligned spectra for all 257 bins. See the
 
 ## Credits and reuse
 
-[MIT](LICENSE) covers the original code and trained weights. The five demo
-pairs, including the sample in the native archive, are adapted from
+[MIT](LICENSE) covers the original code and trained weights. The eight listening
+pairs (five selected by metadata and three by error), including the sample in the native archive, are adapted from
 [Cassia Valentini-Botinhao's VoiceBank + DEMAND corpus](https://doi.org/10.7488/ds/2117)
 at the University of Edinburgh. Their [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 terms and changes are listed in [NOTICE.md](NOTICE.md). The full speech
