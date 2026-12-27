@@ -1,0 +1,32 @@
+{
+  "source": "https://doi.org/10.7488/ds/2117",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "selection": "Sort the five noise labels alphabetically. Alternate speakers starting with p232. Cycle nominal SNR 2.5, 7.5, 12.5, 17.5 dB. Within each stratum minimize absolute duration difference from 3.5 seconds and break ties by utterance ID. No enhancement scores enter the selection.",
+  "examples": [
+    {
+      "id": "p232_216",
+      "noise": "bus",
+      "snr_db": 2.5
+    },
+    {
+      "id": "p257_410",
+      "noise": "cafe",
+      "snr_db": 7.5
+    },
+    {
+      "id": "p232_347",
+      "noise": "living",
+      "snr_db": 12.5
+    },
+    {
+      "id": "p257_095",
+      "noise": "office",
+      "snr_db": 17.5
+    },
+    {
+      "id": "p232_378",
+      "noise": "psquare",
+      "snr_db": 2.5
+    }
+  ]
+}
