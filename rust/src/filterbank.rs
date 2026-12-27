@@ -2,10 +2,9 @@
 
 use crate::fft::{Plan, Wide, C};
 use crate::network::{sigmoid, Features, Predictions};
-use crate::{BANDS, FFT, HOP};
+use crate::{BinTrace, BANDS, BINS, FFT, HOP};
 use std::f64::consts::FRAC_PI_2;
 
-const BINS: usize = FFT / 2 + 1;
 const FLOOR: f32 = 1e-10;
 const SCALE: f32 = 1. / 256.;
 
@@ -72,7 +71,13 @@ fn feature_frame(x: &Spectrum, state: &mut Memory) -> Features {
     })
 }
 
-fn combine(x: &Spectrum, state: &mut Memory, raw: &Predictions, outputs: usize) -> Spectrum {
+fn combine(
+    x: &Spectrum,
+    state: &mut Memory,
+    raw: &Predictions,
+    outputs: usize,
+    mut trace: Option<&mut [BinTrace; BINS]>,
+) -> Spectrum {
     let mut result = [C::ZERO; BINS];
     for (band, coeff) in raw.iter().enumerate() {
         let primary = C {
@@ -92,16 +97,26 @@ fn combine(x: &Spectrum, state: &mut Memory, raw: &Predictions, outputs: usize) 
             bins.end = BINS;
         }
         for k in bins {
+            let past = state.past[0][k].rotate(k);
+            let older = state.past[1][k].rotate(2 * k);
             let mut y = primary * x[k];
             if outputs == 6 {
-                y = y + one * state.past[0][k].rotate(k) + two * state.past[1][k].rotate(2 * k);
+                y = y + one * past + two * older;
+            }
+            if k == 0 || k == BINS - 1 {
+                y.im = 0.;
+            }
+            if let Some(frame) = &mut trace {
+                let pair = |z: C| [z.re, z.im];
+                frame[k] = BinTrace {
+                    aligned: [x[k], past, older].map(pair),
+                    coefficients: [primary, one, two].map(pair),
+                    filtered: pair(y),
+                };
             }
             result[k] = y;
         }
     }
-    // Imaginary DC and Nyquist cannot contribute to real synthesis.
-    result[0].im = 0.;
-    result[BINS - 1].im = 0.;
     state.past[1] = state.past[0];
     state.past[0] = *x;
     result
@@ -157,8 +172,9 @@ impl Bank {
         state: &mut Memory,
         raw: &Predictions,
         outputs: usize,
+        trace: Option<&mut [BinTrace; BINS]>,
     ) -> [f32; HOP] {
-        let filtered = combine(x, state, raw, outputs);
+        let filtered = combine(x, state, raw, outputs, trace);
         let mut y = [Wide::default(); FFT];
         for (out, v) in y.iter_mut().zip(filtered) {
             *out = Wide {
@@ -181,6 +197,43 @@ impl Bank {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn captured_products_match_synthesis_and_endpoint_projection() {
+        assert_eq!(
+            std::mem::size_of::<BinTrace>(),
+            14 * std::mem::size_of::<f32>()
+        );
+        let mut state = Memory::default();
+        let x = [C {
+            re: 0.35,
+            im: -0.28,
+        }; BINS];
+        state.past = [
+            [C { re: -0.1, im: 0.22 }; BINS],
+            [C {
+                re: -0.2,
+                im: -0.01,
+            }; BINS],
+        ];
+        let raw = [[0.4, -1.0, 0.9, -0.2, 0.3, -0.4]; BANDS];
+        let mut trace = [BinTrace::default(); BINS];
+        let y = combine(&x, &mut state, &raw, 6, Some(&mut trace));
+        assert_eq!(trace[1].aligned[1], [-0.22, -0.1]);
+        assert_eq!(trace[1].aligned[2], [0.2, 0.01]);
+        for (k, bin) in trace.iter().enumerate() {
+            let mut total = [0., 0.];
+            for ([a, b], [c, d]) in bin.aligned.into_iter().zip(bin.coefficients) {
+                total[0] += a * c - b * d;
+                total[1] += a * d + b * c;
+            }
+            if k == 0 || k == BINS - 1 {
+                total[1] = 0.;
+            }
+            assert_eq!(total, bin.filtered);
+            assert_eq!(total, [y[k].re, y[k].im]);
+        }
+    }
 
     #[test]
     fn coherence_and_change_are_causal() {

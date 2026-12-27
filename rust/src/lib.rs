@@ -30,18 +30,27 @@ use weights::Weights;
 pub const RATE: u32 = 16_000;
 /// Samples per frame shift and alignment delay.
 pub const HOP: usize = 128;
+/// Non-negative frequency bins of the 512-point analysis transform.
+pub const BINS: usize = FFT / 2 + 1;
 /// Upper bound for a v1 weight file.
 pub const MAX_MODEL_BYTES: usize = weights::MAX_BYTES;
 const FFT: usize = 4 * HOP;
 const BANDS: usize = 128;
 
+/// Recoverable model, input and stream errors.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Error {
+    /// Unknown model, incompatible header, wrong dimensions or incorrect length.
     Format,
+    /// The payload does not match its stored CRC.
     Checksum,
+    /// The decoded network contains a non-finite or out-of-range weight.
     Parameter,
+    /// A sample was outside [-16, 16] or was not finite.
     InvalidAudio,
+    /// Insufficient output space. No input was consumed.
     BufferTooSmall,
+    /// Input has ended. Reset this stream before feeding another utterance.
     Finished,
 }
 
@@ -69,6 +78,7 @@ struct Inner {
 pub struct Model(Arc<Inner>);
 
 impl Model {
+    /// Decode and validate a complete portable .hm file.
     pub fn from_bytes(bytes: &[u8]) -> Result<Self, Error> {
         let params = Weights::decode(bytes)?;
         Ok(Self(Arc::new(Inner {
@@ -77,6 +87,7 @@ impl Model {
         })))
     }
 
+    /// Model family, one of "magnitude", "phase" or "complex".
     pub fn architecture(&self) -> &'static str {
         match self.0.network.outputs {
             1 => "magnitude",
@@ -85,6 +96,7 @@ impl Model {
         }
     }
 
+    /// Create independent fixed-hop state without copying the weights.
     pub fn processor(&self) -> Processor {
         Processor {
             model: self.clone(),
@@ -93,6 +105,7 @@ impl Model {
         }
     }
 
+    /// Accept arbitrary block lengths and flush a length-preserving tail.
     pub fn stream(&self) -> Stream {
         Stream::new(self.processor())
     }
@@ -116,6 +129,21 @@ fn check_audio(input: &[f32]) -> Result<(), Error> {
     }
 }
 
+/// The filter equation for one bin, before the inverse FFT and overlap-add.
+///
+/// Each pair contains the real and imaginary components, in that order.
+/// For DC and Nyquist, only the real part of the sum reaches synthesis.
+#[derive(Clone, Copy, Default, Debug)]
+#[repr(C)]
+pub struct BinTrace {
+    /// Current, preceding and two-hops-old spectra rotated into the current frame.
+    pub aligned: [[f32; 2]; 3],
+    /// Bounded complex multipliers for the three spectra. Missing taps are zero.
+    pub coefficients: [[f32; 2]; 3],
+    /// Sum of complex products after enforcing real DC and Nyquist.
+    pub filtered: [f32; 2],
+}
+
 /// Low-level interface for hosts with fixed 128-sample blocks.
 ///
 /// The first output covers negative time. Discard it and supply one extra
@@ -127,6 +155,7 @@ pub struct Processor {
 }
 
 impl Processor {
+    /// Clear analysis history, past spectra, recurrent state and synthesis tail.
     pub fn reset(&mut self) {
         self.memory = Memory::default();
         self.recurrent = Recurrent::default();
@@ -139,11 +168,33 @@ impl Processor {
     }
 
     fn process_valid(&mut self, input: &[f32; HOP]) -> [f32; HOP] {
+        self.run(input, None)
+    }
+
+    /// Process one hop and capture the actual pre-synthesis filter equation.
+    ///
+    /// This advances the same stream as [`Self::process_hop`]. The trace at
+    /// index k describes a frequency of k times 31.25 Hz. On error both the
+    /// destination and all processor state are left unchanged.
+    pub fn process_traced(
+        &mut self,
+        input: &[f32; HOP],
+        trace: &mut [BinTrace; BINS],
+    ) -> Result<[f32; HOP], Error> {
+        check_audio(input)?;
+        Ok(self.run(input, Some(trace)))
+    }
+
+    fn run(&mut self, input: &[f32; HOP], trace: Option<&mut [BinTrace; BINS]>) -> [f32; HOP] {
         let inner = &self.model.0;
         let (spectrum, features) = inner.bank.analyze(input, &mut self.memory);
         let coeff = inner.network.forward(&features, &mut self.recurrent);
-        inner
-            .bank
-            .synthesize(&spectrum, &mut self.memory, &coeff, inner.network.outputs)
+        inner.bank.synthesize(
+            &spectrum,
+            &mut self.memory,
+            &coeff,
+            inner.network.outputs,
+            trace,
+        )
     }
 }
