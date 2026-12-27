@@ -1,6 +1,7 @@
 import { strict as assert } from "node:assert";
 import { readFileSync } from "node:fs";
 import { HOP, HopEngine } from "../web/engine.mjs";
+import { LiveAdapter } from "../web/live-dsp.mjs";
 
 const [wasm, weights] = process.argv.slice(2);
 const module = new WebAssembly.Module(readFileSync(wasm));
@@ -49,4 +50,23 @@ for (let i = 0; i < 128; i++) {
   assert.deepEqual(engine.block, other.block);
 }
 assert.equal(memory, engine.api.memory.buffer);
+for (const wet of [0, 0.4, 1]) {
+  const adapter = new LiveAdapter(engine, wet);
+  const raw = Float32Array.from({ length: 6971 }, (_, i) => 0.4 * Math.cos(i * 0.086));
+  const ref = other.enhance(raw);
+  const input = new Float32Array(raw.length + 2 * HOP);
+  input.set(raw);
+  const out = new Float32Array(input.length);
+  let p = 0;
+  for (let j = 0; p < out.length; j++) {
+    const n = [17, 43, 128, 96, 512, 1][j % 6];
+    adapter.process(input.subarray(p, p + n), out.subarray(p, p + n));
+    p += n;
+  }
+  assert(out.slice(0, 2 * HOP).every((v) => v === 0));
+  assert(ref.every((y, i) => Math.abs(out[i + 2 * HOP] - ((1 - wet) * raw[i] + wet * y)) < 1e-6));
+  assert.equal(adapter.levels().hops, Math.floor(input.length / HOP));
+  assert.equal(adapter.levels().input, 0);
+}
+console.log("Live adapter dry, wet and blended alignment passed with variable block sizes.");
 console.log("WASM buffers, weight integrity, reset, boundaries and independent instances passed.");
