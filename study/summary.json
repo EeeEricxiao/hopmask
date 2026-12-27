@@ -1,0 +1,1026 @@
+{
+  "bootstrap": {
+    "confidence": 0.95,
+    "draws": 10000,
+    "seed": 2731,
+    "strata": "speaker",
+    "unit": "utterance"
+  },
+  "by": {
+    "noise": {
+      "bus": {
+        "count": 164,
+        "scores": {
+          "complex-173": {
+            "level_db": 0.06775232,
+            "out_of_range": 0,
+            "si_sdr": 17.04510947,
+            "si_sdr_p10": 11.1899877,
+            "snr": 17.09390954,
+            "stoi": 0.9605536
+          },
+          "input": {
+            "level_db": 1.02117078,
+            "out_of_range": 0,
+            "si_sdr": 8.34592158,
+            "si_sdr_p10": 0.6656103,
+            "snr": 8.34754874,
+            "stoi": 0.95184935
+          },
+          "magnitude-173": {
+            "level_db": 0.03828012,
+            "out_of_range": 0,
+            "si_sdr": 17.30688235,
+            "si_sdr_p10": 11.83982959,
+            "snr": 17.35891731,
+            "stoi": 0.96111088
+          },
+          "phase-173": {
+            "level_db": 0.01776944,
+            "out_of_range": 0,
+            "si_sdr": 17.88057099,
+            "si_sdr_p10": 13.48871055,
+            "snr": 17.93018635,
+            "stoi": 0.95986356
+          }
+        }
+      },
+      "cafe": {
+        "count": 164,
+        "scores": {
+          "complex-173": {
+            "level_db": -0.12084784,
+            "out_of_range": 0,
+            "si_sdr": 16.36553696,
+            "si_sdr_p10": 9.86646732,
+            "snr": 16.5093024,
+            "stoi": 0.90613071
+          },
+          "input": {
+            "level_db": 0.99028668,
+            "out_of_range": 0,
+            "si_sdr": 8.50011097,
+            "si_sdr_p10": 0.99525434,
+            "snr": 8.50220085,
+            "stoi": 0.87696504
+          },
+          "magnitude-173": {
+            "level_db": -0.15075206,
+            "out_of_range": 0,
+            "si_sdr": 16.29991575,
+            "si_sdr_p10": 9.73351177,
+            "snr": 16.4482076,
+            "stoi": 0.90535442
+          },
+          "phase-173": {
+            "level_db": -0.12131181,
+            "out_of_range": 0,
+            "si_sdr": 16.40702337,
+            "si_sdr_p10": 9.62597678,
+            "snr": 16.54916416,
+            "stoi": 0.90511882
+          }
+        }
+      },
+      "living": {
+        "count": 166,
+        "scores": {
+          "complex-173": {
+            "level_db": -0.12475172,
+            "out_of_range": 0,
+            "si_sdr": 16.6636857,
+            "si_sdr_p10": 11.37551035,
+            "snr": 16.77840238,
+            "stoi": 0.92551736
+          },
+          "input": {
+            "level_db": 0.98741481,
+            "out_of_range": 0,
+            "si_sdr": 8.45992625,
+            "si_sdr_p10": 0.84320585,
+            "snr": 8.46325768,
+            "stoi": 0.90389596
+          },
+          "magnitude-173": {
+            "level_db": -0.14916255,
+            "out_of_range": 0,
+            "si_sdr": 16.64078166,
+            "si_sdr_p10": 10.91237195,
+            "snr": 16.75773653,
+            "stoi": 0.9250507
+          },
+          "phase-173": {
+            "level_db": -0.12654781,
+            "out_of_range": 0,
+            "si_sdr": 16.62534021,
+            "si_sdr_p10": 10.91185636,
+            "snr": 16.74648122,
+            "stoi": 0.92544997
+          }
+        }
+      },
+      "office": {
+        "count": 164,
+        "scores": {
+          "complex-173": {
+            "level_db": 0.03047799,
+            "out_of_range": 0,
+            "si_sdr": 18.44596065,
+            "si_sdr_p10": 14.11024781,
+            "snr": 18.48506938,
+            "stoi": 0.96384223
+          },
+          "input": {
+            "level_db": 1.00504315,
+            "out_of_range": 0,
+            "si_sdr": 8.46521546,
+            "si_sdr_p10": 0.89962008,
+            "snr": 8.46447364,
+            "stoi": 0.95838538
+          },
+          "magnitude-173": {
+            "level_db": -0.01142827,
+            "out_of_range": 0,
+            "si_sdr": 19.96060704,
+            "si_sdr_p10": 16.66128309,
+            "snr": 19.99688267,
+            "stoi": 0.96494702
+          },
+          "phase-173": {
+            "level_db": -0.01623269,
+            "out_of_range": 0,
+            "si_sdr": 20.52252169,
+            "si_sdr_p10": 17.54675392,
+            "snr": 20.55657824,
+            "stoi": 0.96234069
+          }
+        }
+      },
+      "psquare": {
+        "count": 166,
+        "scores": {
+          "complex-173": {
+            "level_db": -0.05978643,
+            "out_of_range": 0,
+            "si_sdr": 18.57737288,
+            "si_sdr_p10": 15.07971975,
+            "snr": 18.64311635,
+            "stoi": 0.93533279
+          },
+          "input": {
+            "level_db": 1.00391287,
+            "out_of_range": 0,
+            "si_sdr": 8.45493472,
+            "si_sdr_p10": 0.95395515,
+            "snr": 8.45130492,
+            "stoi": 0.91450886
+          },
+          "magnitude-173": {
+            "level_db": -0.07552324,
+            "out_of_range": 0,
+            "si_sdr": 18.44036661,
+            "si_sdr_p10": 14.64924955,
+            "snr": 18.50926623,
+            "stoi": 0.93509852
+          },
+          "phase-173": {
+            "level_db": -0.06316012,
+            "out_of_range": 0,
+            "si_sdr": 18.60809167,
+            "si_sdr_p10": 14.90658297,
+            "snr": 18.67544988,
+            "stoi": 0.9351
+          }
+        }
+      }
+    },
+    "snr_db": {
+      "12.5": {
+        "count": 207,
+        "scores": {
+          "complex-173": {
+            "level_db": -0.02273552,
+            "out_of_range": 0,
+            "si_sdr": 18.87671321,
+            "si_sdr_p10": 15.5473779,
+            "snr": 18.92389004,
+            "stoi": 0.95348393
+          },
+          "input": {
+            "level_db": 0.34038783,
+            "out_of_range": 0,
+            "si_sdr": 10.91783933,
+            "si_sdr_p10": 10.06953329,
+            "snr": 10.91763137,
+            "stoi": 0.94028967
+          },
+          "magnitude-173": {
+            "level_db": -0.0373618,
+            "out_of_range": 0,
+            "si_sdr": 19.14117249,
+            "si_sdr_p10": 16.15397126,
+            "snr": 19.1886202,
+            "stoi": 0.9540793
+          },
+          "phase-173": {
+            "level_db": -0.03086191,
+            "out_of_range": 0,
+            "si_sdr": 19.29952886,
+            "si_sdr_p10": 16.12978407,
+            "snr": 19.34655977,
+            "stoi": 0.95362545
+          }
+        }
+      },
+      "17.5": {
+        "count": 204,
+        "scores": {
+          "complex-173": {
+            "level_db": -0.00107137,
+            "out_of_range": 0,
+            "si_sdr": 20.42378144,
+            "si_sdr_p10": 16.86902007,
+            "snr": 20.44610039,
+            "stoi": 0.9655905
+          },
+          "input": {
+            "level_db": 0.10959242,
+            "out_of_range": 0,
+            "si_sdr": 15.97543849,
+            "si_sdr_p10": 15.20400727,
+            "snr": 15.97445997,
+            "stoi": 0.9573554
+          },
+          "magnitude-173": {
+            "level_db": -0.01421464,
+            "out_of_range": 0,
+            "si_sdr": 20.81160375,
+            "si_sdr_p10": 18.0494135,
+            "snr": 20.83647196,
+            "stoi": 0.96580262
+          },
+          "phase-173": {
+            "level_db": -0.00838887,
+            "out_of_range": 0,
+            "si_sdr": 20.97432258,
+            "si_sdr_p10": 18.63227958,
+            "snr": 20.99901689,
+            "stoi": 0.96532578
+          }
+        }
+      },
+      "2.5": {
+        "count": 207,
+        "scores": {
+          "complex-173": {
+            "level_db": -0.10948239,
+            "out_of_range": 0,
+            "si_sdr": 13.77516381,
+            "si_sdr_p10": 8.62034197,
+            "snr": 13.955695,
+            "stoi": 0.89644505
+          },
+          "input": {
+            "level_db": 2.57135848,
+            "out_of_range": 0,
+            "si_sdr": 0.9548093,
+            "si_sdr_p10": 0.1855401,
+            "snr": 0.95660628,
+            "stoi": 0.86826035
+          },
+          "magnitude-173": {
+            "level_db": -0.17059667,
+            "out_of_range": 0,
+            "si_sdr": 14.1189087,
+            "si_sdr_p10": 9.01891638,
+            "snr": 14.30253589,
+            "stoi": 0.89564171
+          },
+          "phase-173": {
+            "level_db": -0.15609322,
+            "out_of_range": 0,
+            "si_sdr": 14.46596752,
+            "si_sdr_p10": 9.09538775,
+            "snr": 14.64702986,
+            "stoi": 0.89564388
+          }
+        }
+      },
+      "7.5": {
+        "count": 206,
+        "scores": {
+          "complex-173": {
+            "level_db": -0.03279097,
+            "out_of_range": 0,
+            "si_sdr": 16.64616179,
+            "si_sdr_p10": 13.25653836,
+            "snr": 16.72510516,
+            "stoi": 0.93782386
+          },
+          "input": {
+            "level_db": 0.97173861,
+            "out_of_range": 0,
+            "si_sdr": 6.03050425,
+            "si_sdr_p10": 5.17402653,
+            "snr": 6.03200473,
+            "stoi": 0.91886217
+          },
+          "magnitude-173": {
+            "level_db": -0.05665187,
+            "out_of_range": 0,
+            "si_sdr": 16.88408293,
+            "si_sdr_p10": 13.07008392,
+            "snr": 16.96538887,
+            "stoi": 0.93796314
+          },
+          "phase-173": {
+            "level_db": -0.05205624,
+            "out_of_range": 0,
+            "si_sdr": 17.32713188,
+            "si_sdr_p10": 13.61920378,
+            "snr": 17.40514748,
+            "stoi": 0.93595665
+          }
+        }
+      }
+    },
+    "speaker": {
+      "p232": {
+        "count": 393,
+        "scores": {
+          "complex-173": {
+            "level_db": -0.07924397,
+            "out_of_range": 0,
+            "si_sdr": 18.2131711,
+            "si_sdr_p10": 11.34797212,
+            "snr": 18.29692596,
+            "stoi": 0.94123319
+          },
+          "input": {
+            "level_db": 1.00369967,
+            "out_of_range": 0,
+            "si_sdr": 8.45122763,
+            "si_sdr_p10": 0.79238155,
+            "snr": 8.45260648,
+            "stoi": 0.92695863
+          },
+          "magnitude-173": {
+            "level_db": -0.10896832,
+            "out_of_range": 0,
+            "si_sdr": 18.3648039,
+            "si_sdr_p10": 11.66396656,
+            "snr": 18.44864957,
+            "stoi": 0.94130299
+          },
+          "phase-173": {
+            "level_db": -0.09501593,
+            "out_of_range": 0,
+            "si_sdr": 18.69657081,
+            "si_sdr_p10": 12.40127567,
+            "snr": 18.77954864,
+            "stoi": 0.94066906
+          }
+        }
+      },
+      "p257": {
+        "count": 431,
+        "scores": {
+          "complex-173": {
+            "level_db": -0.00742396,
+            "out_of_range": 0,
+            "si_sdr": 16.69773328,
+            "si_sdr_p10": 12.25824519,
+            "snr": 16.77902168,
+            "stoi": 0.93550542
+          },
+          "input": {
+            "level_db": 0.99956502,
+            "out_of_range": 0,
+            "si_sdr": 8.43985879,
+            "si_sdr_p10": 0.97191859,
+            "snr": 8.43961869,
+            "stoi": 0.91568728
+          },
+          "magnitude-173": {
+            "level_db": -0.03432233,
+            "out_of_range": 0,
+            "si_sdr": 17.14885643,
+            "si_sdr_p10": 12.83616438,
+            "snr": 17.2340149,
+            "stoi": 0.93550886
+          },
+          "phase-173": {
+            "level_db": -0.03200317,
+            "out_of_range": 0,
+            "si_sdr": 17.37785707,
+            "si_sdr_p10": 13.256961,
+            "snr": 17.46071987,
+            "stoi": 0.93468524
+          }
+        }
+      }
+    }
+  },
+  "means": {
+    "clean-complex-173": {
+      "level_db": 0.00229838,
+      "out_of_range": 0,
+      "si_sdr": 43.58537135,
+      "si_sdr_p10": 37.92127292,
+      "snr": 43.53040331,
+      "stoi": 0.99903202
+    },
+    "clean-complex-419": {
+      "level_db": 0.00170929,
+      "out_of_range": 0,
+      "si_sdr": 44.1817771,
+      "si_sdr_p10": 38.15746103,
+      "snr": 44.13242599,
+      "stoi": 0.99860932
+    },
+    "clean-complex-853": {
+      "level_db": -0.00348895,
+      "out_of_range": 0,
+      "si_sdr": 42.54938388,
+      "si_sdr_p10": 37.34451024,
+      "snr": 42.50526124,
+      "stoi": 0.99891365
+    },
+    "clean-magnitude-173": {
+      "level_db": -0.00077835,
+      "out_of_range": 0,
+      "si_sdr": 42.53272843,
+      "si_sdr_p10": 36.63339795,
+      "snr": 42.49716754,
+      "stoi": 0.99904829
+    },
+    "clean-magnitude-419": {
+      "level_db": -4.257e-05,
+      "out_of_range": 0,
+      "si_sdr": 44.27151788,
+      "si_sdr_p10": 38.08439042,
+      "snr": 44.22914751,
+      "stoi": 0.99889741
+    },
+    "clean-magnitude-853": {
+      "level_db": 0.00251324,
+      "out_of_range": 0,
+      "si_sdr": 44.24396736,
+      "si_sdr_p10": 38.40055818,
+      "snr": 44.18500537,
+      "stoi": 0.99909179
+    },
+    "clean-phase-173": {
+      "level_db": -0.0005006,
+      "out_of_range": 0,
+      "si_sdr": 42.4946913,
+      "si_sdr_p10": 37.18774305,
+      "snr": 42.46817776,
+      "stoi": 0.99908111
+    },
+    "clean-phase-419": {
+      "level_db": -0.00035156,
+      "out_of_range": 0,
+      "si_sdr": 42.69210641,
+      "si_sdr_p10": 36.75571916,
+      "snr": 42.66052745,
+      "stoi": 0.99892236
+    },
+    "clean-phase-853": {
+      "level_db": -0.00021722,
+      "out_of_range": 0,
+      "si_sdr": 42.27135637,
+      "si_sdr_p10": 36.27908222,
+      "snr": 42.23515935,
+      "stoi": 0.99892614
+    },
+    "complex-173": {
+      "level_db": -0.04167792,
+      "out_of_range": 0,
+      "si_sdr": 17.42050884,
+      "si_sdr_p10": 11.85840519,
+      "snr": 17.5029736,
+      "stoi": 0.93823723
+    },
+    "complex-419": {
+      "level_db": -0.04586156,
+      "out_of_range": 0,
+      "si_sdr": 17.4493597,
+      "si_sdr_p10": 12.07341159,
+      "snr": 17.53236715,
+      "stoi": 0.93885308
+    },
+    "complex-853": {
+      "level_db": -0.05085318,
+      "out_of_range": 0,
+      "si_sdr": 17.45873278,
+      "si_sdr_p10": 12.4329972,
+      "snr": 17.54134003,
+      "stoi": 0.9378125
+    },
+    "input": {
+      "level_db": 1.00153701,
+      "out_of_range": 0,
+      "si_sdr": 8.44528106,
+      "si_sdr_p10": 0.86924824,
+      "snr": 8.44581311,
+      "stoi": 0.92106306
+    },
+    "magnitude-173": {
+      "level_db": -0.06992412,
+      "out_of_range": 0,
+      "si_sdr": 17.72879254,
+      "si_sdr_p10": 12.19227117,
+      "snr": 17.81332488,
+      "stoi": 0.93827232
+    },
+    "magnitude-419": {
+      "level_db": -0.05999268,
+      "out_of_range": 0,
+      "si_sdr": 17.51625493,
+      "si_sdr_p10": 12.03618928,
+      "snr": 17.60290287,
+      "stoi": 0.93816592
+    },
+    "magnitude-853": {
+      "level_db": -0.07162263,
+      "out_of_range": 0,
+      "si_sdr": 17.85503422,
+      "si_sdr_p10": 12.88915785,
+      "snr": 17.93948273,
+      "stoi": 0.9381207
+    },
+    "phase-173": {
+      "level_db": -0.06205659,
+      "out_of_range": 0,
+      "si_sdr": 18.0068067,
+      "si_sdr_p10": 12.87639526,
+      "snr": 18.08972437,
+      "stoi": 0.93753917
+    },
+    "phase-419": {
+      "level_db": -0.06395161,
+      "out_of_range": 0,
+      "si_sdr": 18.01468366,
+      "si_sdr_p10": 12.61341467,
+      "snr": 18.09662582,
+      "stoi": 0.93857341
+    },
+    "phase-853": {
+      "level_db": -0.0715813,
+      "out_of_range": 0,
+      "si_sdr": 18.12406653,
+      "si_sdr_p10": 13.06563322,
+      "snr": 18.20673163,
+      "stoi": 0.93869258
+    },
+    "taps-0": {
+      "level_db": -0.0631713,
+      "out_of_range": 0,
+      "si_sdr": 16.81887504,
+      "si_sdr_p10": 11.50105764,
+      "snr": 16.84664334,
+      "stoi": 0.93724521
+    },
+    "taps-1": {
+      "level_db": -0.30336113,
+      "out_of_range": 0,
+      "si_sdr": 15.86454391,
+      "si_sdr_p10": 10.62717991,
+      "snr": 15.86684542,
+      "stoi": 0.93584344
+    },
+    "taps-2": {
+      "level_db": -0.16837981,
+      "out_of_range": 0,
+      "si_sdr": 16.80749819,
+      "si_sdr_p10": 11.53678896,
+      "snr": 16.86515402,
+      "stoi": 0.93755422
+    }
+  },
+  "n": 824,
+  "paired": {
+    "complex-173_minus_input": {
+      "si_sdr": {
+        "high": 9.25821716,
+        "losses": 3,
+        "low": 8.67810976,
+        "mean": 8.97522778,
+        "median": 8.69448843,
+        "wins": 821
+      },
+      "snr": {
+        "high": 9.33975164,
+        "losses": 3,
+        "low": 8.75863352,
+        "mean": 9.05716049,
+        "median": 8.81469805,
+        "wins": 821
+      },
+      "stoi": {
+        "high": 0.01873336,
+        "losses": 104,
+        "low": 0.01557489,
+        "mean": 0.01717417,
+        "median": 0.01075839,
+        "wins": 720
+      }
+    },
+    "complex-173_minus_magnitude-173": {
+      "si_sdr": {
+        "high": -0.20353303,
+        "losses": 380,
+        "low": -0.41943719,
+        "mean": -0.3082837,
+        "median": 0.03088254,
+        "wins": 444
+      },
+      "snr": {
+        "high": -0.20589139,
+        "losses": 380,
+        "low": -0.42117558,
+        "mean": -0.31035128,
+        "median": 0.02700356,
+        "wins": 444
+      },
+      "stoi": {
+        "high": 0.00068209,
+        "losses": 439,
+        "low": -0.00074951,
+        "mean": -3.509e-05,
+        "median": -0.00011593,
+        "wins": 385
+      }
+    },
+    "complex-173_minus_phase-173": {
+      "si_sdr": {
+        "high": -0.46661013,
+        "losses": 471,
+        "low": -0.7107141,
+        "mean": -0.58629786,
+        "median": -0.07120022,
+        "wins": 353
+      },
+      "snr": {
+        "high": -0.46779421,
+        "losses": 472,
+        "low": -0.71051731,
+        "mean": -0.58675077,
+        "median": -0.07307393,
+        "wins": 352
+      },
+      "stoi": {
+        "high": 0.00143832,
+        "losses": 399,
+        "low": -4.862e-05,
+        "mean": 0.00069806,
+        "median": 6.7e-05,
+        "wins": 425
+      }
+    },
+    "complex-173_minus_taps-0": {
+      "si_sdr": {
+        "high": 0.63761899,
+        "losses": 136,
+        "low": 0.56610879,
+        "mean": 0.6016338,
+        "median": 0.48980415,
+        "wins": 688
+      },
+      "snr": {
+        "high": 0.6939842,
+        "losses": 98,
+        "low": 0.61915176,
+        "mean": 0.65633026,
+        "median": 0.51896486,
+        "wins": 726
+      },
+      "stoi": {
+        "high": 0.0011217,
+        "losses": 173,
+        "low": 0.00086467,
+        "mean": 0.00099202,
+        "median": 0.00069515,
+        "wins": 651
+      }
+    },
+    "complex-173_minus_taps-1": {
+      "si_sdr": {
+        "high": 1.61440409,
+        "losses": 34,
+        "low": 1.49672255,
+        "mean": 1.55596493,
+        "median": 1.43785682,
+        "wins": 790
+      },
+      "snr": {
+        "high": 1.70061878,
+        "losses": 27,
+        "low": 1.57225999,
+        "mean": 1.63612818,
+        "median": 1.46650449,
+        "wins": 797
+      },
+      "stoi": {
+        "high": 0.00259989,
+        "losses": 100,
+        "low": 0.00219272,
+        "mean": 0.00239379,
+        "median": 0.00151842,
+        "wins": 724
+      }
+    },
+    "complex-173_minus_taps-2": {
+      "si_sdr": {
+        "high": 0.64232176,
+        "losses": 32,
+        "low": 0.58396526,
+        "mean": 0.61301065,
+        "median": 0.54426094,
+        "wins": 792
+      },
+      "snr": {
+        "high": 0.6702305,
+        "losses": 37,
+        "low": 0.60552798,
+        "mean": 0.63781958,
+        "median": 0.55117974,
+        "wins": 787
+      },
+      "stoi": {
+        "high": 0.00076901,
+        "losses": 167,
+        "low": 0.0005997,
+        "mean": 0.00068301,
+        "median": 0.00040088,
+        "wins": 657
+      }
+    },
+    "complex-419_minus_input": {
+      "si_sdr": {
+        "high": 9.29516484,
+        "losses": 2,
+        "low": 8.70857862,
+        "mean": 9.00407863,
+        "median": 8.68820811,
+        "wins": 822
+      },
+      "snr": {
+        "high": 9.37891344,
+        "losses": 2,
+        "low": 8.79234182,
+        "mean": 9.08655404,
+        "median": 8.77925669,
+        "wins": 822
+      },
+      "stoi": {
+        "high": 0.01935713,
+        "losses": 111,
+        "low": 0.01622693,
+        "mean": 0.01779002,
+        "median": 0.01063105,
+        "wins": 713
+      }
+    },
+    "complex-419_minus_magnitude-419": {
+      "si_sdr": {
+        "high": 0.03348804,
+        "losses": 322,
+        "low": -0.16940987,
+        "mean": -0.06689524,
+        "median": 0.14013806,
+        "wins": 502
+      },
+      "snr": {
+        "high": 0.02932957,
+        "losses": 322,
+        "low": -0.17266261,
+        "mean": -0.07053572,
+        "median": 0.13812832,
+        "wins": 502
+      },
+      "stoi": {
+        "high": 0.00148624,
+        "losses": 405,
+        "low": -7.28e-05,
+        "mean": 0.00068716,
+        "median": 4.252e-05,
+        "wins": 419
+      }
+    },
+    "complex-419_minus_phase-419": {
+      "si_sdr": {
+        "high": -0.45044589,
+        "losses": 464,
+        "low": -0.68580795,
+        "mean": -0.56532397,
+        "median": -0.06317125,
+        "wins": 360
+      },
+      "snr": {
+        "high": -0.44972823,
+        "losses": 461,
+        "low": -0.68432478,
+        "mean": -0.56425868,
+        "median": -0.05945431,
+        "wins": 363
+      },
+      "stoi": {
+        "high": 0.00106768,
+        "losses": 419,
+        "low": -0.00050484,
+        "mean": 0.00027967,
+        "median": -3.417e-05,
+        "wins": 405
+      }
+    },
+    "complex-853_minus_input": {
+      "si_sdr": {
+        "high": 9.29690822,
+        "losses": 3,
+        "low": 8.73033174,
+        "mean": 9.01345172,
+        "median": 8.73571304,
+        "wins": 821
+      },
+      "snr": {
+        "high": 9.37953844,
+        "losses": 3,
+        "low": 8.81254247,
+        "mean": 9.09552692,
+        "median": 8.79565646,
+        "wins": 821
+      },
+      "stoi": {
+        "high": 0.01831208,
+        "losses": 115,
+        "low": 0.01518703,
+        "mean": 0.01674944,
+        "median": 0.01051616,
+        "wins": 709
+      }
+    },
+    "complex-853_minus_magnitude-853": {
+      "si_sdr": {
+        "high": -0.29875866,
+        "losses": 400,
+        "low": -0.49547279,
+        "mean": -0.39630145,
+        "median": 0.02805966,
+        "wins": 424
+      },
+      "snr": {
+        "high": -0.30125059,
+        "losses": 397,
+        "low": -0.49653744,
+        "mean": -0.39814271,
+        "median": 0.02875228,
+        "wins": 427
+      },
+      "stoi": {
+        "high": 0.00051382,
+        "losses": 446,
+        "low": -0.00113784,
+        "mean": -0.0003082,
+        "median": -0.00016879,
+        "wins": 378
+      }
+    },
+    "complex-853_minus_phase-853": {
+      "si_sdr": {
+        "high": -0.55227034,
+        "losses": 499,
+        "low": -0.78437017,
+        "mean": -0.66533375,
+        "median": -0.11687802,
+        "wins": 325
+      },
+      "snr": {
+        "high": -0.55307809,
+        "losses": 497,
+        "low": -0.78406387,
+        "mean": -0.6653916,
+        "median": -0.11719338,
+        "wins": 327
+      },
+      "stoi": {
+        "high": -6.814e-05,
+        "losses": 456,
+        "low": -0.00170542,
+        "mean": -0.00088008,
+        "median": -0.0002051,
+        "wins": 368
+      }
+    }
+  },
+  "primary": "complex-173",
+  "regressions": {
+    "both_improved": 720,
+    "si_sdr_loss_gt_1db": 0,
+    "stoi_loss_gt_0.01": 23
+  },
+  "samples": 33152737,
+  "worst_si_sdr_changes": [
+    {
+      "change": -0.11604381,
+      "enhanced": 16.61157089,
+      "id": "p257_376",
+      "length": "36320",
+      "noise": "office",
+      "noisy": 16.72761471,
+      "snr_db": "17.5",
+      "speaker": "p257"
+    },
+    {
+      "change": -0.08419445,
+      "enhanced": 15.28382371,
+      "id": "p232_350",
+      "length": "44320",
+      "noise": "office",
+      "noisy": 15.36801816,
+      "snr_db": "17.5",
+      "speaker": "p232"
+    },
+    {
+      "change": -0.07203457,
+      "enhanced": 5.80748143,
+      "id": "p232_331",
+      "length": "36650",
+      "noise": "office",
+      "noisy": 5.879516,
+      "snr_db": "7.5",
+      "speaker": "p232"
+    },
+    {
+      "change": 0.03126102,
+      "enhanced": 15.88912662,
+      "id": "p257_304",
+      "length": "27882",
+      "noise": "bus",
+      "noisy": 15.85786559,
+      "snr_db": "17.5",
+      "speaker": "p257"
+    },
+    {
+      "change": 0.06284783,
+      "enhanced": 16.57553546,
+      "id": "p257_196",
+      "length": "50082",
+      "noise": "office",
+      "noisy": 16.51268763,
+      "snr_db": "17.5",
+      "speaker": "p257"
+    },
+    {
+      "change": 0.06637269,
+      "enhanced": 15.2868507,
+      "id": "p257_404",
+      "length": "38560",
+      "noise": "bus",
+      "noisy": 15.22047802,
+      "snr_db": "17.5",
+      "speaker": "p257"
+    },
+    {
+      "change": 0.08828894,
+      "enhanced": 17.16093884,
+      "id": "p257_144",
+      "length": "44790",
+      "noise": "bus",
+      "noisy": 17.0726499,
+      "snr_db": "17.5",
+      "speaker": "p257"
+    },
+    {
+      "change": 0.11143305,
+      "enhanced": 16.74121991,
+      "id": "p257_324",
+      "length": "56329",
+      "noise": "bus",
+      "noisy": 16.62978687,
+      "snr_db": "17.5",
+      "speaker": "p257"
+    },
+    {
+      "change": 0.13036112,
+      "enhanced": 6.79483458,
+      "id": "p257_306",
+      "length": "26660",
+      "noise": "bus",
+      "noisy": 6.66447346,
+      "snr_db": "7.5",
+      "speaker": "p257"
+    },
+    {
+      "change": 0.17962028,
+      "enhanced": 15.88410135,
+      "id": "p257_123",
+      "length": "35465",
+      "noise": "bus",
+      "noisy": 15.70448107,
+      "snr_db": "17.5",
+      "speaker": "p257"
+    }
+  ]
+}

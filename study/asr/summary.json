@@ -1,0 +1,815 @@
+{
+  "bootstrap": {
+    "clusters": 20,
+    "confidence": 0.95,
+    "draws": 10000,
+    "seed": 6186,
+    "unit": "reader_pair"
+  },
+  "groups": {
+    "bursts-0": {
+      "chars": 31421,
+      "contrasts": {
+        "hopmask_minus_input": {
+          "cer_pp": {
+            "high": 3.22959281,
+            "low": 0.80155438,
+            "mean": 2.00363689
+          },
+          "fewer_errors": 10,
+          "more_errors": 28,
+          "si_sdri_db": {
+            "high": 5.5009949,
+            "low": 5.00337408,
+            "mean": 5.24919526
+          },
+          "tied": 2,
+          "wer_pp": {
+            "high": 4.83513913,
+            "low": 1.15485916,
+            "mean": 2.97080186
+          }
+        },
+        "hopmask_minus_rnnoise": {
+          "cer_pp": {
+            "high": 3.41738883,
+            "low": 1.68358638,
+            "mean": 2.52468593
+          },
+          "fewer_errors": 8,
+          "more_errors": 29,
+          "si_sdri_db": {
+            "high": -1.15744276,
+            "low": -1.63478231,
+            "mean": -1.39498902
+          },
+          "tied": 3,
+          "wer_pp": {
+            "high": 5.69324074,
+            "low": 2.98893888,
+            "mean": 4.28673392
+          }
+        },
+        "rnnoise_minus_input": {
+          "cer_pp": {
+            "high": 0.60667691,
+            "low": -1.56919396,
+            "mean": -0.52104903
+          },
+          "fewer_errors": 24,
+          "more_errors": 13,
+          "si_sdri_db": {
+            "high": 6.94719214,
+            "low": 6.31480856,
+            "mean": 6.64418428
+          },
+          "tied": 3,
+          "wer_pp": {
+            "high": 0.47596631,
+            "low": -2.83700544,
+            "mean": -1.31593206
+          }
+        }
+      },
+      "n": 400,
+      "systems": {
+        "hopmask": {
+          "cer": 20.68157441,
+          "micro_wer": 35.99889319,
+          "si_sdri": 5.24919526,
+          "unknown": 0,
+          "wer": 36.50869263,
+          "word_del": 432,
+          "word_errors": 2602,
+          "word_ins": 152,
+          "word_sub": 2018
+        },
+        "input": {
+          "cer": 18.67793752,
+          "micro_wer": 33.60542335,
+          "si_sdri": 0.0,
+          "unknown": 0,
+          "wer": 33.53789077,
+          "word_del": 738,
+          "word_errors": 2429,
+          "word_ins": 46,
+          "word_sub": 1645
+        },
+        "rnnoise": {
+          "cer": 18.15688849,
+          "micro_wer": 31.86220255,
+          "si_sdri": 6.64418428,
+          "unknown": 0,
+          "wer": 32.22195871,
+          "word_del": 616,
+          "word_errors": 2303,
+          "word_ins": 69,
+          "word_sub": 1618
+        }
+      },
+      "words": 7228
+    },
+    "bursts-10": {
+      "chars": 31421,
+      "contrasts": {
+        "hopmask_minus_input": {
+          "cer_pp": {
+            "high": 1.25316362,
+            "low": 0.30005141,
+            "mean": 0.7655477
+          },
+          "fewer_errors": 10,
+          "more_errors": 25,
+          "si_sdri_db": {
+            "high": 3.95519227,
+            "low": 3.10225553,
+            "mean": 3.53456667
+          },
+          "tied": 5,
+          "wer_pp": {
+            "high": 3.06099933,
+            "low": 1.18258257,
+            "mean": 2.09384735
+          }
+        },
+        "hopmask_minus_rnnoise": {
+          "cer_pp": {
+            "high": 1.85783239,
+            "low": 0.7570167,
+            "mean": 1.28762974
+          },
+          "fewer_errors": 7,
+          "more_errors": 33,
+          "si_sdri_db": {
+            "high": 1.67977951,
+            "low": 1.12135711,
+            "mean": 1.41127939
+          },
+          "tied": 0,
+          "wer_pp": {
+            "high": 3.4801025,
+            "low": 1.67969712,
+            "mean": 2.59151306
+          }
+        },
+        "rnnoise_minus_input": {
+          "cer_pp": {
+            "high": -0.00230575,
+            "low": -1.01695259,
+            "mean": -0.52208204
+          },
+          "fewer_errors": 21,
+          "more_errors": 15,
+          "si_sdri_db": {
+            "high": 2.53088484,
+            "low": 1.67522028,
+            "mean": 2.12328728
+          },
+          "tied": 4,
+          "wer_pp": {
+            "high": 0.46698921,
+            "low": -1.419033,
+            "mean": -0.49766571
+          }
+        }
+      },
+      "n": 400,
+      "systems": {
+        "hopmask": {
+          "cer": 6.34410572,
+          "micro_wer": 13.64139458,
+          "si_sdri": 3.53456667,
+          "unknown": 0,
+          "wer": 13.7792072,
+          "word_del": 146,
+          "word_errors": 986,
+          "word_ins": 42,
+          "word_sub": 798
+        },
+        "input": {
+          "cer": 5.57855802,
+          "micro_wer": 11.75982291,
+          "si_sdri": 0.0,
+          "unknown": 0,
+          "wer": 11.68535985,
+          "word_del": 168,
+          "word_errors": 850,
+          "word_ins": 27,
+          "word_sub": 655
+        },
+        "rnnoise": {
+          "cer": 5.05647598,
+          "micro_wer": 10.99889319,
+          "si_sdri": 2.12328728,
+          "unknown": 0,
+          "wer": 11.18769415,
+          "word_del": 118,
+          "word_errors": 795,
+          "word_ins": 32,
+          "word_sub": 645
+        }
+      },
+      "words": 7228
+    },
+    "clean": {
+      "chars": 31421,
+      "contrasts": {
+        "hopmask_minus_input": {
+          "cer_pp": {
+            "high": 0.17216425,
+            "low": -0.05056181,
+            "mean": 0.07131409
+          },
+          "fewer_errors": 11,
+          "more_errors": 14,
+          "si_sdri_db": null,
+          "tied": 15,
+          "wer_pp": {
+            "high": 0.52158783,
+            "low": -0.14822505,
+            "mean": 0.19696932
+          }
+        },
+        "hopmask_minus_rnnoise": {
+          "cer_pp": {
+            "high": 0.15098786,
+            "low": -0.06250046,
+            "mean": 0.04537591
+          },
+          "fewer_errors": 13,
+          "more_errors": 16,
+          "si_sdri_db": null,
+          "tied": 11,
+          "wer_pp": {
+            "high": 0.5738564,
+            "low": -0.26072017,
+            "mean": 0.16146368
+          }
+        },
+        "rnnoise_minus_input": {
+          "cer_pp": {
+            "high": 0.1252534,
+            "low": -0.07511861,
+            "mean": 0.02593818
+          },
+          "fewer_errors": 12,
+          "more_errors": 11,
+          "si_sdri_db": null,
+          "tied": 17,
+          "wer_pp": {
+            "high": 0.32022623,
+            "low": -0.23481564,
+            "mean": 0.03550563
+          }
+        }
+      },
+      "n": 400,
+      "systems": {
+        "hopmask": {
+          "cer": 1.20959231,
+          "micro_wer": 3.70780299,
+          "si_sdri": null,
+          "unknown": 0,
+          "wer": 3.73359326,
+          "word_del": 22,
+          "word_errors": 268,
+          "word_ins": 22,
+          "word_sub": 224
+        },
+        "input": {
+          "cer": 1.13827822,
+          "micro_wer": 3.56945213,
+          "si_sdri": null,
+          "unknown": 0,
+          "wer": 3.53662394,
+          "word_del": 22,
+          "word_errors": 258,
+          "word_ins": 20,
+          "word_sub": 216
+        },
+        "rnnoise": {
+          "cer": 1.1642164,
+          "micro_wer": 3.5971223,
+          "si_sdri": null,
+          "unknown": 0,
+          "wer": 3.57212957,
+          "word_del": 21,
+          "word_errors": 260,
+          "word_ins": 20,
+          "word_sub": 219
+        }
+      },
+      "words": 7228
+    },
+    "nonspeech": {
+      "chars": 125684,
+      "contrasts": {
+        "hopmask_minus_input": {
+          "cer_pp": {
+            "high": -10.71312526,
+            "low": -12.72452103,
+            "mean": -11.67787577
+          },
+          "fewer_errors": 38,
+          "more_errors": 2,
+          "si_sdri_db": {
+            "high": 5.38716804,
+            "low": 4.70657533,
+            "mean": 5.04925187
+          },
+          "tied": 0,
+          "wer_pp": {
+            "high": -6.71270379,
+            "low": -8.96348339,
+            "mean": -7.82104691
+          }
+        },
+        "hopmask_minus_rnnoise": {
+          "cer_pp": {
+            "high": 4.75471214,
+            "low": 3.61433353,
+            "mean": 4.19213658
+          },
+          "fewer_errors": 0,
+          "more_errors": 40,
+          "si_sdri_db": {
+            "high": 0.875388,
+            "low": 0.43390831,
+            "mean": 0.66267954
+          },
+          "tied": 0,
+          "wer_pp": {
+            "high": 6.8656638,
+            "low": 5.34630432,
+            "mean": 6.1081285
+          }
+        },
+        "rnnoise_minus_input": {
+          "cer_pp": {
+            "high": -14.99672792,
+            "low": -16.77253796,
+            "mean": -15.87001235
+          },
+          "fewer_errors": 39,
+          "more_errors": 0,
+          "si_sdri_db": {
+            "high": 4.71722524,
+            "low": 4.02760353,
+            "mean": 4.38657233
+          },
+          "tied": 1,
+          "wer_pp": {
+            "high": -12.72459219,
+            "low": -15.06914178,
+            "mean": -13.92917541
+          }
+        }
+      },
+      "n": 1600,
+      "systems": {
+        "hopmask": {
+          "cer": 18.41972212,
+          "micro_wer": 31.13240177,
+          "si_sdri": 5.04925187,
+          "unknown": 0,
+          "wer": 31.4490165,
+          "word_del": 1603,
+          "word_errors": 9001,
+          "word_ins": 394,
+          "word_sub": 7004
+        },
+        "input": {
+          "cer": 30.09759789,
+          "micro_wer": 39.36773658,
+          "si_sdri": 0.0,
+          "unknown": 0,
+          "wer": 39.27006341,
+          "word_del": 6708,
+          "word_errors": 11382,
+          "word_ins": 157,
+          "word_sub": 4517
+        },
+        "rnnoise": {
+          "cer": 14.22758554,
+          "micro_wer": 25.0726342,
+          "si_sdri": 4.38657233,
+          "unknown": 0,
+          "wer": 25.340888,
+          "word_del": 1182,
+          "word_errors": 7249,
+          "word_ins": 356,
+          "word_sub": 5711
+        }
+      },
+      "words": 28912
+    },
+    "pink-0": {
+      "chars": 31421,
+      "contrasts": {
+        "hopmask_minus_input": {
+          "cer_pp": {
+            "high": -44.3073367,
+            "low": -50.46191451,
+            "mean": -47.37815735
+          },
+          "fewer_errors": 40,
+          "more_errors": 0,
+          "si_sdri_db": {
+            "high": 7.20087077,
+            "low": 6.52422111,
+            "mean": 6.86208793
+          },
+          "tied": 0,
+          "wer_pp": {
+            "high": -28.88390711,
+            "low": -35.03928993,
+            "mean": -32.03702325
+          }
+        },
+        "hopmask_minus_rnnoise": {
+          "cer_pp": {
+            "high": 12.44461557,
+            "low": 9.22835551,
+            "mean": 10.81511432
+          },
+          "fewer_errors": 0,
+          "more_errors": 39,
+          "si_sdri_db": {
+            "high": 0.58521013,
+            "low": 0.07393788,
+            "mean": 0.32866845
+          },
+          "tied": 1,
+          "wer_pp": {
+            "high": 15.95805167,
+            "low": 11.31857988,
+            "mean": 13.6493455
+          }
+        },
+        "rnnoise_minus_input": {
+          "cer_pp": {
+            "high": -55.75369009,
+            "low": -60.81857354,
+            "mean": -58.19327167
+          },
+          "fewer_errors": 40,
+          "more_errors": 0,
+          "si_sdri_db": {
+            "high": 6.78667858,
+            "low": 6.25988016,
+            "mean": 6.53341948
+          },
+          "tied": 0,
+          "wer_pp": {
+            "high": -42.00706718,
+            "low": -49.02286397,
+            "mean": -45.68636875
+          }
+        }
+      },
+      "n": 400,
+      "systems": {
+        "hopmask": {
+          "cer": 40.54056078,
+          "micro_wer": 62.07802988,
+          "si_sdri": 6.86208793,
+          "unknown": 0,
+          "wer": 62.51097738,
+          "word_del": 930,
+          "word_errors": 4487,
+          "word_ins": 152,
+          "word_sub": 3405
+        },
+        "input": {
+          "cer": 87.91871813,
+          "micro_wer": 94.6458218,
+          "si_sdri": 0.0,
+          "unknown": 0,
+          "wer": 94.54800062,
+          "word_del": 5634,
+          "word_errors": 6841,
+          "word_ins": 4,
+          "word_sub": 1203
+        },
+        "rnnoise": {
+          "cer": 29.72544646,
+          "micro_wer": 48.47814056,
+          "si_sdri": 6.53341948,
+          "unknown": 0,
+          "wer": 48.86163187,
+          "word_del": 389,
+          "word_errors": 3504,
+          "word_ins": 211,
+          "word_sub": 2904
+        }
+      },
+      "words": 7228
+    },
+    "pink-10": {
+      "chars": 31421,
+      "contrasts": {
+        "hopmask_minus_input": {
+          "cer_pp": {
+            "high": -0.95227999,
+            "low": -3.45612668,
+            "mean": -2.1025303
+          },
+          "fewer_errors": 28,
+          "more_errors": 9,
+          "si_sdri_db": {
+            "high": 4.98257757,
+            "low": 4.09884999,
+            "mean": 4.55115761
+          },
+          "tied": 3,
+          "wer_pp": {
+            "high": -1.95111319,
+            "low": -7.03488457,
+            "mean": -4.31181359
+          }
+        },
+        "hopmask_minus_rnnoise": {
+          "cer_pp": {
+            "high": 2.73691698,
+            "low": 1.56084352,
+            "mean": 2.14111634
+          },
+          "fewer_errors": 3,
+          "more_errors": 35,
+          "si_sdri_db": {
+            "high": 2.52355553,
+            "low": 2.0618426,
+            "mean": 2.30575935
+          },
+          "tied": 2,
+          "wer_pp": {
+            "high": 4.94301244,
+            "low": 2.87161234,
+            "mean": 3.90492154
+          }
+        },
+        "rnnoise_minus_input": {
+          "cer_pp": {
+            "high": -2.90576217,
+            "low": -5.716394,
+            "mean": -4.24364665
+          },
+          "fewer_errors": 36,
+          "more_errors": 3,
+          "si_sdri_db": {
+            "high": 2.63462047,
+            "low": 1.82024224,
+            "mean": 2.24539826
+          },
+          "tied": 1,
+          "wer_pp": {
+            "high": -5.67407443,
+            "low": -11.03279409,
+            "mean": -8.21673513
+          }
+        }
+      },
+      "n": 400,
+      "systems": {
+        "hopmask": {
+          "cer": 6.11264757,
+          "micro_wer": 12.81128943,
+          "si_sdri": 4.55115761,
+          "unknown": 0,
+          "wer": 12.99718881,
+          "word_del": 95,
+          "word_errors": 926,
+          "word_ins": 48,
+          "word_sub": 783
+        },
+        "input": {
+          "cer": 8.21517787,
+          "micro_wer": 17.45987825,
+          "si_sdri": 0.0,
+          "unknown": 0,
+          "wer": 17.30900241,
+          "word_del": 168,
+          "word_errors": 1262,
+          "word_ins": 80,
+          "word_sub": 1014
+        },
+        "rnnoise": {
+          "cer": 3.97153122,
+          "micro_wer": 8.9513005,
+          "si_sdri": 2.24539826,
+          "unknown": 0,
+          "wer": 9.09226727,
+          "word_del": 59,
+          "word_errors": 647,
+          "word_ins": 44,
+          "word_sub": 544
+        }
+      },
+      "words": 7228
+    },
+    "speech-0": {
+      "chars": 31421,
+      "contrasts": {
+        "hopmask_minus_input": {
+          "cer_pp": {
+            "high": 1.94259797,
+            "low": -0.7022277,
+            "mean": 0.60600751
+          },
+          "fewer_errors": 21,
+          "more_errors": 18,
+          "si_sdri_db": {
+            "high": -0.64620631,
+            "low": -1.03603098,
+            "mean": -0.82261821
+          },
+          "tied": 1,
+          "wer_pp": {
+            "high": 1.15141182,
+            "low": -3.11003595,
+            "mean": -1.04432622
+          }
+        },
+        "hopmask_minus_rnnoise": {
+          "cer_pp": {
+            "high": 0.68854595,
+            "low": -1.71015868,
+            "mean": -0.48214133
+          },
+          "fewer_errors": 23,
+          "more_errors": 15,
+          "si_sdri_db": {
+            "high": 0.04772889,
+            "low": -0.25188984,
+            "mean": -0.09644527
+          },
+          "tied": 2,
+          "wer_pp": {
+            "high": 0.16623232,
+            "low": -3.1865152,
+            "mean": -1.56697899
+          }
+        },
+        "rnnoise_minus_input": {
+          "cer_pp": {
+            "high": 1.97292499,
+            "low": 0.19464863,
+            "mean": 1.08814884
+          },
+          "fewer_errors": 17,
+          "more_errors": 21,
+          "si_sdri_db": {
+            "high": -0.59784623,
+            "low": -0.86853164,
+            "mean": -0.72617294
+          },
+          "tied": 2,
+          "wer_pp": {
+            "high": 1.86982762,
+            "low": -0.93371438,
+            "mean": 0.52265277
+          }
+        }
+      },
+      "n": 400,
+      "systems": {
+        "hopmask": {
+          "cer": 67.31895764,
+          "micro_wer": 95.58660764,
+          "si_sdri": -0.82261821,
+          "unknown": 0,
+          "wer": 96.63430731,
+          "word_del": 175,
+          "word_errors": 6909,
+          "word_ins": 1896,
+          "word_sub": 4838
+        },
+        "input": {
+          "cer": 66.71295013,
+          "micro_wer": 96.58273381,
+          "si_sdri": 0.0,
+          "unknown": 0,
+          "wer": 97.67863354,
+          "word_del": 132,
+          "word_errors": 6981,
+          "word_ins": 2093,
+          "word_sub": 4756
+        },
+        "rnnoise": {
+          "cer": 67.80109897,
+          "micro_wer": 97.14997233,
+          "si_sdri": -0.72617294,
+          "unknown": 0,
+          "wer": 98.2012863,
+          "word_del": 146,
+          "word_errors": 7022,
+          "word_ins": 2055,
+          "word_sub": 4821
+        }
+      },
+      "words": 7228
+    },
+    "speech-10": {
+      "chars": 31421,
+      "contrasts": {
+        "hopmask_minus_input": {
+          "cer_pp": {
+            "high": -2.62525619,
+            "low": -5.33822374,
+            "mean": -3.98104138
+          },
+          "fewer_errors": 29,
+          "more_errors": 9,
+          "si_sdri_db": {
+            "high": 0.9007602,
+            "low": 0.36779349,
+            "mean": 0.6403551
+          },
+          "tied": 2,
+          "wer_pp": {
+            "high": -3.40340686,
+            "low": -7.53816986,
+            "mean": -5.4665832
+          }
+        },
+        "hopmask_minus_rnnoise": {
+          "cer_pp": {
+            "high": -1.06929407,
+            "low": -2.98409404,
+            "mean": -2.01359161
+          },
+          "fewer_errors": 29,
+          "more_errors": 11,
+          "si_sdri_db": {
+            "high": 1.48247854,
+            "low": 1.18056884,
+            "mean": 1.3327315
+          },
+          "tied": 0,
+          "wer_pp": {
+            "high": -2.54310212,
+            "low": -5.11341592,
+            "mean": -3.80345985
+          }
+        },
+        "rnnoise_minus_input": {
+          "cer_pp": {
+            "high": -0.98284764,
+            "low": -2.9157308,
+            "mean": -1.96744977
+          },
+          "fewer_errors": 25,
+          "more_errors": 15,
+          "si_sdri_db": {
+            "high": -0.45822691,
+            "low": -0.94595524,
+            "mean": -0.6923764
+          },
+          "tied": 0,
+          "wer_pp": {
+            "high": -0.10241929,
+            "low": -3.2861739,
+            "mean": -1.66312334
+          }
+        }
+      },
+      "n": 400,
+      "systems": {
+        "hopmask": {
+          "cer": 26.7847255,
+          "micro_wer": 41.60210293,
+          "si_sdri": 0.6403551,
+          "unknown": 0,
+          "wer": 42.50110116,
+          "word_del": 89,
+          "word_errors": 3007,
+          "word_ins": 1218,
+          "word_sub": 1700
+        },
+        "input": {
+          "cer": 30.76576688,
+          "micro_wer": 47.34366353,
+          "si_sdri": 0.0,
+          "unknown": 0,
+          "wer": 47.96768436,
+          "word_del": 81,
+          "word_errors": 3422,
+          "word_ins": 1414,
+          "word_sub": 1927
+        },
+        "rnnoise": {
+          "cer": 28.79831711,
+          "micro_wer": 45.21306032,
+          "si_sdri": -0.6923764,
+          "unknown": 0,
+          "wer": 46.30456101,
+          "word_del": 105,
+          "word_errors": 3268,
+          "word_ins": 1322,
+          "word_sub": 1841
+        }
+      },
+      "words": 7228
+    }
+  }
+}

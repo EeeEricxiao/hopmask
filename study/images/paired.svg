@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 458" width="1080" height="458" role="img" aria-labelledby="title desc" font-family="Inter,Segoe UI,Arial,sans-serif">
+<title id="title">Do the extra coefficients help?</title>
+<desc id="desc">Mean paired SI-SDR difference between HopMask and each independently retrained control. Positive values favor HopMask. Each row reports one seed on the same clips.</desc>
+<rect width="100%" height="100%" rx="16" fill="#fafbf8"/>
+<text x="35.0" y="46.0" fill="#161c29" font-size="26" font-weight="700" text-anchor="start">Do the extra coefficients help?</text>
+<text x="35.0" y="78.0" fill="#555e6c" font-size="17" font-weight="400" text-anchor="start">824 recordings across two speakers    /    Positive values favor HopMask</text>
+<text x="35.0" y="120.0" fill="#161c29" font-size="16" font-weight="650" text-anchor="start">Control</text>
+<text x="184.0" y="120.0" fill="#161c29" font-size="16" font-weight="650" text-anchor="start">Seed</text>
+<text x="315.0" y="120.0" fill="#161c29" font-size="16" font-weight="650" text-anchor="start">SI-SDR difference in dB</text>
+<text x="723.0" y="120.0" fill="#161c29" font-size="16" font-weight="650" text-anchor="start">Mean  [95% interval]</text>
+<text x="958.0" y="120.0" fill="#161c29" font-size="16" font-weight="650" text-anchor="start">Wins</text>
+<polyline points="315.00,136.00 315.00,363.00" stroke="#dce0df" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="315.0" y="387.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">-0.8</text>
+<polyline points="385.80,136.00 385.80,363.00" stroke="#dce0df" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="385.8" y="387.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">-0.6</text>
+<polyline points="456.60,136.00 456.60,363.00" stroke="#dce0df" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="456.6" y="387.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">-0.4</text>
+<polyline points="527.40,136.00 527.40,363.00" stroke="#dce0df" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="527.4" y="387.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">-0.2</text>
+<polyline points="598.20,136.00 598.20,363.00" stroke="#555e6c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="598.2" y="387.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">0</text>
+<polyline points="669.00,136.00 669.00,363.00" stroke="#dce0df" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="669.0" y="387.0" fill="#555e6c" font-size="15" font-weight="400" text-anchor="middle">0.2</text>
+<text x="35.0" y="156.0" fill="#ad4918" font-size="17" font-weight="650" text-anchor="start">Gain only</text>
+<text x="184.0" y="156.0" fill="#161c29" font-size="17" font-weight="650" text-anchor="start">173</text>
+<polyline points="449.72,151.00 526.15,151.00" stroke="#ad4918" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="449.72,147.00 449.72,155.00" stroke="#ad4918" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="526.15,147.00 526.15,155.00" stroke="#ad4918" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="489.07" cy="151.00" r="6.5" fill="#ad4918" stroke="#fafbf8" stroke-width="2"/>
+<text x="723.0" y="156.0" fill="#161c29" font-size="17" font-weight="400" text-anchor="start">-0.31  [-0.42, -0.20]</text>
+<text x="958.0" y="156.0" fill="#161c29" font-size="17" font-weight="400" text-anchor="start">53.9%</text>
+<text x="184.0" y="192.0" fill="#161c29" font-size="17" font-weight="400" text-anchor="start">419</text>
+<polyline points="538.23,187.00 610.05,187.00" stroke="#ad4918" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="538.23,183.00 538.23,191.00" stroke="#ad4918" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="610.05,183.00 610.05,191.00" stroke="#ad4918" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="574.52" cy="187.00" r="6.5" fill="#ad4918" stroke="#fafbf8" stroke-width="2"/>
+<text x="723.0" y="192.0" fill="#161c29" font-size="17" font-weight="400" text-anchor="start">-0.07  [-0.17, +0.03]</text>
+<text x="958.0" y="192.0" fill="#161c29" font-size="17" font-weight="400" text-anchor="start">60.9%</text>
+<text x="184.0" y="228.0" fill="#161c29" font-size="17" font-weight="400" text-anchor="start">853</text>
+<polyline points="422.80,223.00 492.44,223.00" stroke="#ad4918" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="422.80,219.00 422.80,227.00" stroke="#ad4918" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="492.44,219.00 492.44,227.00" stroke="#ad4918" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="457.91" cy="223.00" r="6.5" fill="#ad4918" stroke="#fafbf8" stroke-width="2"/>
+<text x="723.0" y="228.0" fill="#161c29" font-size="17" font-weight="400" text-anchor="start">-0.40  [-0.50, -0.30]</text>
+<text x="958.0" y="228.0" fill="#161c29" font-size="17" font-weight="400" text-anchor="start">51.5%</text>
+<text x="35.0" y="279.0" fill="#6451b9" font-size="17" font-weight="650" text-anchor="start">Phase mask</text>
+<text x="184.0" y="279.0" fill="#161c29" font-size="17" font-weight="650" text-anchor="start">173</text>
+<polyline points="346.61,274.00 433.02,274.00" stroke="#6451b9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="346.61,270.00 346.61,278.00" stroke="#6451b9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="433.02,270.00 433.02,278.00" stroke="#6451b9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="390.65" cy="274.00" r="6.5" fill="#6451b9" stroke="#fafbf8" stroke-width="2"/>
+<text x="723.0" y="279.0" fill="#161c29" font-size="17" font-weight="400" text-anchor="start">-0.59  [-0.71, -0.47]</text>
+<text x="958.0" y="279.0" fill="#161c29" font-size="17" font-weight="400" text-anchor="start">42.8%</text>
+<text x="184.0" y="315.0" fill="#161c29" font-size="17" font-weight="400" text-anchor="start">419</text>
+<polyline points="355.42,310.00 438.74,310.00" stroke="#6451b9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="355.42,306.00 355.42,314.00" stroke="#6451b9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="438.74,306.00 438.74,314.00" stroke="#6451b9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="398.08" cy="310.00" r="6.5" fill="#6451b9" stroke="#fafbf8" stroke-width="2"/>
+<text x="723.0" y="315.0" fill="#161c29" font-size="17" font-weight="400" text-anchor="start">-0.57  [-0.69, -0.45]</text>
+<text x="958.0" y="315.0" fill="#161c29" font-size="17" font-weight="400" text-anchor="start">43.7%</text>
+<text x="184.0" y="351.0" fill="#161c29" font-size="17" font-weight="400" text-anchor="start">853</text>
+<polyline points="320.53,346.00 402.70,346.00" stroke="#6451b9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="320.53,342.00 320.53,350.00" stroke="#6451b9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="402.70,342.00 402.70,350.00" stroke="#6451b9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="362.67" cy="346.00" r="6.5" fill="#6451b9" stroke="#fafbf8" stroke-width="2"/>
+<text x="723.0" y="351.0" fill="#161c29" font-size="17" font-weight="400" text-anchor="start">-0.67  [-0.78, -0.55]</text>
+<text x="958.0" y="351.0" fill="#161c29" font-size="17" font-weight="400" text-anchor="start">39.4%</text>
+<polyline points="35.00,248.00 1045.00,248.00" stroke="#dce0df" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="35.0" y="430.0" fill="#555e6c" font-size="16" font-weight="400" text-anchor="start">Speaker-stratified paired bootstrap    /    Intervals condition on both speakers and each fitted pair.</text>
+</svg>

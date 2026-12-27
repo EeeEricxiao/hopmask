@@ -1,0 +1,345 @@
+{
+  "bootstrap": {
+    "confidence": 0.95,
+    "draws": 10000,
+    "seed": 2731,
+    "strata": "speaker",
+    "unit": "utterance"
+  },
+  "by": {
+    "noise": {
+      "bus": {
+        "count": 164,
+        "scores": {
+          "rnnoise-test-native48": {
+            "level_db": -0.15087357,
+            "out_of_range": 0,
+            "si_sdr": 13.66685969,
+            "si_sdr_p10": 10.53730197,
+            "snr": 13.86105549,
+            "stoi": 0.94883971
+          },
+          "rnnoise-test-shared16": {
+            "level_db": -0.12948042,
+            "out_of_range": 0,
+            "si_sdr": 13.64618507,
+            "si_sdr_p10": 10.41674025,
+            "snr": 13.83806214,
+            "stoi": 0.94796687
+          }
+        }
+      },
+      "cafe": {
+        "count": 164,
+        "scores": {
+          "rnnoise-test-native48": {
+            "level_db": -0.32350502,
+            "out_of_range": 0,
+            "si_sdr": 12.16615947,
+            "si_sdr_p10": 7.67605099,
+            "snr": 12.47117082,
+            "stoi": 0.87387726
+          },
+          "rnnoise-test-shared16": {
+            "level_db": -0.29363787,
+            "out_of_range": 0,
+            "si_sdr": 12.14070099,
+            "si_sdr_p10": 7.89202584,
+            "snr": 12.44758987,
+            "stoi": 0.87052336
+          }
+        }
+      },
+      "living": {
+        "count": 166,
+        "scores": {
+          "rnnoise-test-native48": {
+            "level_db": -0.30705489,
+            "out_of_range": 0,
+            "si_sdr": 12.54948532,
+            "si_sdr_p10": 8.86737763,
+            "snr": 12.81141658,
+            "stoi": 0.91137134
+          },
+          "rnnoise-test-shared16": {
+            "level_db": -0.25669217,
+            "out_of_range": 0,
+            "si_sdr": 12.54397853,
+            "si_sdr_p10": 8.84925773,
+            "snr": 12.80805364,
+            "stoi": 0.90752419
+          }
+        }
+      },
+      "office": {
+        "count": 164,
+        "scores": {
+          "rnnoise-test-native48": {
+            "level_db": -0.1187466,
+            "out_of_range": 0,
+            "si_sdr": 14.6792358,
+            "si_sdr_p10": 12.58981955,
+            "snr": 14.8300612,
+            "stoi": 0.95417678
+          },
+          "rnnoise-test-shared16": {
+            "level_db": -0.10144414,
+            "out_of_range": 0,
+            "si_sdr": 14.67037768,
+            "si_sdr_p10": 12.48742524,
+            "snr": 14.81890862,
+            "stoi": 0.95276057
+          }
+        }
+      },
+      "psquare": {
+        "count": 166,
+        "scores": {
+          "rnnoise-test-native48": {
+            "level_db": -0.22406027,
+            "out_of_range": 0,
+            "si_sdr": 13.22938175,
+            "si_sdr_p10": 9.86915659,
+            "snr": 13.44876117,
+            "stoi": 0.91317273
+          },
+          "rnnoise-test-shared16": {
+            "level_db": -0.19623216,
+            "out_of_range": 0,
+            "si_sdr": 13.1814529,
+            "si_sdr_p10": 9.78636151,
+            "snr": 13.40185855,
+            "stoi": 0.9079321
+          }
+        }
+      }
+    },
+    "snr_db": {
+      "12.5": {
+        "count": 207,
+        "scores": {
+          "rnnoise-test-native48": {
+            "level_db": -0.1675577,
+            "out_of_range": 0,
+            "si_sdr": 14.27973103,
+            "si_sdr_p10": 12.85658144,
+            "snr": 14.43998747,
+            "stoi": 0.93464404
+          },
+          "rnnoise-test-shared16": {
+            "level_db": -0.14926454,
+            "out_of_range": 0,
+            "si_sdr": 14.27949388,
+            "si_sdr_p10": 12.83856696,
+            "snr": 14.44034552,
+            "stoi": 0.93052173
+          }
+        }
+      },
+      "17.5": {
+        "count": 204,
+        "scores": {
+          "rnnoise-test-native48": {
+            "level_db": -0.13308242,
+            "out_of_range": 0,
+            "si_sdr": 15.05319767,
+            "si_sdr_p10": 13.61237229,
+            "snr": 15.18740682,
+            "stoi": 0.95290064
+          },
+          "rnnoise-test-shared16": {
+            "level_db": -0.12204398,
+            "out_of_range": 0,
+            "si_sdr": 15.06107073,
+            "si_sdr_p10": 13.62109119,
+            "snr": 15.1949891,
+            "stoi": 0.9509352
+          }
+        }
+      },
+      "2.5": {
+        "count": 207,
+        "scores": {
+          "rnnoise-test-native48": {
+            "level_db": -0.36839944,
+            "out_of_range": 0,
+            "si_sdr": 10.73731388,
+            "si_sdr_p10": 7.33777593,
+            "snr": 11.12695604,
+            "stoi": 0.87289681
+          },
+          "rnnoise-test-shared16": {
+            "level_db": -0.31360578,
+            "out_of_range": 0,
+            "si_sdr": 10.6689144,
+            "si_sdr_p10": 7.28527281,
+            "snr": 11.05856868,
+            "stoi": 0.87068256
+          }
+        }
+      },
+      "7.5": {
+        "count": 206,
+        "scores": {
+          "rnnoise-test-native48": {
+            "level_db": -0.22983353,
+            "out_of_range": 0,
+            "si_sdr": 12.98019964,
+            "si_sdr_p10": 10.92856981,
+            "snr": 13.20007943,
+            "stoi": 0.92103013
+          },
+          "rnnoise-test-shared16": {
+            "level_db": -0.19661431,
+            "out_of_range": 0,
+            "si_sdr": 12.95453361,
+            "si_sdr_p10": 10.8844709,
+            "snr": 13.17446772,
+            "stoi": 0.91752818
+          }
+        }
+      }
+    },
+    "speaker": {
+      "p232": {
+        "count": 393,
+        "scores": {
+          "rnnoise-test-native48": {
+            "level_db": -0.25166058,
+            "out_of_range": 0,
+            "si_sdr": 12.43357974,
+            "si_sdr_p10": 8.77221366,
+            "snr": 12.70531637,
+            "stoi": 0.93099063
+          },
+          "rnnoise-test-shared16": {
+            "level_db": -0.20204953,
+            "out_of_range": 0,
+            "si_sdr": 12.39073516,
+            "si_sdr_p10": 8.57143987,
+            "snr": 12.66185413,
+            "stoi": 0.92944268
+          }
+        }
+      },
+      "p257": {
+        "count": 431,
+        "scores": {
+          "rnnoise-test-native48": {
+            "level_db": -0.20077735,
+            "out_of_range": 0,
+            "si_sdr": 14.00673992,
+            "si_sdr_p10": 11.234945,
+            "snr": 14.19168289,
+            "stoi": 0.91045377
+          },
+          "rnnoise-test-shared16": {
+            "level_db": -0.18981024,
+            "out_of_range": 0,
+            "si_sdr": 14.00430151,
+            "si_sdr_p10": 11.28123957,
+            "snr": 14.18998769,
+            "stoi": 0.90621787
+          }
+        }
+      }
+    }
+  },
+  "means": {
+    "complex-173": {
+      "level_db": -0.04167792,
+      "out_of_range": 0,
+      "si_sdr": 17.42050884,
+      "si_sdr_p10": 11.85840519,
+      "snr": 17.5029736,
+      "stoi": 0.93823723
+    },
+    "input": {
+      "level_db": 1.00153701,
+      "out_of_range": 0,
+      "si_sdr": 8.44528106,
+      "si_sdr_p10": 0.86924824,
+      "snr": 8.44581311,
+      "stoi": 0.92106306
+    },
+    "rnnoise-test-native48": {
+      "level_db": -0.22504569,
+      "out_of_range": 0,
+      "si_sdr": 13.25643416,
+      "si_sdr_p10": 9.53090523,
+      "snr": 13.48277264,
+      "stoi": 0.92024865
+    },
+    "rnnoise-test-shared16": {
+      "level_db": -0.19564767,
+      "out_of_range": 0,
+      "si_sdr": 13.23472436,
+      "si_sdr_p10": 9.38045627,
+      "snr": 13.461157,
+      "stoi": 0.91729475
+    }
+  },
+  "n": 824,
+  "paired": {
+    "complex-173_minus_rnnoise-test-native48": {
+      "si_sdr": {
+        "high": 4.34271622,
+        "losses": 67,
+        "low": 3.97988259,
+        "mean": 4.16407468,
+        "median": 4.10945674,
+        "wins": 757
+      },
+      "snr": {
+        "high": 4.19876281,
+        "losses": 72,
+        "low": 3.83541035,
+        "mean": 4.02020096,
+        "median": 3.98986928,
+        "wins": 752
+      },
+      "stoi": {
+        "high": 0.02005142,
+        "losses": 159,
+        "low": 0.01594612,
+        "mean": 0.01798858,
+        "median": 0.00834079,
+        "wins": 665
+      }
+    },
+    "complex-173_minus_rnnoise-test-shared16": {
+      "si_sdr": {
+        "high": 4.36395666,
+        "losses": 65,
+        "low": 4.00040248,
+        "mean": 4.18578449,
+        "median": 4.126316,
+        "wins": 759
+      },
+      "snr": {
+        "high": 4.21958584,
+        "losses": 69,
+        "low": 3.85608569,
+        "mean": 4.0418166,
+        "median": 4.0086272,
+        "wins": 755
+      },
+      "stoi": {
+        "high": 0.02312085,
+        "losses": 139,
+        "low": 0.01880685,
+        "mean": 0.02094248,
+        "median": 0.01125673,
+        "wins": 685
+      }
+    }
+  },
+  "primary": "complex-173",
+  "source": {
+    "alignment_samples": 960,
+    "frame": 480,
+    "rate_hz": 48000,
+    "sha256": "90fce4b00b9ff24c08dbfe31b82ffd43bae383d85c5535676d28b0a2b11c0d37",
+    "url": "https://github.com/xiph/rnnoise/releases/download/v0.2/rnnoise-0.2.tar.gz"
+  }
+}
