@@ -243,6 +243,18 @@ th:first-child,td:first-child {text-align:left;font-family:"Segoe UI",system-ui,
 .links {gap:22px;margin-top:17px;color:var(--green)}
 .links a {font-size:14px;gap:5px;font-weight:550}
 .links i {font-size:11px}
+#exceptions {margin:23px 0 26px;padding-top:20px;border-top:1px solid var(--line);scroll-margin-top:20px}
+#exceptions h3 {margin:0;font-weight:630;letter-spacing:-.02em;font-size:21px}
+#exceptions p {margin:8px 0 15px}
+#caseButtons {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px}
+#caseButtons button {display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px 10px;padding:16px 20px;background:var(--panel);border:1px solid var(--line);border-radius:13px}
+#caseButtons button:hover,#caseButtons [aria-pressed=true] {border-color:#59786d}
+#caseButtons b {font-size:15px;font-weight:620}
+#caseButtons small {font-size:13px;color:var(--dim)}
+#caseButtons .scores {grid-column:1/-1;font:13px/1.6 var(--number)}
+#caseButtons .jump {color:var(--green);font-size:13px;font-weight:580}
+#caseNote {margin:0 0 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;font-size:14px;line-height:1.5;padding:12px 16px;border-radius:11px;background:#fdf0e6;color:#763616;scroll-margin-top:18px}
+@media(max-width:420px){#caseButtons button{padding:12px;grid-template-columns:1fr}#caseButtons .scores{font-size:12px}}
 .recognition {margin-top:0}
 .recognition .links {flex-wrap:wrap}
 .reader-study {display:grid;grid-template-columns:minmax(0,1fr) 345px;gap:18px;margin-top:23px}

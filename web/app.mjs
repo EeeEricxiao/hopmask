@@ -102,6 +102,7 @@ function drawSamples() {
   const group = $("samples");
   if (!group.children.length) {
     for (const [i, s] of packed.examples.entries()) {
+      if (s.case) continue;
       const b = document.createElement("button");
       b.className = "sample";
       b.dataset.sample = i;
@@ -121,6 +122,48 @@ function drawSamples() {
     b.querySelector("small").textContent = example.snr_db + " " + t("clipUnit");
     b.setAttribute("aria-pressed", String(i === state.sample));
   }
+  drawCases();
+}
+
+function drawCases() {
+  const signed = (value, n) => (value > 0 ? "+" : "") + value.toFixed(n);
+  const delta = (item) =>
+    "Δ SI-SDR " + signed(item.si_sdr, 2) + " dB · Δ STOI " + signed(item.stoi, 4);
+  const host = $("caseButtons");
+  for (const [i, s] of packed.examples.entries()) {
+    if (!s.case) continue;
+    let b = host.querySelector('[data-sample="' + i + '"]');
+    if (!b) {
+      b = document.createElement("button");
+      b.dataset.sample = i;
+      b.innerHTML = '<b></b><small></small><span class="scores"></span><span class="jump"></span>';
+      b.onclick = () => {
+        state.model = "complex";
+        $("mix").value = "100";
+        state.mix = 1;
+        selectExample(i);
+        $("caseNote").focus({ preventScroll: true });
+        $("caseNote").scrollIntoView({ block: "start" });
+      };
+      host.append(b);
+    }
+    b.querySelector("b").textContent =
+      s.case.worst === "gain"
+        ? t("vsGain")
+        : lang === "zh"
+          ? s.case.worst + " " + t("lowest")
+          : t("lowest") + " " + s.case.worst;
+    b.querySelector("small").textContent = s.id + " · " + t(s.noise);
+    b.querySelector(".scores").textContent = delta(s.case);
+    b.querySelector(".jump").textContent = t("loadCase") + " ↑";
+    b.setAttribute("aria-pressed", String(state.sample === i));
+  }
+  $("exceptions").hidden = !host.children.length;
+  const item = packed.examples[state.sample]?.case;
+  $("caseNote").hidden = !item;
+  $("caseDetails").textContent = item
+    ? t(item.worst === "gain" ? "gainHint" : "caseHint") + " · " + delta(item)
+    : "";
 }
 
 function drawClip() {

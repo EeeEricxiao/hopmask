@@ -32,7 +32,7 @@ from .build_web import MODELS, assets, page
 from .bundle_data import embedded
 from .check_plugin import RATES, radius
 from .continuity import MODES, SHUFFLE_SEED
-from .examples import ROOT, pack, select
+from .examples import ROOT, adverse, listening, select
 from .figures import render
 from .parity import fixtures
 from .plugin_timings import summarize as plugin_summary
@@ -199,15 +199,24 @@ def plugin(runtime, valid):
                 )
 
 
-def check_clips(metadata, clips):
+def check_clips(metadata, clips, scores):
     entries = [dict(r, snr_db=float(r["snr_db"]), length=int(r["length"])) for r in metadata]
     expected = read_json(STUDY / "examples.json")["examples"]
-    for i, spec, clip in zip(select(entries), expected, clips, strict=True):
+    regular = select(entries)
+    for i, spec, clip in zip(regular, expected, clips[: len(regular)], strict=True):
+        require("case" not in clip, "Post-hoc recording in primary examples")
         require(
             all(entries[i][k] == v == clip[k] for k, v in spec.items()), "Listening example"
         )
         raw = base64.b64decode(clip["pcm"], validate=True)
         require(len(raw) == 4 * entries[i]["length"], f"Clip length for {clip['id']}")
+    for (i, fields), clip in zip(adverse(entries, scores), clips[len(regular) :], strict=True):
+        require(clip["case"] == fields, "Incorrect endpoint changes")
+        require(all(clip[k] == entries[i][k] for k in ("id", "snr_db", "noise")), "Error case")
+        require(
+            len(base64.b64decode(clip["pcm"], validate=True)) == 4 * entries[i]["length"],
+            "Error case duration",
+        )
 
 
 def audit(cache=None, weights=None):
@@ -255,7 +264,7 @@ def audit(cache=None, weights=None):
     wasm = base64.b64decode(data["wasm"], validate=True)
     require(sha(wasm) == timing["wasm_sha256"], "Timed module differs from demo")
     clips = data["examples"]
-    check_clips(metadata, clips)
+    check_clips(metadata, clips, scores)
     if cache is not None:
         require(Corpus(cache, "train").digest == cfg["train_sha256"], "Training audio")
         source = Corpus(cache, "valid")
@@ -273,7 +282,7 @@ def audit(cache=None, weights=None):
                 all(meta[k] == str(entry[k]) for k in FIELDS), f"Test metadata for {meta['id']}"
             )
         require(
-            clips == pack(heldout, select(heldout.entries)),
+            clips == listening(heldout, scores),
             "Demo audio differs from original pairs",
         )
     require(

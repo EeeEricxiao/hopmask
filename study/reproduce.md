@@ -53,7 +53,8 @@ paired intervals. The [recognition guide](transcription-run.md) covers
 the separate 40-reader study. Omit `--check` from a report, table or figure
 command to regenerate that output. The full audit checks checkpoint selection,
 shared settings, weight identities, sample coverage, timing quantiles,
-the metadata-only listening selection and the exact HTML bytes. It runs
+the five metadata-only listening selections, three score-selected adverse cases
+and the exact HTML bytes. It runs
 Node to check the inline scripts. It reuses the recorded WASM bytes after
 checking their digest. The workflow also builds a **new** WASM module from
 source and runs its numerical and browser checks separately.
@@ -169,7 +170,7 @@ The [protocol](protocol.md) specifies selection. Each [run trace](runs)
 contains 40 validation passes, 241 logged updates including step 1, the
 configuration, selected step and exported file digest. For the official
 weights with a complete local cache, check the data identities and
-recreate all five listening pairs with
+recreate all eight listening pairs with
 
 ```sh
 python -m tools.audit --weights runs/weights --cache data/16k
@@ -203,6 +204,13 @@ python -m tools.build_web "$wasm" --output build/lab.html
 python -m playwright install chromium
 python -m tools.browser build/lab.html
 ```
+
+The five top-row examples use only the [prespecified metadata rule](examples.json).
+Two separate post-hoc examples under the results table minimize the primary
+model's change from input in SI-SDR and STOI, respectively, with ties broken
+by utterance ID. A third minimizes the change in SI-SDR against the
+gain-only control. The case labels show the original floating-point test
+scores. Recomputing the SI-SDR gain in the lab uses the PCM16 copies.
 
 The web builder normally reuses the published PCM examples. Supply
 `--cache data/16k` to regenerate them. The browser harness uses a local file

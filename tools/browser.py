@@ -283,6 +283,36 @@ def test_recognition(page, report):
     assert page.locator("#asrReader").input_value() == "0"
 
 
+def test_cases(page, data):
+    buttons = page.locator("#caseButtons button")
+    assert buttons.count() == 3 and page.locator("#samples .sample").count() == 5
+    for j, metric in enumerate(("SI-SDR", "STOI", "gain")):
+        page.locator('[data-model="phase"]').click()
+        ready(page)
+        page.locator("#mix").press("Home")
+        buttons.nth(j).click()
+        ready(page)
+        spec = data["examples"][5 + j]
+        assert (
+            spec["case"]["worst"] == metric
+            and spec["id"] in page.locator("#clipInfo").inner_text()
+        )
+        assert page.locator("#caseNote").is_visible()
+        assert page.locator("#mix").input_value() == "100"
+        assert page.locator('[data-model="complex"]').get_attribute("aria-pressed") == "true"
+        change = float(page.locator("#quality").inner_text().split()[0])
+        if metric == "gain":
+            page.locator('[data-model="magnitude"]').click()
+            ready(page)
+            change -= float(page.locator("#quality").inner_text().split()[0])
+        assert abs(change - spec["case"]["si_sdr"]) < 0.02
+    page.locator('[data-model="complex"]').click()
+    ready(page)
+    page.locator("#samples .sample").first.click()
+    ready(page)
+    assert page.locator("#caseNote").is_hidden()
+
+
 def layouts(page, output):
     page.locator("#toast").wait_for(state="hidden")
     if output:
@@ -304,7 +334,7 @@ def layouts(page, output):
             assert page.evaluate("document.getElementById('plots').clientHeight>=220")
             clipped = page.evaluate("""Array.from(document.querySelectorAll(
                 '.sample, .models button, .listen button, .readings>div, .screen-head, .transport,'+
-                  '#probeBody, .map-panel, .operand-panel, .probe-layout, .phase-panel,'+
+                    '#caseButtons, #caseButtons button, #probeBody, .map-panel, .operand-panel, .probe-layout, .phase-panel,'+
                   '.reader-study, .scatter-shell, .reader-panel, .point-data, .cohort, #readerSummary, .table-shell'
               )).filter(v=>v.scrollWidth>v.clientWidth+2).map(v=>v.outerHTML.slice(0,80))""")
             assert not clipped, (lang, width, clipped)
@@ -322,11 +352,46 @@ def layouts(page, output):
                 page.locator("#inspection").screenshot(
                     path=output / f"probe-{lang}-{width}.png"
                 )
+                if page.locator("#exceptions").is_visible():
+                    page.locator("#exceptions").screenshot(
+                        path=output / f"errors-{lang}-{width}.png"
+                    )
                 if page.locator("#transcription").is_visible():
                     page.locator("#transcription").screenshot(
                         path=output / f"readers-{lang}-{width}.png"
                     )
     assert page.locator("#lang").text_content() == "EN"
+
+
+def check_charts(page, output):
+    """Verify the rendered text extents, including fallback fonts, without a server."""
+    for key in ("training", "paired", "recognition"):
+        path = HERE.parent / "study" / "images" / f"{key}.svg"
+        source = path.read_text(encoding="utf8")
+        page.set_content('<!doctype html><meta charset="utf-8">' + source)
+        result = page.evaluate("""async()=>{
+          await document.fonts.ready;
+          const svg=document.querySelector('svg');
+          const {width,height}=svg.viewBox.baseVal;
+          const boxes=Array.from(svg.querySelectorAll('text'),t=>{
+            const {x,y,width:w,height:h}=t.getBBox();
+            return {left:x,top:y,right:x+w,bottom:y+h,text:t.textContent}
+          });
+          const bad=[];
+          boxes.forEach((a,i)=>{
+            if(a.left<0||a.top<0||a.right>width||a.bottom>height)bad.push(['outside',a.text]);
+            for(const b of boxes.slice(0,i)){
+              const dx=Math.min(a.right,b.right)-Math.max(a.left,b.left);
+              const dy=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);
+              if(dx>1&&dy>2)bad.push([a.text,b.text,dx,dy]);
+            }
+          });
+          return {bad,count:boxes.length};
+        }""")
+        if output:
+            output.mkdir(parents=True, exist_ok=True)
+            page.locator("svg").screenshot(path=output / f"{key}.png")
+        assert result["count"] > 20 and not result["bad"], (key, result)
 
 
 def check(args):
@@ -374,6 +439,8 @@ def check(args):
             ),
         )
         try:
+            if not args.preview:
+                check_charts(page, args.screens)
             page.goto(args.page.resolve().as_uri())
             ready(page)
             if not args.file_only:
@@ -415,6 +482,8 @@ def check(args):
                             ), (name, key, k)
             if data.get("asr"):
                 test_recognition(page, data["asr"])
+            if not args.preview:
+                test_cases(page, data)
             layouts(page, args.screens)
         finally:
             browser.close()

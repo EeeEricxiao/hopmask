@@ -1,4 +1,4 @@
-"""Recreate the listening examples from the prespecified duration and strata."""
+"""Recreate the five prespecified pairs and three separate post-hoc error cases."""
 
 from __future__ import annotations
 
@@ -8,7 +8,9 @@ from pathlib import Path
 
 import numpy as np
 
+from experiments.collect import PRIMARY
 from experiments.data import Corpus
+from experiments.report import read_scores
 from hopmask import RATE
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,6 +48,40 @@ def pack(corpus, indices):
     return records
 
 
+def adverse(entries, scores):
+    """Find the worst changes across the test set with deterministic tie breaking."""
+    delta = scores[f"complex-{PRIMARY}"] - scores["input"]
+    if delta.shape[0] != len(entries) or not np.isfinite(delta).all():
+        raise ValueError("Unmatched score table")
+    cases = []
+    for column, key in ((0, "SI-SDR"), (2, "STOI")):
+        i = min(range(len(entries)), key=lambda j: (delta[j, column], entries[j]["id"]))
+        fields = dict(
+            worst=key, si_sdr=round(float(delta[i, 0]), 6), stoi=round(float(delta[i, 2]), 6)
+        )
+        cases.append((i, fields))
+    gap = scores[f"complex-{PRIMARY}"] - scores[f"magnitude-{PRIMARY}"]
+    if gap.shape != delta.shape or not np.isfinite(gap).all():
+        raise ValueError("Unmatched gain scores")
+    i = min(range(len(entries)), key=lambda j: (gap[j, 0], entries[j]["id"]))
+    cases.append(
+        (
+            i,
+            dict(
+                worst="gain", si_sdr=round(float(gap[i, 0]), 6), stoi=round(float(gap[i, 2]), 6)
+            ),
+        )
+    )
+    return cases
+
+
+def listening(corpus, scores):
+    regular = pack(corpus, select(corpus.entries))
+    for i, fields in adverse(corpus.entries, scores):
+        regular.append(dict(**pack(corpus, [i])[0], case=fields))
+    return regular
+
+
 def examples(cache: Path):
     corpus = Corpus(cache, "test")
     expected = json.loads((ROOT / "study/examples.json").read_text(encoding="utf8"))
@@ -53,4 +89,9 @@ def examples(cache: Path):
     for i, spec in zip(selected, expected["examples"], strict=True):
         if any(corpus.entries[i][k] != v for k, v in spec.items()):
             raise ValueError("Listening samples do not match the selection rule")
-    return pack(corpus, selected)
+    metadata, scores = read_scores(
+        ROOT / "study/scores", ["input", f"complex-{PRIMARY}", f"magnitude-{PRIMARY}"]
+    )
+    if [r["id"] for r in metadata] != [r["id"] for r in corpus.entries]:
+        raise ValueError("Test scores and clips are in different orders")
+    return listening(corpus, scores)

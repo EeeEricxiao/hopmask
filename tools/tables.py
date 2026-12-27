@@ -136,7 +136,9 @@ def enhancement(data, ref, read):
     lines += [
         "### Smallest SI-SDR changes against input",
         "These ten recordings were selected **after** evaluation by sorting change from lowest to highest. "
-        "The lab's [five excerpts](examples.json) use a separate score-independent rule.",
+        "The lab's [five main examples](examples.json) use a separate score-independent rule. "
+        "Three extra cases show the largest losses in SI-SDR and STOI against "
+        "the input and the largest SI-SDR loss against the gain-only control.",
         table(
             ["Utterance", "Noise", "Nominal SNR", "Input", "HopMask", "Δ dB"],
             [

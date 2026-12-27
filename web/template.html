@@ -41,6 +41,10 @@ __LICENSE__
       </div>
     </div>
     <div class="sources" id="samples" role="group" data-label="examples"></div>
+    <div id="caseNote" tabindex="-1" hidden>
+      <span id="caseDetails"></span>
+      <a href="#exceptions" data-i="backToCases"></a>
+    </div>
     <div id="fileInfo" class="file-info" hidden>
       <i data-icon="audio"></i><strong id="fileName"></strong><span id="fileStats"></span>
       <button class="quiet" id="back"><i data-icon="close"></i><span data-i="back">Back to examples</span></button>
@@ -178,6 +182,11 @@ __LICENSE__
         </table>
       </div>
       <p id="limits"></p>
+      <section id="exceptions" hidden>
+        <h3 data-i="hardCases"></h3>
+        <p data-i="caseMethod"></p>
+        <div id="caseButtons"></div>
+      </section>
       <div class="links">
         <a href="https://github.com/EeeEricxiao/hopmask/blob/main/study/protocol.md" target="_blank" rel="noopener noreferrer"><span data-i="protocol">Study design</span><i data-icon="arrow"></i></a>
         <a href="https://github.com/EeeEricxiao/hopmask/tree/main/study/scores" target="_blank" rel="noopener noreferrer"><span data-i="raw">Per-recording scores</span><i data-icon="arrow"></i></a>

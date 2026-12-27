@@ -20,7 +20,7 @@ is a separate download. Its weights are not part of HopMask.
 
 ## Speech and environmental recordings
 
-The five listening examples embedded in the demo are adaptations of material by
+The eight listening pairs embedded in the demo are adaptations of material by
 **Cassia Valentini-Botinhao (2017)**, *Noisy speech database for training speech
 enhancement algorithms and TTS models, 2016*. University of Edinburgh, School of
 Informatics, Centre for Speech Technology Research (CSTR).
@@ -33,7 +33,8 @@ This separate license applies to the speech examples, including when they are
 packaged in an offline HTML file. Retain attribution, the source and license link,
 and indicate changes when sharing adaptations.
 
-The example pairs p232_216, p257_410, p232_347, p257_095 and p232_378 were
+The five prespecified example pairs p232_216, p257_410, p232_347, p257_095
+and p232_378 and the post-hoc error cases p257_376, p257_214 and p232_060 were
 resampled from 48 kHz to 16 kHz and quantized to mono PCM16 for listening.
 The enhanced and removed signals are computed locally from the noisy channel.
 The clean channel is only a reference. The complete training and evaluation
